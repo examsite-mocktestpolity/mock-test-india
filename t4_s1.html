@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T4 S1 (Q1-Q25)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 1 (Q1–Q25)</strong> • Pack Code: <strong id="packCodeText">T4-S1</strong></p>
+
+    <div class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 4 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 4 लेने पर Topic 4 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • बिना लिए गए Topic 3 की PDF इसमें शामिल नहीं है; एक बार Topic 4 अनलॉक होने पर आगे के Topic 4 सेक्शन बार-बार ब्लॉक नहीं होंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T4-S1)</h3>
+      <p><strong>पैक का नाम:</strong> 4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 1 (Q1–Q25) | <strong>Full Topic 4 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T4-S1</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 1 (Q1–Q25)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 4 PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF (Topic 3 की PDF शामिल नहीं)।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 4 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div style="margin-top:8px;">
+        <img id="qrImg" alt="Navi UPI QR Code" width="160" height="160" style="border:1px solid #cbd5e1; background:#fff; padding:6px; border-radius:6px;" />
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 4 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T4-S1</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T4-S1-V5";
+    const TOPIC4_GLOBAL_KEY = "myexamsite_topic4_unlocked_v5";
+
+    const ALLOWED_CODES = [
+      "ARCHANA01",
+      "ANJANA02"
+    ];
+
+    const Q_LIST = [
+      { num: 1, q: "विश्व का सबसे लंबा लिखित संविधान किस देश का है?", opts: ["भारत", "संयुक्त राज्य अमेरिका", "कनाडा", "ऑस्ट्रेलिया"], ans: 0, exp: "भारतीय संविधान विश्व का सबसे लंबा और विस्तृत लिखित संविधान है, जिसमें मूलतः 395 अनुच्छेद, 22 भाग और 8 अनुसूचियाँ थीं।" },
+      { num: 2, q: "भारतीय संविधान में 'संसदीय शासन प्रणाली' किस देश के संविधान से ली गई है?", opts: ["ब्रिटेन (UK)", "अमेरिका", "आयरलैंड", "जापान"], ans: 0, exp: "संसदीय प्रणाली, विधि का शासन, एकल नागरिकता और मंत्रिमंडल प्रणाली मुख्यतः ब्रिटिश संविधान से प्रेरित हैं।" },
+      { num: 3, q: "भारतीय संविधान में 'मौलिक अधिकार' और 'न्यायिक पुनरावलोकन' की अवधारणा किस देश से ली गई है?", opts: ["संयुक्त राज्य अमेरिका", "ब्रिटेन", "फ्रांस", "रूस"], ans: 0, exp: "मौलिक अधिकार, न्यायिक पुनरावलोकन, उपराष्ट्रपति पद और राष्ट्रपति पर महाभियोग अमेरिकी संविधान से प्रेरित हैं।" },
+      { num: 4, q: "भारतीय संविधान में 'राज्य के नीति निदेशक तत्व (DPSP)' किस देश के संविधान से लिए गए हैं?", opts: ["आयरलैंड", "कनाडा", "जर्मनी", "दक्षिण अफ्रीका"], ans: 0, exp: "नीति निदेशक तत्व, राष्ट्रपति के निर्वाचक मंडल की व्यवस्था और राज्यसभा में मनोनयन आयरिश संविधान से लिए गए हैं।" },
+      { num: 5, q: "सशक्त केंद्र के साथ संघीय व्यवस्था (Federation with a strong Centre) किस देश के संविधान से प्रेरित है?", opts: ["कनाडा", "अमेरिका", "ऑस्ट्रेलिया", "स्विट्जरलैंड"], ans: 0, exp: "सशक्त केंद्र वाली संघीय व्यवस्था, अवशिष्ट शक्तियाँ केंद्र में निहित होना और राज्यपाल की नियुक्ति कनाडाई मॉडल से जुड़ी है।" },
+      { num: 6, q: "भारतीय संविधान में 'समवर्ती सूची (Concurrent List)' और संसद के दोनों सदनों की संयुक्त बैठक किस देश से ली गई है?", opts: ["ऑस्ट्रेलिया", "ब्रिटेन", "आयरलैंड", "जापान"], ans: 0, exp: "समवर्ती सूची, व्यापार-वाणिज्य की स्वतंत्रता और संयुक्त बैठक की व्यवस्था ऑस्ट्रेलियाई संविधान से प्रेरित है।" },
+      { num: 7, q: "आपातकाल के दौरान मौलिक अधिकारों के निलंबन से संबंधित प्रावधान किस देश के संविधान से लिए गए हैं?", opts: ["जर्मनी (वीमर संविधान)", "रूस", "फ्रांस", "कनाडा"], ans: 0, exp: "आपातकाल के समय मौलिक अधिकारों के स्थगन से जुड़ी अवधारणा जर्मनी के वीमर संविधान से प्रेरित है।" },
+      { num: 8, q: "भारतीय संविधान में 'मौलिक कर्तव्य (Fundamental Duties)' किस देश के संविधान से लिए गए हैं?", opts: ["पूर्व सोवियत संघ (USSR / रूस)", "संयुक्त राज्य अमेरिका", "ब्रिटेन", "ऑस्ट्रेलिया"], ans: 0, exp: "42वें संविधान संशोधन (1976) द्वारा स्वर्ण सिंह समिति की सिफारिश पर मौलिक कर्तव्य (अनुच्छेद 51A) USSR से लिए गए।" },
+      { num: 9, q: "भारतीय संविधान में 'संशोधन की प्रक्रिया' और राज्यसभा सदस्यों का निर्वाचन किस देश से लिया गया है?", opts: ["दक्षिण अफ्रीका", "फ्रांस", "जापान", "कनाडा"], ans: 0, exp: "अनुच्छेद 368 के तहत संविधान संशोधन प्रक्रिया और राज्यसभा चुनाव की प्रणाली दक्षिण अफ्रीका से ली गई है।" },
+      { num: 10, q: "भारतीय संविधान में 'गणतंत्रात्मक व्यवस्था' तथा स्वतंत्रता, समता व बंधुता के आदर्श किस देश से जुड़े हैं?", opts: ["फ्रांस", "ब्रिटेन", "जर्मनी", "कनाडा"], ans: 0, exp: "गणतंत्रात्मक ढाँचा और स्वतंत्रता, समता व बंधुता के आदर्श फ्रांसीसी संविधान व क्रांति से प्रेरित हैं।" },
+      { num: 11, q: "'विधि द्वारा स्थापित प्रक्रिया' (Procedure Established by Law) किस देश से ली गई है?", opts: ["जापान", "अमेरिका", "ब्रिटेन", "आयरलैंड"], ans: 0, exp: "अनुच्छेद 21 में प्रयुक्त 'विधि द्वारा स्थापित प्रक्रिया' जापानी संविधान से ली गई है।" },
+      { num: 12, q: "भारतीय संविधान 'नम्य और अनम्य' (Rigid and Flexible) दोनों का समन्वय क्यों माना जाता है?", opts: ["क्योंकि कुछ उपबंध साधारण बहुमत से और कुछ विशेष बहुमत व राज्यों के अनुसमर्थन से संशोधित होते हैं", "क्योंकि इसमें कभी संशोधन नहीं हो सकता", "क्योंकि केवल राष्ट्रपति संशोधन कर सकते हैं", "क्योंकि यह अलिखित है"], ans: 0, exp: "भारत का संविधान न तो पूरी तरह कठोर (अमेरिका जैसा) और न ही पूरी तरह लचीला (ब्रिटेन जैसा), बल्कि दोनों का संतुलन है।" },
+      { num: 13, q: "भारत की संघीय व्यवस्था को 'एकात्मक झुकाव वाला संघ' क्यों कहा जाता है?", opts: ["क्योंकि आपातकाल व विशेष परिस्थितियों में केंद्र की शक्तियाँ अधिक प्रभावी हो जाती हैं", "क्योंकि राज्यों का कोई अस्तित्व नहीं है", "क्योंकि राज्यसभा नहीं होती", "क्योंकि राज्यपाल नहीं होते"], ans: 0, exp: "भारत में केंद्र और राज्यों के बीच शक्ति विभाजन है, पर सशक्त केंद्र व आपातकालीन प्रावधानों के कारण इसे अर्ध-संघीय/एकात्मक झुकाव वाला संघ कहा जाता है।" },
+      { num: 14, q: "भारत में 'एकल नागरिकता' (Single Citizenship) किस देश की व्यवस्था से ली गई है?", opts: ["ब्रिटेन", "संयुक्त राज्य अमेरिका", "स्विट्जरलैंड", "कनाडा"], ans: 0, exp: "अमेरिका की तरह दोहरी नागरिकता के बजाय भारत में पूरे देश के लिए एकल नागरिकता का प्रावधान ब्रिटेन से प्रेरित है।" },
+      { num: 15, q: "भारत में 'सार्वभौम वयस्क मताधिकार' (Universal Adult Franchise) की न्यूनतम आयु वर्तमान में कितनी है?", opts: ["18 वर्ष", "21 वर्ष", "16 वर्ष", "25 वर्ष"], ans: 0, exp: "61वें संविधान संशोधन अधिनियम, 1988 द्वारा मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी गई थी।" },
+      { num: 16, q: "भारतीय संविधान में 'स्वतंत्र एवं निष्पक्ष न्यायपालिका' की क्या विशेषता है?", opts: ["न्यायपालिका कार्यपालिका से पृथक है और संवैधानिक प्रावधानों व मौलिक अधिकारों की संरक्षक है", "न्यायपालिका प्रधानमंत्री के अधीन है", "न्यायपालिका को संसद भंग कर सकती है", "न्यायपालिका केवल कर विवाद सुनती है"], ans: 0, exp: "स्वतंत्र न्यायपालिका, न्यायिक पुनरावलोकन और एकीकृत न्यायिक प्रणाली भारतीय संविधान की प्रमुख विशेषता है।" },
+      { num: 17, q: "भारतीय संविधान में 'त्रि-स्तरीय शासन' (केंद्र, राज्य और स्थानीय स्वशासन) किस संशोधन से पूर्ण रूप से सुदृढ़ हुआ?", opts: ["73वें और 74वें संविधान संशोधन अधिनियम (1992)", "42वें संविधान संशोधन (1976)", "44वें संविधान संशोधन (1978)", "86वें संविधान संशोधन (2002)"], ans: 0, exp: "73वें (पंचायती राज) और 74वें (नगरपालिका) संशोधनों ने भारत में तीसरे स्तर की सरकार को संवैधानिक दर्जा दिया।" },
+      { num: 18, q: "भारतीय संविधान की एक प्रमुख विशेषता 'पंथनिरपेक्ष राज्य' होने का क्या अर्थ है?", opts: ["राज्य का कोई आधिकारिक धर्म नहीं है और सभी धर्मों को समान संरक्षण व स्वतंत्रता प्राप्त है", "राज्य एक धर्म को प्राथमिकता देता है", "धार्मिक स्वतंत्रता समाप्त है", "केवल एक धर्म के नागरिक चुनाव लड़ सकते हैं"], ans: 0, exp: "भारत में राज्य किसी धर्म का समर्थन या विरोध किए बिना सभी धर्मों के प्रति समान व्यवहार करता है।" },
+      { num: 19, q: "भारतीय संविधान में 'कल्याणकारी राज्य' (Welfare State) का आदर्श मुख्यतः किस भाग में झलकता है?", opts: ["राज्य के नीति निदेशक तत्व (भाग IV)", "अनुसूची 1", "केवल राजभाषा भाग", "केवल निर्वाचन भाग"], ans: 0, exp: "नीति निदेशक तत्व सामाजिक व आर्थिक लोकतंत्र स्थापित कर कल्याणकारी राज्य की रूपरेखा प्रस्तुत करते हैं।" },
+      { num: 20, q: "भारत शासन अधिनियम, 1935 का भारतीय संविधान पर क्या प्रभाव पड़ा?", opts: ["संविधान के अनेक ढाँचागत व प्रशासनिक प्रावधान (जैसे संघीय ढाँचा, राज्यपाल कार्यालय, न्यायपालिका आदि) इससे लिए गए", "इसका कोई प्रभाव नहीं पड़ा", "इसने मौलिक कर्तव्य दिए", "इसने प्रस्तावना की भाषा दी"], ans: 0, exp: "भारतीय संविधान का बड़ा ढाँचागत हिस्सा भारत शासन अधिनियम, 1935 से प्रभावित है।" },
+      { num: 21, q: "भारतीय संविधान में 'संविधान की सर्वोच्चता' का क्या अर्थ है?", opts: ["संविधान देश का सर्वोच्च कानून है और संसद, कार्यपालिका व न्यायपालिका सभी इसकी सीमाओं में कार्य करते हैं", "संसद संविधान से ऊपर है", "राष्ट्रपति संविधान से ऊपर हैं", "राज्यपाल संविधान से ऊपर हैं"], ans: 0, exp: "भारत में संविधान सर्वोच्च है और सभी संवैधानिक पदों व संस्थाओं की शक्तियाँ संविधान से ही निर्धारित होती हैं।" },
+      { num: 22, q: "संसदीय शासन प्रणाली में 'वास्तविक कार्यपालिका' और 'नाममात्र कार्यपालिका' कौन होते हैं?", opts: ["प्रधानमंत्री व मंत्रिपरिषद वास्तविक तथा राष्ट्रपति नाममात्र/संवैधानिक प्रमुख होते हैं", "राष्ट्रपति वास्तविक तथा प्रधानमंत्री नाममात्र होते हैं", "राज्यपाल वास्तविक तथा मुख्यमंत्री नाममात्र होते हैं", "मुख्य न्यायाधीश वास्तविक कार्यपालिका होते हैं"], ans: 0, exp: "संसदीय व्यवस्था में राष्ट्रपति संवैधानिक/नाममात्र प्रमुख होते हैं, जबकि वास्तविक कार्यकारी शक्ति प्रधानमंत्री व मंत्रिपरिषद में निहित होती है।" },
+      { num: 23, q: "भारतीय संविधान में 'आपातकालीन उपबंध' संविधान के किस भाग में दिए गए हैं?", opts: ["भाग XVIII (अनुच्छेद 352 से 360)", "भाग III", "भाग IV", "भाग V"], ans: 0, exp: "भाग XVIII में राष्ट्रीय आपातकाल (अनुच्छेद 352), राष्ट्रपति शासन (अनुच्छेद 356) और वित्तीय आपातकाल (अनुच्छेद 360) के प्रावधान हैं।" },
+      { num: 24, q: "भारतीय संविधान में 'मौलिक अधिकार' किस भाग में वर्णित हैं?", opts: ["भाग III (अनुच्छेद 12 से 35)", "भाग IV", "भाग IX", "भाग XV"], ans: 0, exp: "संविधान के भाग III (अनुच्छेद 12–35) में नागरिकों को मौलिक अधिकार प्रदान किए गए हैं।" },
+      { num: 25, q: "भारतीय संविधान में 'मौलिक कर्तव्य' किस अनुच्छेद में जोड़े गए?", opts: ["अनुच्छेद 51A (भाग IV-A)", "अनुच्छेद 14", "अनुच्छेद 32", "अनुच्छेद 356"], ans: 0, exp: "42वें संशोधन (1976) से भाग IV-A के अंतर्गत अनुच्छेद 51A में मौलिक कर्तव्य शामिल किए गए।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const imgEl = document.getElementById("qrImg");
+      if (!cleanUpi) return;
+      labelEl.textContent = "UPI: " + cleanUpi;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
+      imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(upiUrl);
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      localStorage.removeItem(TOPIC4_GLOBAL_KEY);
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        localStorage.setItem(TOPIC4_GLOBAL_KEY, "FULL_UNLOCKED");
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 4 सेक्शन 1: Q1–Q25)",
+        "--------------------------------------------------------------------------------",
+        "1. Topic 4: भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत (Q1-Q25) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: Topic 3 की PDF शामिल नहीं है (जब तक Topic 3 अलग से न लिया गया हो)।",
+        "================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic4_Visheshata_Srot_Q1_Q25_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+    const topic4Flag = localStorage.getItem(TOPIC4_GLOBAL_KEY);
+    const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+    if (topic4Flag === "FULL_UNLOCKED" || (savedDigest && validDigests.includes(savedDigest))) {
+      openQuizView();
+    }
+  </script>
+</body>
+</html>

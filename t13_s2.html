@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T13 S2 (Q26-Q50)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>13. प्रधानमंत्री और मंत्रिपरिषद (PM &amp; Council of Ministers) — सेक्शन 2 (Q26–Q50)</strong> • Pack Code: <strong id="packCodeText">T13-S2</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 13 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 13 सदस्य सुविधा:</strong> आपने Topic 13 ले रखा है, इसलिए सेक्शन 2 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 13 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 13 लेने पर Topic 13 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 13 अनलॉक होने पर आगे के Topic 13 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T13-S2)</h3>
+      <p><strong>पैक का नाम:</strong> 13. प्रधानमंत्री और मंत्रिपरिषद (PM &amp; Council of Ministers) — सेक्शन 2 (Q26–Q50) | <strong>Full Topic 13 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T13-S2</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>13. प्रधानमंत्री और मंत्रिपरिषद (PM &amp; Council of Ministers) — सेक्शन 2 (Q26–Q50)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 13 (प्रधानमंत्री और मंत्रिपरिषद) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 13 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 13 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T13-S2</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T13-S2-D1";
+    const TOPIC13_GLOBAL_KEYS = ["myexamsite_topic13_unlocked_d1", "myexamsite_topic13_unlocked_d2"];
+
+    const ALLOWED_CODES = [
+      "DOCTOR04"
+    ];
+
+    const Q_LIST = [
+      { num: 26, q: "मंत्रिपरिषद में 'कैबिनेट मंत्री' (Cabinet Ministers) की भूमिका क्या होती है?", opts: ["वे भारत सरकार के प्रमुख मंत्रालयों (जैसे गृह, वित्त, रक्षा, विदेश आदि) के प्रभारी होते हैं और मंत्रिमंडल (Cabinet) की बैठकों में भाग लेकर नीतिगत निर्णय करते हैं", "वे केवल सहायक के रूप में काम करते हैं और किसी मंत्रालय के प्रमुख नहीं होते", "वे केवल राज्यसभा के सदस्य होते हैं", "वे केवल राष्ट्रपति के सलाहकार होते हैं"], ans: 0, exp: "कैबिनेट मंत्री मंत्रिपरिषद के सबसे वरिष्ठ और प्रभावशाली सदस्य होते हैं जो महत्वपूर्ण मंत्रालयों का नेतृत्व करते हैं और कैबिनेट की बैठकों में भाग लेते हैं।" },
+      { num: 27, q: "मंत्रिपरिषद में 'स्वतंत्र प्रभार वाले राज्य मंत्री' (Minister of State with Independent Charge) कौन होते हैं?", opts: ["ऐसे राज्य मंत्री जिन्हें किसी विभाग/मंत्रालय का स्वतंत्र प्रभार दिया जाता है और वे कैबिनेट मंत्री के अधीन न रहकर स्वयं उस विभाग के कार्य देखते हैं (आवश्यकतानुसार कैबिनेट बैठक में आमंत्रित किए जा सकते हैं)", "वे केवल जिला स्तर पर कार्य करते हैं", "वे बिना किसी विभाग के केवल सलाह देते हैं", "वे केवल लोकसभा अध्यक्ष के अधीन होते हैं"], ans: 0, exp: "स्वतंत्र प्रभार वाले राज्य मंत्री अपने आवंटित मंत्रालय/विभाग के स्वतंत्र प्रभारी होते हैं।" },
+      { num: 28, q: "मंत्रिपरिषद में 'राज्य मंत्री' (Minister of State — MoS) सामान्यतः किसके साथ या किसके अधीन कार्य करते हैं?", opts: ["संबंधित कैबिनेट मंत्री के साथ संलग्न होकर उनके विभागों के कार्यों में सहायता करते हैं (या स्वतंत्र प्रभार न होने पर मंत्रालय के कार्यों का दायित्व संभालते हैं)", "केवल मुख्य न्यायाधीश के अधीन", "केवल मुख्य निर्वाचन आयुक्त के अधीन", "केवल राज्यपाल के अधीन"], ans: 0, exp: "सामान्य राज्य मंत्री कैबिनेट मंत्रियों के साथ संलग्न रहते हैं और उन्हें सौंपे गए विषयों व संसदीय कार्यों में सहायता प्रदान करते हैं।" },
+      { num: 29, q: "क्या 'उपमंत्री' (Deputy Minister) को कैबिनेट या राज्य मंत्री की तरह स्वतंत्र प्रभार दिया जाता है?", opts: ["सामान्यतः नहीं, उपमंत्री कैबिनेट मंत्री या राज्य मंत्री के अधीन रहकर प्रशासनिक, संसदीय व विभागीय कार्यों में सहायता करते हैं", "हाँ, उन्हें हमेशा स्वतंत्र मंत्रालय मिलता है", "वे कैबिनेट की स्थायी अध्यक्षता करते हैं", "यह पद संवैधानिक है"], ans: 0, exp: "उपमंत्री वरिष्ठ मंत्रियों के अधीन कार्य करते हैं और उन्हें स्वतंत्र प्रभार नहीं दिया जाता।" },
+      { num: 30, q: "यदि लोकसभा में 'विश्वास मत' (Confidence Motion) पारित न हो पाए या सरकार अल्पमत में आ जाए, तो प्रधानमंत्री और मंत्रिपरिषद को क्या करना होता है?", opts: ["त्यागपत्र देना होता है (अनुच्छेद 75(3) के अनुसार मंत्रिपरिषद लोकसभा के प्रति सामूहिक रूप से उत्तरदायी है)", "राज्यसभा में बहुमत सिद्ध करना होता है", "सर्वोच्च न्यायालय में अपील करनी होती है", "कोई प्रभाव नहीं पड़ता"], ans: 0, exp: "अनुच्छेद 75(3) के सामूहिक उत्तरदायित्व के सिद्धांत के तहत लोकसभा में विश्वास खोने पर मंत्रिपरिषद को पद छोड़ना पड़ता है।" },
+      { num: 31, q: "सामूहिक उत्तरदायित्व (Collective Responsibility, अनुच्छेद 75(3)) का व्यावहारिक अर्थ क्या है?", opts: ["मंत्रिपरिषद के सभी सदस्य लोकसभा के प्रति सामूहिक रूप से उत्तरदायी हैं; यदि किसी एक मंत्री के विरुद्ध भी लोकसभा में निंदा/अविश्वास या नीतिगत पराजय होती है तो इसका प्रभाव पूरी मंत्रिपरिषद पर पड़ता है और कैबिनेट के भीतर मतभेद के बावजूद बाहर एकजुट रुख अपनाया जाता है", "प्रत्येक मंत्री केवल अपने विभाग के लिए अकेले जिम्मेदार होता है और बाकी मंत्रिपरिषद से उसका संबंध नहीं होता", "मंत्री केवल राष्ट्रपति के प्रति उत्तरदायी होते हैं", "यह केवल राज्यसभा तक सीमित है"], ans: 0, exp: "सामूहिक उत्तरदायित्व का अर्थ है कि मंत्रिपरिषद एक टीम के रूप में कार्य करती है और लोकसभा के प्रति संयुक्त रूप से उत्तरदायी होती है।" },
+      { num: 32, q: "प्रधानमंत्री द्वारा किसी मंत्री को पद से हटाने या त्यागपत्र देने के लिए कहने की स्थिति में क्या होता है?", opts: ["प्रधानमंत्री की सलाह पर राष्ट्रपति उस मंत्री को हटा सकते हैं या मंत्री त्यागपत्र दे देते हैं (अनुच्छेद 75(1) व 75(2))", "राष्ट्रपति बिना प्रधानमंत्री की सलाह के किसी भी मंत्री को नहीं हटाते", "लोकसभा अध्यक्ष मंत्री को हटाते हैं", "राज्यसभा सभापति मंत्री को हटाते हैं"], ans: 0, exp: "अनुच्छेद 75(1) के अनुसार मंत्रियों की नियुक्ति प्रधानमंत्री की सलाह पर राष्ट्रपति करते हैं, इसलिए प्रधानमंत्री के परामर्श से ही मंत्रियों में फेरबदल या हटाने की कार्रवाई होती है।" },
+      { num: 33, q: "प्रधानमंत्री के कार्यालय (PMO) और कैबिनेट सचिवालय (Cabinet Secretariat) के संबंध में कौन-सा कथन सही है?", opts: ["PMO प्रधानमंत्री को नीतिगत, प्रशासनिक व समन्वय संबंधी सहायता प्रदान करता है, जबकि कैबिनेट सचिवालय कैबिनेट की बैठकों के कार्यसूची/अभिलेख व मंत्रालयों के बीच प्रशासनिक समन्वय का प्रमुख माध्यम है (कैबिनेट सचिव सिविल सेवा के वरिष्ठतम अधिकारी होते हैं)", "दोनों एक ही संस्था हैं और इनमें कोई अंतर नहीं है", "कैबिनेट सचिवालय सर्वोच्च न्यायालय के अधीन होता है", "PMO का प्रमुख मुख्य न्यायाधीश होता है"], ans: 0, exp: "PMO प्रधानमंत्री को प्रत्यक्ष सहायता देता है और कैबिनेट सचिवालय कैबिनेट व अंतर-मंत्रालयी समन्वय की प्रशासनिक रीढ़ है।" },
+      { num: 34, q: "क्या भारत का प्रधानमंत्री किसी राज्य का मुख्यमंत्री भी रह चुका हो सकता है?", opts: ["हाँ, कई प्रधानमंत्री (जैसे मोरारजी देसाई, चरण सिंह, वी. पी. सिंह, पी. वी. नरसिम्हा राव, एच. डी. देवेगौड़ा और नरेंद्र मोदी) पहले मुख्यमंत्री भी रहे हैं", "नहीं, मुख्यमंत्री रह चुका व्यक्ति प्रधानमंत्री नहीं बन सकता", "यह संवैधानिक रूप से वर्जित है", "केवल उत्तर प्रदेश का मुख्यमंत्री ही बन सकता है"], ans: 0, exp: "संविधान में मुख्यमंत्री रह चुके व्यक्ति के प्रधानमंत्री बनने पर कोई रोक नहीं है और कई नेता पहले मुख्यमंत्री रहे हैं।" },
+      { num: 35, q: "संविधान के किस अनुच्छेद के अनुसार भारत सरकार के कार्य संचालन के लिए बनाए गए नियमों के अधीन मंत्रियों में कार्य का आबंटन किया जाता है?", opts: ["अनुच्छेद 77(3)", "अनुच्छेद 72", "अनुच्छेद 76", "अनुच्छेद 80"], ans: 0, exp: "अनुच्छेद 77(3) के अनुसार राष्ट्रपति भारत सरकार के कारबार के अधिक सुविधाजनक संचालन के लिए और मंत्रियों में कार्य के आबंटन के लिए नियम बनाते हैं।" },
+      { num: 36, q: "जब कोई व्यक्ति मंत्री बनता है, तो 'पद की शपथ' (Oath of Office) के साथ दूसरी कौन-सी शपथ लेता है? (तीसरी अनुसूची)", opts: ["गोपनीयता की शपथ (Oath of Secrecy)", "संपत्ति की शपथ", "न्यायिक शपथ", "सैन्य शपथ"], ans: 0, exp: "तीसरी अनुसूची के अनुसार संघ के मंत्री 'पद की शपथ' और 'गोपनीयता की शपथ' लेते हैं।" },
+      { num: 37, q: "यदि कोई व्यक्ति संसद का सदस्य हुए बिना मंत्री बनता है (अनुच्छेद 75(5)), तो 6 माह के भीतर उसे कहाँ का सदस्य बनना होता है?", opts: ["संसद के किसी भी सदन (लोकसभा या राज्यसभा) का", "केवल राज्य विधान परिषद का", "केवल जिला परिषद का", "किसी भी सदन की आवश्यकता नहीं है"], ans: 0, exp: "अनुच्छेद 75(5) के अनुसार उसे 6 माह के भीतर संसद के किसी सदन (लोकसभा या राज्यसभा) का सदस्य बनना आवश्यक है।" },
+      { num: 38, q: "क्या 91वें संविधान संशोधन अधिनियम, 2003 के अनुसार किसी राज्य की मंत्रिपरिषद की तरह केंद्र में भी मंत्रियों की संख्या पर सीमा लागू है?", opts: ["हाँ, केंद्र में प्रधानमंत्री सहित मंत्रियों की अधिकतम संख्या लोकसभा की कुल सदस्य संख्या के 15% तक सीमित है (अनुच्छेद 75(1A))", "नहीं, केंद्र में कोई सीमा नहीं है", "केंद्र में सीमा 30% है", "केंद्र में सीमा 5% है"], ans: 0, exp: "अनुच्छेद 75(1A) के अनुसार प्रधानमंत्री सहित मंत्रियों की कुल संख्या लोकसभा की कुल सदस्य संख्या के 15% से अधिक नहीं हो सकती।" },
+      { num: 39, q: "यदि 91वें संविधान संशोधन अधिनियम, 2003 के अनुसार किसी सदन का कोई सदस्य दलबदल के कारण निरर्हित (Disqualified) हो जाता है, तो क्या वह मंत्री बनने के लिए अयोग्य होता है? (अनुच्छेद 75(1B))", opts: ["हाँ, अनुच्छेद 75(1B) के अनुसार दसवीं अनुसूची के अधीन निरर्हित सदस्य उस अवधि तक मंत्री नियुक्त होने के लिए अनर्हित होगा जब तक उसकी सदस्यता की अवधि समाप्त न हो जाए या वह पुनः निर्वाचित न हो जाए", "नहीं, वह तुरंत मंत्री बन सकता है", "केवल 1 माह के लिए अयोग्य होता है", "यह नियम केवल राज्यपाल पर लागू होता है"], ans: 0, exp: "अनुच्छेद 75(1B) दलबदल से अयोग्य ठहराए गए सदस्य को मंत्री बनने से रोकता है।" },
+      { num: 40, q: "संविधान के अनुच्छेद 78(b) के अनुसार प्रधानमंत्री का क्या कर्तव्य है?", opts: ["संघ के कार्यकलापों के प्रशासन संबंधी और विधान विषयक प्रस्थापनाओं संबंधी ऐसी जानकारी देना जो राष्ट्रपति मांगे", "केवल बजट तैयार करना", "केवल राज्यसभा की अध्यक्षता करना", "केवल उच्च न्यायालय के न्यायाधीश चुनना"], ans: 0, exp: "अनुच्छेद 78(b) के अनुसार प्रधानमंत्री राष्ट्रपति को ऐसी जानकारी देंगे जो राष्ट्रपति संघ के कार्यकलापों के प्रशासन और विधान संबंधी प्रस्तावों के संबंध में मांगें।" },
+      { num: 41, q: "क्या प्रधानमंत्री मंत्रिपरिषद की बैठकों की अध्यक्षता करते हैं?", opts: ["हाँ, प्रधानमंत्री मंत्रिपरिषद और मंत्रिमंडल (Cabinet) की बैठकों की अध्यक्षता करते हैं और उनका एजेंडा व संचालन निर्देशित करते हैं", "नहीं, राष्ट्रपति प्रत्येक कैबिनेट बैठक की अध्यक्षता करते हैं", "लोकसभा अध्यक्ष अध्यक्षता करते हैं", "उपराष्ट्रपति अध्यक्षता करते हैं"], ans: 0, exp: "संसदीय व्यवस्था में प्रधानमंत्री मंत्रिपरिषद व कैबिनेट की बैठकों की अध्यक्षता करते हैं और सरकार की नीतियों को दिशा देते हैं।" },
+      { num: 42, q: "संसद में सरकार की नीतियों व विधेयकों का मुख्य प्रवक्ता और सदन का नेता (लोकसभा में यदि सदस्य हों) सामान्यतः कौन होता है?", opts: ["प्रधानमंत्री", "मुख्य निर्वाचन आयुक्त", "महान्यायवादी", "CAG"], ans: 0, exp: "प्रधानमंत्री सरकार के मुख्य नेतृत्वकर्ता और नीतियों के प्रमुख प्रवक्ता होते हैं।" },
+      { num: 43, q: "क्या मंत्रिपरिषद की सलाह के बिना राष्ट्रपति सामान्य परिस्थितियों में अपनी संवैधानिक शक्तियों का प्रयोग कर सकते हैं? (अनुच्छेद 74(1))", opts: ["नहीं, अनुच्छेद 74(1) के अनुसार राष्ट्रपति को सहायता और सलाह देने के लिए मंत्रिपरिषद होगी और वे ऐसी सलाह के अनुसार कार्य करेंगे (संवैधानिक सीमाओं के भीतर)", "हाँ, हर निर्णय राष्ट्रपति स्वयं लेते हैं", "केवल प्रधानमंत्री के बिना किसी सलाह के", "केवल वित्त सचिव की सलाह से"], ans: 0, exp: "अनुच्छेद 74(1) भारतीय संसदीय कार्यपालिका का मूल आधार है जिसके अनुसार राष्ट्रपति मंत्रिपरिषद की सलाह के अनुसार कार्य करते हैं।" },
+      { num: 44, q: "यदि कोई व्यक्ति प्रधानमंत्री नियुक्त होता है और वह संसद के किसी भी सदन का सदस्य नहीं है, तो उसे कितने समय के भीतर संसद का सदस्य बनना होगा?", opts: ["6 मास के भीतर (अनुच्छेद 75(5) के प्रावधान के अनुसार)", "1 वर्ष के भीतर", "2 वर्ष के भीतर", "कोई बाध्यता नहीं है"], ans: 0, exp: "अनुच्छेद 75(5) के अंतर्गत मंत्री (जिसमें प्रधानमंत्री भी शामिल हैं) को निरंतर 6 मास के भीतर संसद के किसी सदन का सदस्य होना आवश्यक है।" },
+      { num: 45, q: "भारत में 'संसदीय कार्यपालिका' (Parliamentary Executive) में 'नाममात्र की कार्यपालिका' और 'वास्तविक कार्यपालिका' क्रमशः किसे माना जाता है?", opts: ["नाममात्र की कार्यपालिका: राष्ट्रपति; वास्तविक कार्यपालिका: प्रधानमंत्री और मंत्रिपरिषद", "नाममात्र: प्रधानमंत्री; वास्तविक: राष्ट्रपति", "नाममात्र: मुख्य न्यायाधीश; वास्तविक: राज्यपाल", "नाममात्र: लोकसभा अध्यक्ष; वास्तविक: उपराष्ट्रपति"], ans: 0, exp: "संसदीय शासन प्रणाली में राष्ट्रपति संवैधानिक/नाममात्र प्रमुख और प्रधानमंत्री व मंत्रिपरिषद वास्तविक कार्यपालिका (Real Executive) होते हैं।" },
+      { num: 46, q: "क्या किसी राज्य की विधानसभा के भंग होने का प्रभाव केंद्र की मंत्रिपरिषद पर पड़ता है?", opts: ["नहीं, केंद्र की मंत्रिपरिषद लोकसभा के प्रति सामूहिक रूप से उत्तरदायी होती है, राज्य विधानसभा के भंग होने से उस पर कोई प्रभाव नहीं पड़ता", "हाँ, केंद्र की मंत्रिपरिषद भंग हो जाती है", "केवल उस राज्य के मंत्रियों का पद जाता है", "राष्ट्रपति को त्यागपत्र देना पड़ता है"], ans: 0, exp: "केंद्र की मंत्रिपरिषद अनुच्छेद 75(3) के अनुसार लोकसभा के प्रति उत्तरदायी है, राज्य विधानसभाओं से नहीं।" },
+      { num: 47, q: "प्रधानमंत्री की सिफारिश पर लोकसभा को समय से पूर्व विघटित (Dissolve) करने का अधिकार किसके पास है? (अनुच्छेद 85(2)(b))", opts: ["राष्ट्रपति के पास (मंत्रिपरिषद/प्रधानमंत्री की सलाह पर)", "केवल लोकसभा अध्यक्ष के पास", "केवल मुख्य न्यायाधीश के पास", "केवल राज्यसभा सभापति के पास"], ans: 0, exp: "अनुच्छेद 85(2)(b) के तहत राष्ट्रपति लोकसभा का विघटन करते हैं, जो संसदीय परंपरा में प्रधानमंत्री व मंत्रिपरिषद की सलाह पर होता है।" },
+      { num: 48, q: "क्या एक ही व्यक्ति एक साथ केंद्रीय मंत्री और राज्य मंत्री दोनों पदों पर रह सकता है?", opts: ["नहीं, मंत्रिपरिषद में प्रत्येक मंत्री की एक विशिष्ट श्रेणी व दायित्व निर्धारित होता है", "हाँ, हमेशा दोनों पदों पर रहते हैं", "केवल आपातकाल में रह सकते हैं", "केवल 15 दिन के लिए रह सकते हैं"], ans: 0, exp: "मंत्रिपरिषद में कैबिनेट मंत्री, राज्य मंत्री और उपमंत्री अलग-अलग श्रेणियाँ हैं।" },
+      { num: 49, q: "संविधान के किस अनुच्छेद में यह कहा गया है कि सभी मंत्रिपरिषद के निर्णय और विधान विषयक प्रस्ताव राष्ट्रपति को संसूचित किए जाएंगे?", opts: ["अनुच्छेद 78(a)", "अनुच्छेद 61", "अनुच्छेद 110", "अनुच्छेद 280"], ans: 0, exp: "अनुच्छेद 78(a) के अनुसार प्रधानमंत्री का यह कर्तव्य है कि वे मंत्रिपरिषद के सभी विनिश्चय राष्ट्रपति को संसूचित करें।" },
+      { num: 50, q: "प्रधानमंत्री और मंत्रिपरिषद के संबंध में सही कथन चुनिए:", opts: ["अनुच्छेद 74 में मंत्रिपरिषद व सलाह का प्रावधान है, अनुच्छेद 75 में नियुक्ति, संख्या सीमा (15%), शपथ व सामूहिक उत्तरदायित्व (लोकसभा के प्रति) है, और अनुच्छेद 78 में प्रधानमंत्री के सूचना संबंधी कर्तव्य हैं", "मंत्रिपरिषद राज्यसभा के प्रति सामूहिक रूप से उत्तरदायी होती है", "मंत्रियों की संख्या पर कोई संवैधानिक सीमा नहीं है", "प्रधानमंत्री को महाभियोग से हटाया जाता है"], ans: 0, exp: "अनुच्छेद 74, 75, 77 और 78 भारतीय संविधान में प्रधानमंत्री और मंत्रिपरिषद के मुख्य संवैधानिक उपबंध हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic13Unlocked() {
+      if (TOPIC13_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC13_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC13_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 13 सेक्शन 2: Q26–Q50)",
+        "------------------------------------------------------------------------------------------",
+        "1. Topic 13: प्रधानमंत्री और मंत्रिपरिषद (Q26-Q50) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "==========================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic13_PM_CouncilOfMinisters_Q26_Q50_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic13Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

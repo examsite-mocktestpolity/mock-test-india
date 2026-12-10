@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T3 S1 (Q1-Q25)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>3. भारतीय संविधान की प्रस्तावना — सेक्शन 1 (Q1–Q25)</strong> • Pack Code: <strong id="packCodeText">T3-S1</strong></p>
+
+    <div class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 3 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong> (Topic 4 और Topic 5 का भी Full Topic टेस्ट + PDF = <strong>₹6</strong>)।<br/>
+      • कोई भी टॉपिक टेस्ट लेने पर उस टॉपिक का टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 3 अनलॉक होने पर Topic 3 के आगे के सेक्शन बार-बार ब्लॉक नहीं होंगे (पूरा Topic 3 टेस्ट + PDF उपलब्ध रहेगा)।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T3-S1)</h3>
+      <p><strong>पैक का नाम:</strong> 3. भारतीय संविधान की प्रस्तावना — सेक्शन 1 (Q1–Q25) | <strong>Full Topic 3 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T3-S1</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" />
+      <br />
+      <button class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>3. भारतीय संविधान की प्रस्तावना — सेक्शन 1 (Q1–Q25)</strong> • समय: <span id="secLeft">35</span>s
+        <button class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 3 (प्रस्तावना) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 3 + फ्री Topic 1 व 2)</button>
+        <button class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div style="margin-top:8px;">
+        <img id="qrImg" alt="Navi UPI QR Code" width="160" height="160" style="border:1px solid #cbd5e1; background:#fff; padding:6px; border-radius:6px;" />
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 3 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T3-S1</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T3-S1-V3";
+    const TOPIC3_GLOBAL_KEY = "myexamsite_topic3_unlocked";
+
+    const ALLOWED_CODES = [
+      "AVNI01",
+      "TULSI02",
+      "AAROHI03",
+      "SANTOSHI04",
+      "AARADHYA05",
+      "GAURI06",
+      "RADHIKA07",
+      "SURYA08"
+    ];
+
+    const Q_LIST = [
+      { num: 1, q: "भारतीय संविधान की प्रस्तावना किस पर आधारित है?", opts: ["उद्देश्य प्रस्ताव (Objectives Resolution)", "क्रिप्स प्रस्ताव", "वेवेल योजना", "साइमन रिपोर्ट"], ans: 0, exp: "जवाहरलाल नेहरू द्वारा प्रस्तुत उद्देश्य प्रस्ताव का संशोधित रूप ही संविधान की प्रस्तावना का आधार बना।" },
+      { num: 2, q: "संविधान की प्रस्तावना में अब तक कितनी बार संशोधन किया गया है?", opts: ["केवल 1 बार", "2 बार", "3 बार", "एक भी बार नहीं"], ans: 0, exp: "प्रस्तावना में केवल एक बार 42वें संविधान संशोधन अधिनियम, 1976 द्वारा संशोधन किया गया है।" },
+      { num: 3, q: "42वें संविधान संशोधन, 1976 द्वारा प्रस्तावना में कौन-से तीन नए शब्द जोड़े गए?", opts: ["समाजवादी, पंथनिरपेक्ष और अखंडता", "संप्रभु, लोकतांत्रिक और गणराज्य", "न्याय, स्वतंत्रता और समता", "बंधुता, एकता और गरिमा"], ans: 0, exp: "42वें संशोधन (1976) से प्रस्तावना में 'समाजवादी', 'पंथनिरपेक्ष' और 'अखंडता' शब्द जोड़े गए।" },
+      { num: 4, q: "प्रस्तावना के अनुसार संविधान में शक्ति का अंतिम स्रोत (सत्ता का स्रोत) कौन है?", opts: ["भारत की जनता ('हम भारत के लोग')", "संसद", "राष्ट्रपति", "सर्वोच्च न्यायालय"], ans: 0, exp: "प्रस्तावना 'हम भारत के लोग' से शुरू होती है, जो दर्शाता है कि शक्ति का अंतिम स्रोत भारत की जनता है।" },
+      { num: 5, q: "प्रस्तावना में भारत को किस प्रकार का राज्य घोषित किया गया है (वर्तमान स्वरूप)?", opts: ["संपूर्ण प्रभुत्व संपन्न, समाजवादी, पंथनिरपेक्ष, लोकतांत्रिक गणराज्य", "केवल लोकतांत्रिक राजतंत्र", "केवल संघीय एकात्मक राज्य", "धार्मिक गणराज्य"], ans: 0, exp: "वर्तमान प्रस्तावना के अनुसार भारत एक संपूर्ण प्रभुत्व संपन्न, समाजवादी, पंथनिरपेक्ष, लोकतांत्रिक गणराज्य है।" },
+      { num: 6, q: "'गणराज्य' (Republic) शब्द का मुख्य अर्थ क्या है?", opts: ["राज्य का प्रमुख (राष्ट्रपति) निर्वाचित होता है, वंशानुगत नहीं", "प्रधानमंत्री वंशानुगत होता है", "केवल एक ही दल का शासन होता है", "न्यायालय की शक्ति समाप्त होती है"], ans: 0, exp: "गणराज्य का अर्थ है कि राष्ट्र का प्रमुख निर्वाचित होता है और कोई विशेषाधिकार प्राप्त वर्ग नहीं होता।" },
+      { num: 7, q: "प्रस्तावना में कितने प्रकार के 'न्याय' का उल्लेख है?", opts: ["3 प्रकार (सामाजिक, आर्थिक और राजनीतिक)", "2 प्रकार", "4 प्रकार", "5 प्रकार"], ans: 0, exp: "प्रस्तावना में सामाजिक, आर्थिक और राजनीतिक न्याय का उल्लेख किया गया है।" },
+      { num: 8, q: "प्रस्तावना में कितने प्रकार की 'स्वतंत्रता' का उल्लेख है?", opts: ["5 प्रकार (विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना)", "3 प्रकार", "4 प्रकार", "6 प्रकार"], ans: 0, exp: "प्रस्तावना में विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना की स्वतंत्रता का उल्लेख है।" },
+      { num: 9, q: "प्रस्तावना में किन दो प्रकार की 'समता' का उल्लेख है?", opts: ["प्रतिष्ठा और अवसर की समता", "आय और संपत्ति की समता", "शिक्षा और रोजगार की समता", "मतदान और आयु की समता"], ans: 0, exp: "प्रस्तावना में प्रतिष्ठा और अवसर की समता का उल्लेख किया गया है।" },
+      { num: 10, q: "किस वाद में सर्वोच्च न्यायालय ने यह स्पष्ट किया कि प्रस्तावना संविधान का अभिन्न अंग है और इसमें अनुच्छेद 368 के तहत संशोधन हो सकता है (बशर्ते मूल ढाँचे को नुकसान न पहुँचे)?", opts: ["केशवानंद भारती बनाम केरल राज्य (1973)", "बेरुबारी संघ वाद (1960)", "ए.के. गोपालन वाद (1950)", "शंकरी प्रसाद वाद (1951)"], ans: 0, exp: "केशवानंद भारती वाद (1973) में प्रस्तावना को संविधान का अंग माना गया और मूल ढाँचे के सिद्धांत के अधीन संशोधन योग्य बताया गया।" },
+      { num: 11, q: "किस वाद में सर्वोच्च न्यायालय ने यह माना कि प्रस्तावना संविधान का अंग है और इसकी विशेष भूमिका है (एलआईसी ऑफ इंडिया केस)?", opts: ["भारतीय जीवन बीमा निगम (LIC) वाद (1995)", "बेरुबारी वाद (1960)", "इंद्रा साहनी वाद (1992)", "मेनका गांधी वाद (1978)"], ans: 0, exp: "एलआईसी ऑफ इंडिया वाद (1995) में भी न्यायालय ने दोहराया कि प्रस्तावना संविधान का आंतरिक हिस्सा है।" },
+      { num: 12, q: "संविधान की प्रस्तावना को 'संविधान की कुंजी' या 'संविधान का परिचय-पत्र' किसने कहा है?", opts: ["एन.ए. पालकीवाला", "डॉ. बी.आर. अंबेडकर", "जवाहरलाल नेहरू", "डॉ. राजेंद्र प्रसाद"], ans: 0, exp: "प्रसिद्ध संविधान विशेषज्ञ एन.ए. पालकीवाला ने प्रस्तावना को संविधान का 'परिचय-पत्र' कहा था।" },
+      { num: 13, q: "संविधान की प्रस्तावना में 'अखंडता' शब्द किस उद्देश्य से जोड़ा गया?", opts: ["राष्ट्र की एकता और अखंडता को सुदृढ़ करने के लिए", "राज्यों को अलग करने के लिए", "न्यायालय की शक्ति घटाने के लिए", "चुनाव टालने के लिए"], ans: 0, exp: "'एकता और अखंडता' वाक्यांश राष्ट्र की भौगोलिक व संवैधानिक अखंडता बनाए रखने के महत्व को दर्शाता है।" },
+      { num: 14, q: "प्रस्तावना में 'पंथनिरपेक्ष' (Secular) शब्द का अर्थ क्या है?", opts: ["राज्य का अपना कोई आधिकारिक धर्म नहीं है और सभी धर्मों के प्रति समान व्यवहार है", "राज्य केवल एक धर्म को बढ़ावा देता है", "धर्म का पूर्ण निषेध है", "केवल अल्पसंख्यक धर्म मान्य हैं"], ans: 0, exp: "भारतीय संदर्भ में पंथनिरपेक्षता का अर्थ है कि राज्य किसी धर्म को बढ़ावा नहीं देता और सभी धर्मों को समान सम्मान देता है।" },
+      { num: 15, q: "भारतीय संविधान की प्रस्तावना में 'समाजवादी' शब्द किस प्रकार के समाजवाद को दर्शाता है?", opts: ["लोकतांत्रिक समाजवाद", "साम्यवादी तानाशाही", "पूंजीवादी समाजवाद", "सैन्य समाजवाद"], ans: 0, exp: "भारत का समाजवाद 'लोकतांत्रिक समाजवाद' है, जहाँ मिश्रित अर्थव्यवस्था और लोकतांत्रिक माध्यमों से सामाजिक-आर्थिक समानता का लक्ष्य है।" },
+      { num: 16, q: "क्या प्रस्तावना न्यायालय द्वारा प्रवर्तनीय (Enforceable) है?", opts: ["नहीं, यह वाद-योग्य (Justiciable) नहीं है", "हाँ, सीधे अनुच्छेद 32 से लागू होती है", "केवल उच्च न्यायालय में लागू होती है", "केवल आपातकाल में लागू होती है"], ans: 0, exp: "प्रस्तावना की व्यवस्थाएँ न्यायालय में सीधे वाद-योग्य/प्रवर्तनीय नहीं हैं, परंतु संविधान की व्याख्या में मार्गदर्शक हैं।" },
+      { num: 17, q: "क्या प्रस्तावना विधायिका की शक्ति का स्रोत या उस पर प्रतिबंध है?", opts: ["नहीं, यह न तो विधायिका को शक्ति देती है और न ही उसकी शक्तियों पर प्रतिबंध लगाती है", "हाँ, यह संसद को भंग कर सकती है", "हाँ, यह कानून रद्द कर सकती है", "यह केवल बजट तय करती है"], ans: 0, exp: "प्रस्तावना न तो विधायिका की शक्ति का स्रोत है और न ही उस पर सीधा प्रतिबंध लगाती है।" },
+      { num: 18, q: "प्रस्तावना में 'बंधुता' (Fraternity) शब्द किस बात को सुनिश्चित करता है?", opts: ["व्यक्ति की गरिमा और राष्ट्र की एकता व अखंडता", "केवल क्षेत्रीय भाषा", "केवल कर संग्रह", "सैन्य अनुशासन"], ans: 0, exp: "प्रस्तावना के अनुसार बंधुता व्यक्ति की गरिमा और राष्ट्र की एकता व अखंडता सुनिश्चित करती है।" },
+      { num: 19, q: "संविधान की प्रस्तावना में किस तिथि का उल्लेख है?", opts: ["26 नवंबर 1949", "26 जनवरी 1950", "15 अगस्त 1947", "9 दिसंबर 1946"], ans: 0, exp: "प्रस्तावना के अंत में 'मिति मार्गशीर्ष शुक्ला सप्तमी संवत् दो हजार छह विक्रमी' (26 नवंबर 1949) का उल्लेख है।" },
+      { num: 20, q: "संविधान की प्रस्तावना में न्याय, स्वतंत्रता और समता के आदर्श किस क्रांति से प्रेरित माने जाते हैं?", opts: ["रूसी क्रांति (न्याय) और फ्रांसीसी क्रांति (स्वतंत्रता, समता, बंधुता)", "अमेरिकी क्रांति मात्र", "औद्योगिक क्रांति", "गौरवपूर्ण क्रांति"], ans: 0, exp: "सामाजिक, आर्थिक व राजनीतिक न्याय का आदर्श रूसी क्रांति (1917) और स्वतंत्रता, समता व बंधुता फ्रांसीसी क्रांति (1789–1799) से प्रेरित माने जाते हैं।" },
+      { num: 21, q: "प्रस्तावना में 'संप्रभु' (Sovereign) शब्द का क्या अर्थ है?", opts: ["भारत आंतरिक और बाह्य रूप से स्वतंत्र है और किसी बाहरी शक्ति के अधीन नहीं है", "भारत ब्रिटिश क्राउन के अधीन है", "भारत केवल संयुक्त राष्ट्र के आदेश से चलता है", "राज्यों को अलग होने का अधिकार है"], ans: 0, exp: "संप्रभुता का अर्थ है कि भारत अपने आंतरिक व विदेशी मामलों में स्वतंत्र निर्णय लेने में सक्षम है।" },
+      { num: 22, q: "संविधान की प्रस्तावना में 'लोकतांत्रिक' (Democratic) शब्द किस सिद्धांत को दर्शाता है?", opts: ["संविधान की सर्वोच्चता और जनता में निहित अंतिम शक्ति", "केवल नाममात्र के चुनाव", "नौकरशाही शासन", "सैन्य शासन"], ans: 0, exp: "लोकतांत्रिक व्यवस्था में शासन की शक्ति जनता के चुने हुए प्रतिनिधियों के माध्यम से संचालित होती है।" },
+      { num: 23, q: "किसने संविधान की प्रस्तावना को 'हमारे संप्रभु लोकतांत्रिक गणराज्य का भविष्यफल' (Horoscope of our Sovereign Democratic Republic) कहा था?", opts: ["के.एम. मुंशी", "डॉ. बी.आर. अंबेडकर", "महात्मा गांधी", "सरदार पटेल"], ans: 0, exp: "संविधान सभा के सदस्य के.एम. मुंशी ने प्रस्तावना को हमारे संप्रभु लोकतांत्रिक गणराज्य का भविष्यफल कहा था।" },
+      { num: 24, q: "यदि संविधान के किसी अनुच्छेद की भाषा अस्पष्ट हो, तो न्यायालय किसकी सहायता से उसका अर्थ स्पष्ट कर सकता है?", opts: ["संविधान की प्रस्तावना", "केवल विदेशी कानून", "केवल समाचार पत्र", "केवल अध्यादेश"], ans: 0, exp: "जहाँ संवैधानिक प्रावधान की भाषा अस्पष्ट या संदिग्ध हो, वहाँ प्रस्तावना व्याख्या में सहायक होती है।" },
+      { num: 25, q: "प्रस्तावना के किस भाग में 'अंगीकृत, अधिनियमित और आत्मार्पित' शब्द आते हैं?", opts: ["अंतिम पंक्ति में", "सबसे पहले शब्द के रूप में", "न्याय वाले खंड में", "गणराज्य वाले खंड में"], ans: 0, exp: "प्रस्तावना के अंतिम वाक्य में कहा गया है कि हम अपनी संविधान सभा में आज 26 नवंबर 1949 को एतद्द्वारा इस संविधान को अंगीकृत, अधिनियमित और आत्मार्पित करते हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    async function sha256Hex(str) {
+      const enc = new TextEncoder().encode(str);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const imgEl = document.getElementById("qrImg");
+      if (!cleanUpi) return;
+      labelEl.textContent = "UPI: " + cleanUpi;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
+      imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(upiUrl);
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    async function unlockSection() {
+      const entered = (document.getElementById("unlockInput").value || "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+      if (ALLOWED_CODES.includes(entered)) {
+        const h = await sha256Hex(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, h);
+        localStorage.setItem(TOPIC3_GLOBAL_KEY, "FULL_UNLOCKED");
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री)",
+        "--------------------------------------------------",
+        "1. Topic 3: भारतीय संविधान की प्रस्तावना (Q1-Q25) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF शामिल नहीं है।",
+        "==================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic3_Prastavana_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    const savedHash = localStorage.getItem("unlocked_" + PACK_ID);
+    const topic3Flag = localStorage.getItem(TOPIC3_GLOBAL_KEY);
+    if (topic3Flag === "FULL_UNLOCKED" || savedHash) {
+      Promise.all(ALLOWED_CODES.map(c => sha256Hex(c))).then(hashes => {
+        if (topic3Flag === "FULL_UNLOCKED" || hashes.includes(savedHash)) {
+          openQuizView();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

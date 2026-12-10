@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T2 S2</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>2. संविधान सभा — सेक्शन 2 (Q26–Q50)</strong> • समय: <span id="secLeft">35</span>s</p>
+
+    <div id="homeBox">
+      <div id="qArea"></div>
+      <button class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+      <button class="nav" onclick="nextQ()">अगला प्रश्न</button>
+      <button class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+    </div>
+
+    <div id="resultBox">
+      <h2>परिणाम और विश्लेषण</h2>
+      <p id="scoreText"></p>
+      <div id="analysisList"></div>
+      <button class="nav" onclick="goHome()">दोबारा हल करें</button>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const Q_LIST = [
+      { num: 26, q: "जवाहरलाल नेहरू द्वारा प्रस्तुत 'उद्देश्य प्रस्ताव' को संविधान सभा ने कब स्वीकृत किया था?", opts: ["22 जनवरी 1947", "13 दिसंबर 1946", "26 नवंबर 1949", "26 जनवरी 1950"], ans: 0, exp: "संविधान सभा ने 22 जनवरी 1947 को सर्वसम्मति से उद्देश्य प्रस्ताव स्वीकार किया।" },
+      { num: 27, q: "संविधान सभा की कुल सदस्यों में महिला सदस्यों की संख्या कितनी थी?", opts: ["15 महिला सदस्य", "10 महिला सदस्य", "20 महिला सदस्य", "12 महिला सदस्य"], ans: 0, exp: "संविधान सभा में कुल 15 महिला सदस्य थीं।" },
+      { num: 28, q: "संविधान सभा द्वारा 'हाथी' (Elephant) को किस रूप में अपनाया गया था?", opts: ["संविधान सभा के प्रतीक (मुहर)", "राष्ट्रीय पशु", "संसद के ध्वज", "राष्ट्रगान के प्रतीक"], ans: 0, exp: "संविधान सभा के प्रतीक/मुहर के रूप में हाथी को अपनाया गया था।" },
+      { num: 29, q: "भारतीय संविधान की मूल प्रति को अपने सुंदर सुलेख (Calligraphy) में किसने लिखा था?", opts: ["प्रेम बिहारी नारायण रायजादा", "नंदलाल बोस", "बी.एन. राव", "के.एम. मुंशी"], ans: 0, exp: "मूल संविधान प्रेम बिहारी नारायण रायजादा ने इटैलिक शैली में हाथ से लिखा था।" },
+      { num: 30, q: "मूल संविधान के पृष्ठों की कलात्मक सजावट व चित्रकारी किसने की थी?", opts: ["नंदलाल बोस और बेओहर राममनोहर सिन्हा", "एम.एफ. हुसैन", "सतीश गुजराल", "अमृता शेरगिल"], ans: 0, exp: "शांतिनिकेतन के कलाकार नंदलाल बोस और बेओहर राममनोहर सिन्हा ने पृष्ठों को सजाया था।" },
+      { num: 31, q: "कैबिनेट मिशन योजना (1946) के तहत देशी रियासतों के लिए कितनी सीटें आवंटित थीं?", opts: ["93 सीटें", "296 सीटें", "4 सीटें", "292 सीटें"], ans: 0, exp: "कुल 389 सीटों में से 296 ब्रिटिश भारत और 93 देशी रियासतों के लिए निर्धारित थीं।" },
+      { num: 32, q: "कैबिनेट मिशन (1946) के तीन सदस्यों में कौन शामिल नहीं था?", opts: ["लॉर्ड माउंटबेटन", "सर स्टैफोर्ड क्रिप्स", "पैथिक लॉरेंस", "ए.वी. अलेक्जेंडर"], ans: 0, exp: "कैबिनेट मिशन में लॉरेंस, क्रिप्स और अलेक्जेंडर शामिल थे; माउंटबेटन नहीं थे।" },
+      { num: 33, q: "9 दिसंबर 1946 को हुई संविधान सभा की पहली बैठक में मुस्लिम लीग ने क्या रुख अपनाया?", opts: ["बैठक का बहिष्कार किया", "पूरा समर्थन दिया", "अस्थायी अध्यक्ष चुना", "प्रारूप पेश किया"], ans: 0, exp: "मुस्लिम लीग ने पृथक पाकिस्तान की मांग को लेकर पहली बैठक का बहिष्कार किया था।" },
+      { num: 34, q: "प्रारूप समिति में 'बी.एल. मित्तर' के स्थान पर किस सदस्य की नियुक्ति हुई थी?", opts: ["एन. माधव राव", "टी.टी. कृष्णमाचारी", "सैयद मोहम्मद सादुल्ला", "के.एम. मुंशी"], ans: 0, exp: "स्वास्थ्य कारणों से बी.एल. मित्तर के त्यागपत्र के बाद एन. माधव राव प्रारूप समिति में आए।" },
+      { num: 35, q: "प्रारूप समिति के सदस्य 'डी.पी. खेतान' के निधन के बाद उनके स्थान पर कौन आए?", opts: ["टी.टी. कृष्णमाचारी", "एन. माधव राव", "अल्लादी अय्यर", "एन. गोपालस्वामी आयंगर"], ans: 0, exp: "1948 में डी.पी. खेतान के निधन के बाद टी.टी. कृष्णमाचारी प्रारूप समिति के सदस्य बने।" },
+      { num: 36, q: "संविधान सभा ने राष्ट्रमंडल (Commonwealth) में भारत की सदस्यता का सत्यापन कब किया?", opts: ["मई 1949", "अगस्त 1947", "नवंबर 1949", "जनवरी 1950"], ans: 0, exp: "मई 1949 में संविधान सभा ने राष्ट्रमंडल में भारत की सदस्यता की पुष्टि की।" },
+      { num: 37, q: "'तदर्थ ध्वज समिति' (Ad-hoc Committee on National Flag) के अध्यक्ष कौन थे?", opts: ["डॉ. राजेंद्र प्रसाद", "जे.बी. कृपलानी", "सरदार पटेल", "डॉ. बी.आर. अंबेडकर"], ans: 0, exp: "तदर्थ ध्वज समिति के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।" },
+      { num: 38, q: "सलाहकार समिति के अंतर्गत 'अल्पसंख्यक उपसमिति' के अध्यक्ष कौन थे?", opts: ["एच.सी. मुखर्जी", "के.एम. मुंशी", "बी.एन. राव", "जी.वी. मावलंकर"], ans: 0, exp: "अल्पसंख्यक उपसमिति की अध्यक्षता एच.सी. मुखर्जी ने की थी।" },
+      { num: 39, q: "सलाहकार समिति के अंतर्गत 'मौलिक अधिकार उपसमिति' के अध्यक्ष कौन थे?", opts: ["जे.बी. कृपलानी", "सरदार पटेल", "डॉ. बी.आर. अंबेडकर", "जवाहरलाल नेहरू"], ans: 0, exp: "मौलिक अधिकार उपसमिति के अध्यक्ष जे.बी. कृपलानी थे।" },
+      { num: 40, q: "रियासतों से वार्ता करने के लिए बनी 'राज्य समिति' (States Committee) के अध्यक्ष कौन थे?", opts: ["जवाहरलाल नेहरू", "सरदार पटेल", "डॉ. राजेंद्र प्रसाद", "वी.पी. मेनन"], ans: 0, exp: "रियासतों से वार्ता करने वाली राज्य समिति के अध्यक्ष जवाहरलाल नेहरू थे।" },
+      { num: 41, q: "प्रारूप समिति द्वारा तैयार भारत के संविधान का पहला प्रारूप कब प्रकाशित किया गया?", opts: ["फरवरी 1948", "अगस्त 1947", "नवंबर 1948", "नवंबर 1949"], ans: 0, exp: "प्रारूप समिति ने पहला प्रारूप फरवरी 1948 में प्रकाशित किया जिस पर 8 माह चर्चा हुई।" },
+      { num: 42, q: "26 नवंबर 1949 को अंगीकृत संविधान पर संविधान सभा के कितने सदस्यों ने हस्ताक्षर किए?", opts: ["284 सदस्य", "299 सदस्य", "389 सदस्य", "225 सदस्य"], ans: 0, exp: "26 नवंबर 1949 को उपस्थित 284 सदस्यों ने संविधान की प्रति पर हस्ताक्षर किए।" },
+      { num: 43, q: "26 नवंबर 1949 को ही संविधान के कौन-से प्रावधान तुरंत लागू हो गए थे?", opts: ["नागरिकता, चुनाव, अस्थायी संसद व अस्थायी प्रावधान", "संपूर्ण मौलिक अधिकार", "संपूर्ण संविधान", "उच्च न्यायालय के सभी प्रावधान"], ans: 0, exp: "अनुच्छेद 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, 393 आदि 26 नवंबर 1949 को लागू हुए।" },
+      { num: 44, q: "संविधान लागू करने के लिए '26 जनवरी' की तिथि क्यों चुनी गई थी?", opts: ["1930 में 'पूर्ण स्वराज दिवस' मनाए जाने के कारण", "1947 में स्वतंत्रता मिलने के कारण", "1946 में सभा बनने के कारण", "1935 के एक्ट के कारण"], ans: 0, exp: "भारतीय राष्ट्रीय कांग्रेस के लाहौर अधिवेशन (दिसंबर 1929) के निर्णय अनुसार 26 जनवरी 1930 को पूर्ण स्वराज दिवस मनाया गया था।" },
+      { num: 45, q: "'संविधान सभा कांग्रेस थी और कांग्रेस भारत था' — यह कथन किसका है?", opts: ["ग्रैनविल ऑस्टिन", "आइवर जेनिंग्स", "लॉर्ड डफरिन", "के.सी. व्हीयर"], ans: 0, exp: "प्रसिद्ध संविधान विशेषज्ञ ग्रैनविल ऑस्टिन ने यह टिप्पणी की थी।" },
+      { num: 46, q: "भारतीय संविधान को 'वकीलों का स्वर्ग' या अत्यधिक जटिल किसने कहा था?", opts: ["आइवर जेनिंग्स", "डॉ. अंबेडकर", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू"], ans: 0, exp: "ब्रिटिश विधिशास्त्री सर आइवर जेनिंग्स ने भारतीय संविधान की जटिलता व कानूनी भाषा पर टिप्पणी की थी।" },
+      { num: 47, q: "विभाजन के बाद डॉ. बी.आर. अंबेडकर किस क्षेत्र से संविधान सभा में निर्वाचित हुए?", opts: ["बॉम्बे प्रेसीडेंसी", "मद्रास प्रेसीडेंसी", "संयुक्त प्रांत", "पंजाब"], ans: 0, exp: "पहले वे बंगाल से चुने गए थे, विभाजन के बाद बॉम्बे प्रेसीडेंसी (पुणे) से निर्वाचित हुए।" },
+      { num: 48, q: "संविधान निर्माण के दौरान संविधान सभा की कुल कितने दिन बैठकें हुई थीं?", opts: ["165 दिन", "100 दिन", "250 दिन", "90 दिन"], ans: 0, exp: "संविधान सभा के 11 सत्रों में लगभग 165 दिन बैठकें हुईं।" },
+      { num: 49, q: "संविधान सभा की अंतिम बैठक कब आयोजित हुई थी?", opts: ["24 जनवरी 1950", "26 जनवरी 1950", "26 नवंबर 1949", "15 अगस्त 1947"], ans: 0, exp: "संविधान सभा की अंतिम बैठक 24 जनवरी 1950 को हुई, जिसके बाद सभा अंतरिम संसद में परिवर्तित हुई।" },
+      { num: 50, q: "प्रारूप समिति के प्रारूप पर संविधान सभा में कुल कितने वाचन (Readings) हुए?", opts: ["तीन वाचन", "दो वाचन", "एक वाचन", "चार वाचन"], ans: 0, exp: "संविधान के प्रारूप पर संविधान सभा में कुल तीन वाचन हुए थे।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    renderQ();
+  </script>
+</body>
+</html>
