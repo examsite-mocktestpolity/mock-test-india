@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T4 S4 (Q76-Q100)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 4 (Q76–Q100)</strong> • Pack Code: <strong id="packCodeText">T4-S4</strong></p>
+
+    <div class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 4 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 4 लेने पर Topic 4 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • बिना लिए गए Topic 3 की PDF इसमें शामिल नहीं है; एक बार Topic 4 अनलॉक होने पर आगे के Topic 4 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T4-S4)</h3>
+      <p><strong>पैक का नाम:</strong> 4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 4 (Q76–Q100) | <strong>Full Topic 4 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T4-S4</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>4. भारतीय संविधान की प्रमुख विशेषताएँ व स्रोत — सेक्शन 4 (Q76–Q100)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 4 PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF (Topic 3 की PDF शामिल नहीं)।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 4 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div style="margin-top:8px;">
+        <img id="qrImg" alt="Navi UPI QR Code" width="160" height="160" style="border:1px solid #cbd5e1; background:#fff; padding:6px; border-radius:6px;" />
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 4 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T4-S4</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T4-S4-V5";
+    const TOPIC4_GLOBAL_KEY = "myexamsite_topic4_unlocked_v5";
+
+    const ALLOWED_CODES = [
+      "ARCHANA01",
+      "ANJANA02"
+    ];
+
+    const Q_LIST = [
+      { num: 76, q: "भारतीय संविधान में 'स्वतंत्रता, समता और बंधुता' के तीनों आदर्श मिलकर किस प्रकार के समाज की कल्पना करते हैं?", opts: ["व्यक्तिगत गरिमा, समान अवसर और सामाजिक सद्भाव पर आधारित लोकतांत्रिक समाज की", "केवल सैन्य अनुशासन वाले समाज की", "विशेषाधिकार प्राप्त वर्ग वाले समाज की", "बिना कानून वाले समाज की"], ans: 0, exp: "ये तीनों आदर्श प्रत्येक नागरिक को गरिमा, समान अवसर और आपसी भाईचारे के साथ आगे बढ़ने का आधार देते हैं।" },
+      { num: 77, q: "भारतीय संविधान में 'एकल नागरिकता' होने का एक बड़ा व्यावहारिक लाभ क्या है?", opts: ["पूरे देश में नागरिकों के बीच एकता, समान पहचान और बिना अतिरिक्त नागरिकता के कहीं भी बसने व कार्य करने की सुविधा", "प्रत्येक राज्य के लिए अलग पासपोर्ट बनवाना", "राज्य बदलने पर नागरिकता समाप्त होना", "केवल एक राज्य में मतदान का अधिकार"], ans: 0, exp: "एकल नागरिकता राष्ट्रीय एकता को सुदृढ़ करती है और पूरे भारत में समान नागरिक पहचान प्रदान करती है।" },
+      { num: 78, q: "भारतीय संविधान में 'द्विसदनीय संसद' (लोकसभा और राज्यसभा) किस व्यवस्था से जुड़ी है?", opts: ["ब्रिटिश संसदीय परंपरा से (जहाँ एक प्रत्यक्ष निर्वाचित सदन और एक राज्यों/परिषद का सदन होता है)", "केवल फ्रांसीसी प्रणाली से", "केवल रूसी प्रणाली से", "केवल जापानी प्रणाली से"], ans: 0, exp: "द्विसदनीय विधायिका की संरचना और कार्यप्रणाली में ब्रिटिश संसदीय परंपरा का प्रभाव देखा जाता है।" },
+      { num: 79, q: "भारतीय संविधान में 'अवशिष्ट शक्तियाँ' (जो न संघ सूची में हैं, न राज्य सूची में और न समवर्ती सूची में) किसके पास हैं?", opts: ["संसद / केंद्र सरकार के पास (अनुच्छेद 248)", "केवल राज्य विधानमंडलों के पास", "केवल ग्राम पंचायतों के पास", "केवल उच्च न्यायालय के पास"], ans: 0, exp: "अनुच्छेद 248 के तहत अवशिष्ट विधाई शक्तियाँ संसद में निहित हैं, जो सशक्त केंद्र वाली संघीय विशेषता को दर्शाती हैं।" },
+      { num: 80, q: "भारतीय संविधान में 'न्यायिक पुनरावलोकन' किस प्रकार कार्यपालिका व विधायिका पर नियंत्रण रखता है?", opts: ["संविधान के विपरीत बनाए गए किसी भी कानून या आदेश को असंवैधानिक/शून्य घोषित करके", "संसद का सत्र बुलाकर", "बजट पेश करके", "राज्यपाल नियुक्त करके"], ans: 0, exp: "न्यायिक पुनरावलोकन संविधान की सर्वोच्चता बनाए रखने और शक्तियों के दुरुपयोग को रोकने का महत्वपूर्ण माध्यम है।" },
+      { num: 81, q: "भारतीय संविधान में 'कल्याणकारी राज्य' की अवधारणा किस बात पर जोर देती है?", opts: ["जन-कल्याण, सामाजिक-आर्थिक न्याय, निर्बल वर्गों के संरक्षण और समान अवसरों के विस्तार पर", "केवल राजकोषीय घाटे पर", "केवल निजी एकाधिकार पर", "केवल कर बढ़ाने पर"], ans: 0, exp: "नीति निदेशक तत्वों के माध्यम से संविधान कल्याणकारी राज्य के लक्ष्यों को पूरा करने की दिशा देता है।" },
+      { num:

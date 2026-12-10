@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T5 S1 (Q1-Q25)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>5. संघ और उसका राज्यक्षेत्र (Union and its Territory) — सेक्शन 1 (Q1–Q25)</strong> • Pack Code: <strong id="packCodeText">T5-S1</strong></p>
+
+    <div class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 5 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 5 लेने पर Topic 5 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है; एक बार Topic 5 अनलॉक होने पर आगे के Topic 5 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T5-S1)</h3>
+      <p><strong>पैक का नाम:</strong> 5. संघ और उसका राज्यक्षेत्र — सेक्शन 1 (Q1–Q25) | <strong>Full Topic 5 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T5-S1</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>5. संघ और उसका राज्यक्षेत्र — सेक्शन 1 (Q1–Q25)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 5 (संघ और उसका राज्यक्षेत्र) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 5 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div style="margin-top:8px;">
+        <img id="qrImg" alt="Navi UPI QR Code" width="160" height="160" style="border:1px solid #cbd5e1; background:#fff; padding:6px; border-radius:6px;" />
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 5 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T5-S1</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T5-S1-V5";
+    const TOPIC5_GLOBAL_KEY = "myexamsite_topic5_unlocked_v5";
+
+    const ALLOWED_CODES = [
+      "ANJU01"
+    ];
+
+    const Q_LIST = [
+      { num: 1, q: "भारतीय संविधान के किस भाग में 'संघ और उसका राज्यक्षेत्र' का प्रावधान दिया गया है?", opts: ["भाग I (अनुच्छेद 1 से 4)", "भाग II (अनुच्छेद 5 से 11)", "भाग III (अनुच्छेद 12 से 35)", "भाग IV (अनुच्छेद 36 से 51)"], ans: 0, exp: "संविधान के भाग I में अनुच्छेद 1 से 4 तक 'संघ और उसका राज्यक्षेत्र' से संबंधित प्रावधान दिए गए हैं।" },
+      { num: 2, q: "अनुच्छेद 1(1) के अनुसार भारत (India) को किस रूप में वर्णित किया गया है?", opts: ["इंडिया, अर्थात भारत, राज्यों का संघ होगा (Union of States)", "इंडिया, अर्थात भारत, परिसंघ होगा", "केवल केंद्रशासित प्रदेशों का समूह", "एक एकात्मक राज्य मात्र"], ans: 0, exp: "अनुच्छेद 1(1) के अनुसार 'इंडिया, अर्थात भारत, राज्यों का संघ होगा'।" },
+      { num: 3, q: "डॉ. बी.आर. अंबेडकर के अनुसार 'राज्यों का संघ' (Union of States) वाक्यांश का क्या महत्व है?", opts: ["भारतीय संघ किसी समझौते का परिणाम नहीं है और किसी राज्य को संघ से अलग होने का अधिकार नहीं है", "राज्य जब चाहें भारत से अलग हो सकते हैं", "केंद्र के पास कोई शक्ति नहीं है", "राज्यों के पास अलग संविधान है"], ans: 0, exp: "डॉ. अंबेडकर ने स्पष्ट किया कि भारत का संघ राज्यों के बीच किसी करार/समझौते से नहीं बना है और राज्यों को पृथक होने का अधिकार नहीं है।" },
+      { num: 4, q: "अनुच्छेद 1(3) के अनुसार भारत के राज्यक्षेत्र में कौन-कौन शामिल हैं?", opts: ["राज्यों के राज्यक्षेत्र, संघ राज्यक्षेत्र (केंद्रशासित प्रदेश) और ऐसे अन्य राज्यक्षेत्र जो अर्जित किए जाएं", "केवल पूर्ण राज्य", "केवल केंद्रशासित प्रदेश", "केवल हिमालयी राज्य"], ans: 0, exp: "अनुच्छेद 1(3) के अंतर्गत भारत के राज्यक्षेत्र में राज्यों के राज्यक्षेत्र, संघ राज्यक्षेत्र और अर्जित किए जाने वाले राज्यक्षेत्र शामिल हैं।" },
+      { num: 5, q: "भारतीय संविधान का कौन-सा अनुच्छेद संसद को नए राज्यों के प्रवेश या स्थापना की शक्ति देता है?", opts: ["अनुच्छेद 2", "अनुच्छेद 1", "अनुच्छेद 3", "अनुच्छेद 4"], ans: 0, exp: "अनुच्छेद 2 संसद को विधि द्वारा ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों के प्रवेश या उनकी स्थापना की शक्ति देता है।" },
+      { num: 6, q: "भारतीय संविधान का कौन-सा अनुच्छेद संसद को वर्तमान राज्यों की सीमा, क्षेत्र या नाम में परिवर्तन और नए राज्य के निर्माण की शक्ति देता है?", opts: ["अनुच्छेद 3", "अनुच्छेद 1", "अनुच्छेद 2", "अनुच्छेद 4"], ans: 0, exp: "अनुच्छेद 3 संसद को विधि द्वारा नया राज्य बनाने, मौजूदा राज्य का क्षेत्र बढ़ाने/घटाने, सीमा बदलने या नाम बदलने का अधिकार देता है।" },
+      { num: 7, q: "अनुच्छेद 3 के अंतर्गत किसी राज्य की सीमा या नाम बदलने से संबंधित विधेयक को संसद में पेश करने से पहले किसकी पूर्व सिफारिश आवश्यक है?", opts: ["राष्ट्रपति की", "संबंधित राज्य के मुख्यमंत्री की", "मुख्य न्यायाधीश की", "वित्त आयोग की"], ans: 0, exp: "अनुच्छेद 3 के तहत ऐसा विधेयक राष्ट्रपति की सिफारिश के बिना संसद में पुरःस्थापित नहीं किया जा सकता।" },
+      { num: 8, q: "यदि अनुच्छेद 3 के तहत प्रस्तावित विधेयक किसी राज्य के क्षेत्र, सीमा या नाम को प्रभावित करता है, तो राष्ट्रपति उसे किसके पास भेजते हैं?", opts: ["संबंधित राज्य के विधानमंडल के पास (एक निर्धारित अवधि में उसके विचार जानने के लिए)", "संयुक्त राष्ट्र के पास", "केवल लोकसभा अध्यक्ष के पास", "किसी के पास नहीं"], ans: 0, exp: "परंतुक के अनुसार राष्ट्रपति विधेयक को उस राज्य के विधानमंडल को अपने विचार व्यक्त करने के लिए निर्दिष्ट करते हैं।" },
+      { num: 9, q: "क्या राज्य विधानमंडल द्वारा दिए गए विचार संसद या राष्ट्रपति पर बाध्यकारी होते हैं?", opts: ["नहीं, संसद या राष्ट्रपति उस विचार को मानने के लिए बाध्य नहीं हैं", "हाँ, पूर्णतः बाध्यकारी हैं", "केवल नाम बदलने के मामले में बाध्यकारी हैं", "केवल सीमा घटाने के मामले में बाध्यकारी हैं"], ans: 0, exp: "निर्धारित समय बीतने या विचार प्राप्त होने के बाद संसद अपनी विवेकानुसार कार्रवाई कर सकती है; राज्य विधानमंडल का मत बाध्यकारी नहीं है।" },
+      { num: 10, q: "भारतीय संविधान का कौन-सा अनुच्छेद यह स्पष्ट करता है कि अनुच्छेद 2 या 3 के तहत बनी विधियाँ संविधान के अनुच्छेद 368 के अर्थ में 'संविधान संशोधन' नहीं मानी जाएंगी?", opts: ["अनुच्छेद 4", "अनुच्छेद 1", "अनुच्छेद 2", "अनुच्छेद 3"], ans: 0, exp: "अनुच्छेद 4(2) के अनुसार अनुच्छेद 2 या 3 के अंतर्गत बनाई गई कोई विधि अनुच्छेद 368 के प्रयोजनों के लिए संविधान का संशोधन नहीं समझी जाएगी।" },
+      { num: 11, q: "अनुच्छेद 4 के अनुसार अनुच्छेद 2 या 3 की विधि में क्या अनुपूरक, आनुषंगिक और पारिणामिक उपबंध भी हो सकते हैं?", opts: ["हाँ, जिनमें पहली और चौथी अनुसूची के संशोधन से संबंधित उपबंध भी हो सकते हैं", "नहीं, अनुसूचियाँ नहीं बदल सकतीं", "केवल राष्ट्रपति अध्यादेश से बदलते हैं", "केवल सर्वोच्च न्यायालय तय करता है"], ans: 0, exp: "अनुच्छेद 4(1) के तहत ऐसी विधि में पहली अनुसूची (राज्य/केंद्रशासित प्रदेश) और चौथी अनुसूची (राज्यसभा में स्थान आवंटन) में आवश्यक संशोधन के उपबंध भी हो सकते हैं।" },
+      { num: 12, q: "क्या अनुच्छेद 3 के तहत संसद को किसी भारतीय राज्यक्षेत्र को किसी विदेशी देश को सौंपने (Cession) की शक्ति प्राप्त है?", opts: ["नहीं, बेरुबारी संघ वाद (1960) के संदर्भ में यह स्पष्ट हुआ कि किसी विदेशी राज्य को क्षेत्र सौंपने के लिए अनुच्छेद 368 के तहत संविधान संशोधन आवश्यक है", "हाँ, साधारण कानून से ही सौंपा जा सकता है", "हाँ, केवल राज्यपाल सौंप सकते हैं", "हाँ, केवल वित्त मंत्री सौंप सकते हैं"], ans: 0, exp: "बेरुबारी संघ वाद (1960) में सर्वोच्च न्यायालय ने कहा कि अनुच्छेद 3 के तहत किसी विदेशी देश को भारतीय क्षेत्र का समर्पण नहीं हो सकता; इसके लिए संविधान संशोधन आवश्यक है।" },
+      { num: 13, q: "100वें संविधान संशोधन अधिनियम (2015) का संबंध किस विषय से है?", opts: ["भारत और बांग्लादेश के बीच भूमि सीमा समझौते (LBA) के तहत बस्तियों/क्षेत्रों के आदान-प्रदान व पहली अनुसूची में संशोधन से", "जीएसटी (GST) लागू करने से", "आर्थिक रूप से कमजोर वर्गों (EWS) के आरक्षण से", "मतदान की आयु घटाने से"], ans: 0, exp: "100वें संविधान संशोधन अधिनियम, 2015 द्वारा भारत-बांग्लादेश भूमि सीमा समझौते के अनुपालन में पहली अनुसूची में संशोधन किया गया।" },
+      { num: 14, q: "भाषाई आधार पर राज्यों के पुनर्गठन की माँग के बाद भारत सरकार ने 1948 में किस आयोग/समिति का गठन किया था?", opts: ["एस.के. धर आयोग (और कांग्रेस द्वारा JVP समिति)", "सरकारिया आयोग", "मंडल आयोग", "कोठारी आयोग"], ans: 0, exp: "जून 1948 में एस.के. धर की अध्यक्षता में भाषाई प्रांत आयोग गठित हुआ (और दिसंबर 1948 में JVP समिति बनी)।" },
+      { num: 15, q: "भाषाई आधार पर गठित होने वाला भारत का पहला राज्य कौन-सा था (1953)?", opts: ["आंध्र प्रदेश", "गुजरात", "हरियाणा", "पंजाब"], ans: 0, exp: "अक्टूबर 1953 में तेलुगु भाषी क्षेत्रों के लिए आंध्र प्रदेश का गठन भाषाई आधार पर बना पहला राज्य था।" },
+      { num: 16, q: "राज्य पुनर्गठन आयोग (States Reorganisation Commission - 1953) के अध्यक्ष कौन थे?", opts: ["न्यायमूर्ति फजल अली (अन्य सदस्य: के.एम. पणिक्कर और हृदयनाथ कुंजरू)", "एस.के. धर", "वल्लभभाई पटेल", "पट्टाभि सीतारमैया"], ans: 0, exp: "दिसंबर 1953 में फजल अली की अध्यक्षता में राज्य पुनर्गठन आयोग गठित हुआ, जिसकी सिफारिशों पर 1956 में राज्य पुनर्गठन अधिनियम पारित हुआ।" },
+      { num: 17, q: "7वें संविधान संशोधन अधिनियम, 1956 और राज्य पुनर्गठन अधिनियम, 1956 के बाद भारत में कितने राज्य और कितने केंद्रशासित प्रदेश बने थे?", opts: ["14 राज्य और 6 केंद्रशासित प्रदेश", "15 राज्य और 7 केंद्रशासित प्रदेश", "16 राज्य और 5 केंद्रशासित प्रदेश", "12 राज्य और 8 केंद्रशासित प्रदेश"], ans: 0, exp: "1956 के पुनर्गठन के समय 14 राज्य और 6 केंद्रशासित प्रदेश अस्तित्व में आए थे।" },
+      { num: 18, q: "संविधान की 'पहली अनुसूची' किससे संबंधित है?", opts: ["राज्यों और केंद्रशासित प्रदेशों के नाम और उनके राज्यक्षेत्रीय विस्तार से", "शपथ या प्रतिज्ञान के प्रारूपों से", "राज्यसभा में सीटों के आवंटन से", "दल-बदल विरोधी उपबंधों से"], ans: 0, exp: "संविधान की पहली अनुसूची में भारत के सभी राज्यों और संघ राज्यक्षेत्रों तथा उनके क्षेत्राधिकार का विवरण है।" },
+      { num: 19, q: "सिक्किम को किस संविधान संशोधन द्वारा भारत में 'सह-राज्य' (Associate State) का दर्जा दिया गया था और फिर पूर्ण राज्य बनाया गया?", opts: ["35वें संशोधन (1974) द्वारा सह-राज्य तथा 36वें संशोधन (1975) द्वारा 22वें पूर्ण राज्य के रूप में", "42वें संशोधन द्वारा", "44वें संशोधन द्वारा", "52वें संशोधन द्वारा"], ans: 0, exp: "35वें संविधान संशोधन अधिनियम, 1974 ने सिक्किम को संबद्ध/सह-राज्य बनाया और 36वें संविधान संशोधन अधिनियम, 1975 ने इसे 22वाँ पूर्ण राज्य बनाया।" },
+      { num: 20, q: "गोवा, दमन और दीव को किस वर्ष भारतीय संघ में शामिल किया गया था?", opts: ["1961 में (पुलिस कार्रवाई/ऑपरेशन विजय के माध्यम से पुर्तगाली शासन की समाप्ति के बाद)", "1947 में", "1950 में", "1971 में"], ans: 0, exp: "दिसंबर 1961 में गोवा, दमन और दीव को भारतीय संघ में शामिल किया गया और 12वें संविधान संशोधन (1962) से पहली अनुसूची में जोड़ा गया।" },
+      { num: 21, q: "जम्मू और कश्मीर पुनर्गठन अधिनियम, 2019 के बाद जम्मू-कश्मीर और लद्दाख की स्थिति किस रूप में निर्धारित हुई?", opts: ["दो अलग-अलग केंद्रशासित प्रदेशों के रूप में (31 अक्टूबर 2019 से प्रभावी)", "दो नए पूर्ण राज्यों के रूप में", "केवल एक संयुक्त राज्य के रूप में", "पंचायत क्षेत्र के रूप में"], ans: 0, exp: "जम्मू और कश्मीर पुनर्गठन अधिनियम, 2019 के तहत जम्मू-कश्मीर तथा लद्दाख को 31 अक्टूबर 2019 से केंद्रशासित प्रदेशों के रूप में पुनर्गठित किया गया।" },
+      { num: 22, q: "भारतीय संघ में 'नए राज्य का निर्माण' करने की संवैधानिक शक्ति किसके पास है?", opts: ["संसद के पास (अनुच्छेद 3 के अंतर्गत)", "केवल राज्य विधानसभा के पास", "केवल चुनाव आयोग के पास", "केवल उच्च न्यायालय के पास"], ans: 0, exp: "अनुच्छेद 3 के अनुसार नए राज्य का निर्माण करने, दो या अधिक राज्यों को मिलाकर या किसी राज्य के किसी भाग को अलग करके नया राज्य बनाने की शक्ति संसद को है।" },
+      { num: 23, q: "अनुच्छेद 3 के तहत किसी राज्य का नाम बदलने का अधिकार किसे है?", opts: ["संसद को (राष्ट्रपति की पूर्व सिफारिश और संबंधित राज्य विधानमंडल के विचार के बाद)", "केवल जिलाधिकारी को", "केवल नगर पालिका को", "केवल राज्यपाल को बिना संसद के"], ans: 0, exp: "किसी राज्य का नाम परिवर्तित करने की शक्ति अनुच्छेद 3(e) के अंतर्गत संसद को प्राप्त है।" },
+      { num: 24, q: "अनुच्छेद 2 और अनुच्छेद 3 के बीच एक मुख्य व्यावहारिक अंतर क्या है?", opts: ["अनुच्छेद 2 बाहर से नए राज्यों के प्रवेश/स्थापना से जुड़ा है, जबकि अनुच्छेद 3 भारत के भीतर मौजूदा राज्यों में पुनर्गठन/सीमा/नाम परिवर्तन से जुड़ा है", "दोनों में कोई अंतर नहीं है", "अनुच्छेद 2 केवल नाम बदलता है", "अनुच्छेद 3 केवल विदेशी क्षेत्र अर्जित करता है"], ans: 0, exp: "सामान्यतः अनुच्छेद 2 संघ के बाहर के क्षेत्रों के प्रवेश/स्थापना और अनुच्छेद 3 वर्तमान राज्यों के सीमा/नाम/क्षेत्र परिवर्तन से संबंधित है।" },
+      { num: 25, q: "क्या अनुच्छेद 3 के अंतर्गत संसद किसी राज्य के क्षेत्र को बढ़ा या घटा सकती है?", opts: ["हाँ, संसद किसी राज्य का क्षेत्र बढ़ा सकती है, घटा सकती है या उसकी सीमाएँ परिवर्तित कर सकती है", "नहीं, राज्य की सीमा में कोई बदलाव नहीं हो सकता", "केवल युद्धकाल में ही संभव है", "केवल उच्च न्यायालय की अनुमति से संभव है"], ans: 0, exp: "अनुच्छेद 3(a) और 3(b) के तहत संसद को किसी राज्य का क्षेत्र बढ़ाने, घटाने और उसकी सीमाएँ बदलने का स्पष्ट अधिकार है।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const imgEl = document.getElementById("qrImg");
+      if (!cleanUpi) return;
+      labelEl.textContent = "UPI: " + cleanUpi;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
+      imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(upiUrl);
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      localStorage.removeItem(TOPIC5_GLOBAL_KEY);
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        localStorage.setItem(TOPIC5_GLOBAL_KEY, "FULL_UNLOCKED");
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 5 सेक्शन 1: Q1–Q25)",
+        "----------------------------------------------------------------------------------",
+        "1. Topic 5: संघ और उसका राज्यक्षेत्र (Q1-Q25) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "==================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic5_Sangh_Aur_Rajyakshetra_Q1_Q25_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+    const topic5Flag = localStorage.getItem(TOPIC5_GLOBAL_KEY);
+    const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+    if (topic5Flag === "FULL_UNLOCKED" || (savedDigest && validDigests.includes(savedDigest))) {
+      openQuizView();
+    }
+  </script>
+</body>
+</html>

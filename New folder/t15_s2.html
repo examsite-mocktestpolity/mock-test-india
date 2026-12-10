@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T15 S2 (Q26-Q50)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>15. संसद और संसदीय समितियाँ (Parliament &amp; Parliamentary Committees) — सेक्शन 2 (Q26–Q50)</strong> • Pack Code: <strong id="packCodeText">T15-S2</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 15 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 15 सदस्य सुविधा:</strong> आपने Topic 15 ले रखा है, इसलिए सेक्शन 2 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 15 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 15 लेने पर Topic 15 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 15 अनलॉक होने पर आगे के Topic 15 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T15-S2)</h3>
+      <p><strong>पैक का नाम:</strong> 15. संसद और संसदीय समितियाँ (Parliament &amp; Parliamentary Committees) — सेक्शन 2 (Q26–Q50) | <strong>Full Topic 15 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T15-S2</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>15. संसद और संसदीय समितियाँ (Parliament &amp; Parliamentary Committees) — सेक्शन 2 (Q26–Q50)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 15 (संसद और संसदीय समितियाँ) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 15 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 15 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T15-S2</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T15-S2-S1";
+    const TOPIC15_GLOBAL_KEYS = ["myexamsite_topic15_unlocked_s1", "myexamsite_topic15_unlocked_s2"];
+
+    const ALLOWED_CODES = [
+      "STAR47"
+    ];
+
+    const Q_LIST = [
+      { num: 26, q: "विभागीय संबंधी स्थायी समितियाँ (Departmentally Related Standing Committees — DRSCs) किस उद्देश्य से कार्य करती हैं?", opts: ["विभिन्न मंत्रालयों/विभागों की अनुदान मांगों (Demands for Grants), वार्षिक रिपोर्टों व संबंधित विधेयकों की गहन संवीक्षा करना ताकि संसद को विस्तृत व विशेषज्ञ परीक्षण मिल सके", "राष्ट्रपति के चुनाव की मतगणना करना", "उच्च न्यायालय के जजों को हटाना", "राज्य विधानसभाओं के चुनाव कराना"], ans: 0, exp: "विभागीय स्थायी समितियाँ विभिन्न मंत्रालयों के बजट/अनुदान मांगों, रिपोर्टों व विधेयकों की विस्तार से जांच करती हैं।" },
+      { num: 27, q: "संसद की 'कार्य मंत्रणा समिति' (Business Advisory Committee — BAC) का मुख्य कार्य क्या होता है?", opts: ["सदन में प्रस्तुत किए जाने वाले सरकारी व अन्य कार्य के लिए समय-सारणी और कार्यसूची की सिफारिश करना", "CAG के खातों का अंकेक्षण करना", "जनगणना के आंकड़े प्रकाशित करना", "नए राज्यों का गठन करना"], ans: 0, exp: "कार्य मंत्रणा समिति सदन के कामकाज के लिए समय आवंटन व कार्यसूची तय करने में पीठासीन अधिकारी को परामर्श देती है।" },
+      { num: 28, q: "संसद की 'विशेषाधिकार समिति' (Committee of Privileges) किस विषय से संबंधित मामलों की जांच करती है?", opts: ["सदन या उसके सदस्यों के विशेषाधिकारों के भंग या अवमानना (Breach of Privilege or Contempt) से संबंधित मामलों की", "बजट की छपाई से संबंधित मामलों की", "रेलवे की समय-सारणी की", "विदेशी राजदूतों की नियुक्ति की"], ans: 0, exp: "विशेषाधिकार समिति संसदीय विशेषाधिकारों के उल्लंघन व अवमानना से जुड़े मामलों का परीक्षण करती है।" },
+      { num: 29, q: "संसद की 'याचिका समिति' (Committee on Petitions) किस विषय पर विचार करती है?", opts: ["सदन में प्रस्तुत याचिकाओं (Petitions) तथा लोक महत्व के उन विषयों पर जिन पर याचिकाएं प्राप्त होती हैं", "केवल वित्त आयोग की सिफारिशों पर", "केवल रक्षा खरीद पर", "केवल उच्चतम न्यायालय के प्रशासन पर"], ans: 0, exp: "याचिका समिति सदन में आई याचिकाओं व संबंधित जन-शिकायतों/मुद्दों पर विचार करती है।" },
+      { num: 30, q: "संसद की 'अधीनस्थ विधान संबंधी समिति' (Committee on Subordinate Legislation) का कार्य क्या है?", opts: ["यह परीक्षण करना कि संविधान या संसद द्वारा प्रदत्त प्रत्यायोजित विधान (Delegated Legislation) की शक्तियों का प्रयोग नियमों, विनियमों, उपविधियों आदि बनाने में सही प्रकार हो रहा है या नहीं", "लोकसभा को विघटित करना", "धन विधेयक को प्रमाणित करना", "मुख्य चुनाव आयुक्त को हटाना"], ans: 0, exp: "अधीनस्थ विधान संबंधी समिति यह देखती है कि कार्यपालिका द्वारा बनाए गए नियम व विनियम प्रत्यायोजित शक्ति की सीमा के भीतर हैं या नहीं।" },
+      { num: 31, q: "संसद की 'सरकारी आश्वासनों संबंधी समिति' (Committee on Government Assurances) का कार्य क्या है?", opts: ["सदन में मंत्रियों द्वारा दिए गए आश्वासनों, वचनों और उपक्रमों की पूर्ति किस सीमा तक, कितनी शीघ्रता से और किस प्रभावशीलता से की गई है, इसकी जांच करना", "न्यायाधीशों की सेवानिवृत्ति आयु तय करना", "राज्यपाल के वेतन तय करना", "संपत्ति के अधिकार को समाप्त करना"], ans: 0, exp: "सरकारी आश्वासनों संबंधी समिति सदन में दिए गए सरकारी आश्वासनों के अनुपालन की निगरानी करती है।" },
+      { num: 32, q: "संसद की 'अनुसूचित जातियों और अनुसूचित जनजातियों के कल्याण संबंधी समिति' में कुल कितने सदस्य होते हैं?", opts: ["कुल 30 सदस्य — 20 लोकसभा से और 10 राज्यसभा से", "कुल 22 सदस्य — 15 लोकसभा से और 7 राज्यसभा से", "कुल 15 सदस्य — सभी लोकसभा से", "कुल 10 सदस्य — सभी राज्यसभा से"], ans: 0, exp: "अनुसूचित जातियों व अनुसूचित जनजातियों के कल्याण संबंधी समिति में 30 सदस्य होते हैं (20 लोकसभा से और 10 राज्यसभा से)।" },
+      { num: 33, q: "संसद की 'नियम समिति' (Rules Committee) का कार्य क्या है?", opts: ["सदन की प्रक्रिया और कार्य संचालन के नियमों में आवश्यक संशोधनों व परिवर्तनों पर विचार करना और सिफारिश करना", "बजट के आंकड़े तैयार करना", "विदेशी संधियों पर हस्ताक्षर करना", "दलबदल के मामले तय करना"], ans: 0, exp: "नियम समिति सदन की कार्यप्रणाली के नियमों में संशोधन व सुधार के सुझाव देती है।" },
+      { num: 34, q: "लोकसभा और राज्यसभा की 'सामान्य प्रयोजनों संबंधी समिति' (General Purposes Committee) के सदस्य सामान्यतः कौन होते हैं?", opts: ["सदन के पीठासीन अधिकारी (अध्यक्ष या सभापति), पैनल ऑफ चेयरपर्सन/उपाध्यक्ष, विभिन्न समितियों के सभापति और सदन में दलों के नेता (पीठासीन अधिकारी की अध्यक्षता में)", "केवल कैबिनेट मंत्री", "केवल मुख्य न्यायाधीश", "केवल चुनाव आयुक्त"], ans: 0, exp: "सामान्य प्रयोजनों संबंधी समिति में पीठासीन अधिकारी, पैनल सदस्य, समिति सभापति और दलीय नेता शामिल होते हैं।" },
+      { num: 35, q: "लोक लेखा समिति (PAC) और सार्वजनिक उपक्रमों संबंधी समिति (COPU) दोनों में लोकसभा और राज्यसभा के सदस्यों का अनुपात क्या रहता है?", opts: ["दोनों में कुल 22 सदस्य होते हैं — 15 लोकसभा से और 7 राज्यसभा से", "दोनों में 30 सदस्य होते हैं", "दोनों में 10 लोकसभा व 12 राज्यसभा से होते हैं", "दोनों में सभी सदस्य राज्यसभा से होते हैं"], ans: 0, exp: "लोक लेखा समिति (PAC) और सार्वजनिक उपक्रमों संबंधी समिति (COPU) दोनों में 15 लोकसभा व 7 राज्यसभा सदस्य होते हैं।" },
+      { num: 36, q: "संसद में 'विश्वास प्रस्ताव' (Confidence Motion) और 'अविश्वास प्रस्ताव' (No-Confidence Motion) में मुख्य अंतर क्या है?", opts: ["अविश्वास प्रस्ताव विपक्ष/सदस्य द्वारा सरकार का बहुमत चुनौती देने के लिए लाया जाता है, जबकि विश्वास प्रस्ताव सरकार द्वारा सदन में अपना बहुमत सिद्ध करने के लिए लाया जाता है", "दोनों में कोई अंतर नहीं है", "विश्वास प्रस्ताव केवल राज्यसभा में आता है", "अविश्वास प्रस्ताव राष्ट्रपति के विरुद्ध आता है"], ans: 0, exp: "अविश्वास प्रस्ताव सरकार के विरुद्ध बहुमत परीक्षण के लिए और विश्वास प्रस्ताव सरकार द्वारा बहुमत सिद्ध करने के लिए प्रस्तुत किया जाता है।" },
+      { num: 37, q: "संसद में 'स्थगन प्रस्ताव' (Adjournment Motion) किस सदन में लाया जा सकता है?", opts: ["सामान्यतः केवल लोकसभा में (क्योंकि इसके परिणाम में सरकार के प्रति गंभीर राजनीतिक निंदा/अविश्वास का निहितार्थ जुड़ा होता है)", "केवल राज्यसभा में", "दोनों सदनों में समान रूप से", "केवल संयुक्त अधिवेशन में"], ans: 0, exp: "स्थगन प्रस्ताव सामान्यतः केवल लोकसभा में लाया जाता है।" },
+      { num: 38, q: "संसद में 'ध्यानाकर्षण प्रस्ताव' (Calling Attention Motion) किस सदन में लाया जा सकता है?", opts: ["लोकसभा और राज्यसभा दोनों में (अपने-अपने नियमों के अनुसार)", "केवल लोकसभा में", "केवल राज्यसभा में", "केवल वित्त समिति में"], ans: 0, exp: "ध्यानाकर्षण प्रस्ताव लोकसभा व राज्यसभा दोनों सदनों की प्रक्रिया में उपलब्ध है।" },
+      { num: 39, q: "संसद में 'धन विधेयक' (Money Bill) के संदर्भ में अनुच्छेद 110 के अनुसार इनमें से क्या धन विधेयक के विषय में शामिल है?", opts: ["किसी कर का अधिरोपण, उत्सादन, परिहार, परिवर्तन या विनियमन; भारत सरकार द्वारा धन उधार लेने या प्रत्याभूति देने का विनियमन; भारत की संचित निधि या आकस्मिकता निधि की अभिरक्षा या उसमें धन जमा करना/निकालना आदि", "केवल सामान्य जुर्माना या नगरपालिका शुल्क लगाना", "केवल उच्च न्यायालय के क्षेत्राधिकार में बदलाव", "केवल नई भाषा को आठवीं अनुसूची में जोड़ना"], ans: 0, exp: "अनुच्छेद 110(1)(a) से (g) में वे विशिष्ट विषय सूचीबद्ध हैं जिनके आधार पर कोई विधेयक धन विधेयक माना जाता है।" },
+      { num: 40, q: "अनुच्छेद 110(2) के अनुसार कोई विधेयक केवल इस कारण से धन विधेयक नहीं माना जाएगा कि वह:", opts: ["जुर्माने या अन्य अर्थदंडों के अधिरोपण का या अनुज्ञप्तियों (Licences) के लिए या की गई सेवाओं के लिए फीस की मांग या संदाय का उपबंध करता है, या स्थानीय प्राधिकारी/निकाय द्वारा स्थानीय प्रयोजनों के लिए किसी कर के अधिरोपण आदि का उपबंध करता है", "करों में कटौती करता है", "संचित निधि से व्यय करता है", "उधार लेने का नियम बनाता है"], ans: 0, exp: "अनुच्छेद 110(2) में स्पष्ट अपवाद दिए गए हैं जिनके कारण विधेयक धन विधेयक नहीं माना जाता।" },
+      { num: 41, q: "संसद में 'वित्तीय विधेयक' (Financial Bills) के संदर्भ में यह कहा जाता है कि 'सभी धन विधेयक वित्तीय विधेयक होते हैं, परंतु सभी वित्तीय विधेयक धन विधेयक नहीं होते' — इसका क्या अर्थ है?", opts: ["अनुच्छेद 110 में परिभाषित विषय वाले वित्तीय विधेयक धन विधेयक हैं, जबकि अनुच्छेद 117(1) व 117(3) के अंतर्गत आने वाले अन्य वित्तीय प्रावधानों वाले विधेयक धन विधेयक की संकीर्ण परिभाषा में न आते हुए भी वित्तीय विधेयक कहलाते हैं", "वित्तीय विधेयक व धन विधेयक बिल्कुल एक ही हैं", "वित्तीय विधेयक केवल राज्यसभा में पेश होते हैं", "धन विधेयक पर संयुक्त बैठक होती है"], ans: 0, exp: "धन विधेयक वित्तीय विधेयकों की एक विशेष श्रेणी (अनुच्छेद 110) है, जबकि अन्य वित्तीय विधेयक अनुच्छेद 117 के अंतर्गत आते हैं।" },
+      { num: 42, q: "अनुच्छेद 117(1) के अंतर्गत आने वाले वित्तीय विधेयक को किस सदन में पुरःस्थापित किया जा सकता है और किसकी सिफारिश आवश्यक होती है?", opts: ["केवल लोकसभा में (राज्यसभा में पुरःस्थापित नहीं किया जा सकता) और राष्ट्रपति की सिफारिश पर", "किसी भी सदन में बिना सिफारिश के", "केवल राज्यसभा में", "केवल प्रधानमंत्री की सिफारिश पर बिना राष्ट्रपति के"], ans: 0, exp: "अनुच्छेद 117(1) के अनुसार अनुच्छेद 110(a) से (f) में विनिर्दिष्ट किसी विषय के लिए उपबंध करने वाला विधेयक या संशोधन राष्ट्रपति की सिफारिश के बिना पुरःस्थापित नहीं किया जाएगा और राज्यसभा में पुरःस्थापित नहीं किया जाएगा।" },
+      { num: 43, q: "अनुच्छेद 117(3) के अंतर्गत आने वाले वित्तीय विधेयक (जिसमें पारित होने पर भारत की संचित निधि में से व्यय अंतर्वलित है, पर अनुच्छेद 117(1) के विषय नहीं हैं) के संबंध में क्या नियम है?", opts: ["यह किसी भी सदन में पुरःस्थापित किया जा सकता है, परंतु कोई भी सदन उस विधेयक को तब तक पारित नहीं करेगा जब तक कि राष्ट्रपति ने उस पर विचार करने की सिफारिश न कर दी हो", "यह केवल लोकसभा में ही लाया जा सकता है", "राष्ट्रपति की कोई सिफारिश आवश्यक नहीं है", "यह 14 दिन में स्वतः पारित हो जाता है"], ans: 0, exp: "अनुच्छेद 117(3) के अनुसार पुरःस्थापन किसी सदन में हो सकता है, पर सदन द्वारा पारित करने से पूर्व राष्ट्रपति की सिफारिश आवश्यक है।" },
+      { num: 44, q: "संसद के 'सत्रावसान' (Prorogation) और 'स्थगन' (Adjournment) में मुख्य अंतर क्या है?", opts: ["स्थगन (Adjournment) सदन की बैठक को कुछ घंटों, दिनों या सप्ताहों के लिए स्थगित करता है (पीठासीन अधिकारी द्वारा), जबकि सत्रावसान (Prorogation) संसद के पूरे सत्र को समाप्त करता है (राष्ट्रपति द्वारा)", "दोनों का अर्थ एक ही है", "सत्रावसान लोकसभा अध्यक्ष करते हैं", "स्थगन राष्ट्रपति करते हैं"], ans: 0, exp: "स्थगन पीठासीन अधिकारी द्वारा बैठक स्थगित करने की प्रक्रिया है, जबकि सत्रावसान राष्ट्रपति द्वारा सत्र समाप्त करने की संवैधानिक शक्ति है (अनुच्छेद 85(2)(a))।" },
+      { num: 45, q: "क्या लोकसभा के विघटन (Dissolution) से 'सत्रावसान' या 'स्थगन' में अंतर है?", opts: ["हाँ, विघटन से वर्तमान लोकसभा का अस्तित्व समाप्त हो जाता है और नए चुनाव होते हैं, जबकि सत्रावसान से केवल सत्र समाप्त होता है और लोकसभा का अस्तित्व बना रहता है", "विघटन से राज्यसभा समाप्त हो जाती है", "सत्रावसान से लोकसभा भंग हो जाती है", "कोई अंतर नहीं है"], ans: 0, exp: "विघटन लोकसभा का अंत करता है, जबकि सत्रावसान केवल सत्र की समाप्ति करता है।" },
+      { num: 46, q: "संविधान के किस अनुच्छेद के अनुसार संसद के सत्र के प्रारंभ में राष्ट्रपति दोनों सदनों के समवेत अधिवेशन में अभिभाषण देते हैं और संसद को उसके आह्वान के कारणों से सूचित करते हैं?", opts: ["अनुच्छेद 87(1)", "अनुच्छेद 86(1)", "अनुच्छेद 85(1)", "अनुच्छेद 88"], ans: 0, exp: "अनुच्छेद 87(1) के अनुसार राष्ट्रपति लोकसभा के लिए प्रत्येक साधारण निर्वाचन के पश्चात प्रथम सत्र के आरंभ में और प्रत्येक वर्ष के प्रथम सत्र के आरंभ में संसद के दोनों सदनों के एक साथ समवेत अधिवेशन में अभिभाषण करेंगे।" },
+      { num: 47, q: "राष्ट्रपति के अभिभाषण (अनुच्छेद 87) के बाद संसद में किस प्रस्ताव पर चर्चा और मतदान होता है?", opts: ["धन्यवाद प्रस्ताव (Motion of Thanks)", "अविश्वास प्रस्ताव", "विशेषाधिकार प्रस्ताव", "निंदा प्रस्ताव"], ans: 0, exp: "राष्ट्रपति के अभिभाषण पर दोनों सदनों में धन्यवाद प्रस्ताव (Motion of Thanks) प्रस्तुत किया जाता है जिस पर चर्चा व मतदान होता है।" },
+      { num: 48, q: "संसद के 'विशेषाधिकार' (Parliamentary Privileges) के अंतर्गत 'सदन के सत्र के दौरान गिरफ्तारी से मुक्ति' (Freedom from Arrest) सामान्यतः किन मामलों में लागू होती है?", opts: ["सिविल (दीवानी) मामलों में — सत्र प्रारंभ होने से 40 दिन पूर्व, सत्र अवधि में और सत्र समाप्त होने के 40 दिन बाद तक (आपराधिक/निवारक निरोध मामलों में यह लागू नहीं होती)", "हत्या व गंभीर आपराधिक मामलों में भी", "केवल चुनाव के दिनों में", "किसी भी मामले में लागू नहीं होती"], ans: 0, exp: "संसद सदस्यों को सत्र के दौरान सिविल मामलों में गिरफ्तारी से छूट प्राप्त होती है; आपराधिक मामलों या निवारक निरोध (Preventive Detention) पर यह लागू नहीं होती।" },
+      { num: 49, q: "संसद में 'गणपूर्ति' (Quorum — अनुच्छेद 100(3)) के अभाव में सदन की बैठक के संबंध में क्या प्रावधान है? (अनुच्छेद 100(4))", opts: ["अनुच्छेद 100(4) के अनुसार यदि किसी अधिवेशन में किसी समय गणपूर्ति नहीं है, तो अध्यक्ष या सभापति (या उस रूप में कार्य करने वाले व्यक्ति) का यह कर्तव्य होगा कि वे सदन को स्थगित कर दें या अधिवेशन को तब तक के लिए निलंबित कर दें जब तक कि गणपूर्ति न हो जाए", "बिना गणपूर्ति के संविधान संशोधन पारित हो जाता है", "राष्ट्रपति तुरंत नया चुनाव कराते हैं", "प्रधानमंत्री अध्यक्ष बन जाते हैं"], ans: 0, exp: "अनुच्छेद 100(4) के अनुसार गणपूर्ति न होने पर पीठासीन अधिकारी सदन स्थगित या निलंबित करते हैं।" },
+      { num: 50, q: "संसद और संसदीय समितियों के संबंध में सही कथन चुनिए:", opts: ["प्राक्कलन समिति में 30 सदस्य (सभी लोकसभा से), लोक लेखा समिति व COPU में 22-22 सदस्य (15 लोकसभा + 7 राज्यसभा), तथा संसदीय समितियाँ संसद को विस्तृत व विशेषज्ञ परीक्षण में सहायता देती हैं", "लोक लेखा समिति में सभी 30 सदस्य होते हैं", "प्राक्कलन समिति में राज्यसभा के 10 सदस्य होते हैं", "संसदीय समितियों का कोई कार्य नहीं होता"], ans: 0, exp: "प्राक्कलन समिति (30 लोकसभा सदस्य), लोक लेखा समिति (22 सदस्य: 15 लोकसभा + 7 राज्यसभा) और COPU (22 सदस्य: 15 लोकसभा + 7 राज्यसभा) संसद की प्रमुख वित्तीय समितियाँ हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic15Unlocked() {
+      if (TOPIC15_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC15_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC15_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 15 सेक्शन 2: Q26–Q50)",
+        "------------------------------------------------------------------------------------------",
+        "1. Topic 15: संसद और संसदीय समितियाँ (Q26-Q50) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "==========================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic15_Parliament_Committees_Q26_Q50_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic15Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

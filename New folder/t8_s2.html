@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T8 S2 (Q26-Q50)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>8. राज्य के नीति निदेशक तत्व (DPSP) — सेक्शन 2 (Q26–Q50)</strong> • Pack Code: <strong id="packCodeText">T8-S2</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 8 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 8 सदस्य सुविधा:</strong> आपने Topic 8 ले रखा है, इसलिए सेक्शन 2 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 8 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 8 लेने पर Topic 8 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 8 अनलॉक होने पर आगे के Topic 8 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T8-S2)</h3>
+      <p><strong>पैक का नाम:</strong> 8. राज्य के नीति निदेशक तत्व (DPSP) — सेक्शन 2 (Q26–Q50) | <strong>Full Topic 8 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T8-S2</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>8. राज्य के नीति निदेशक तत्व (DPSP) — सेक्शन 2 (Q26–Q50)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 8 (राज्य के नीति निदेशक तत्व) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 8 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 8 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T8-S2</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T8-S2-S1";
+    const TOPIC8_GLOBAL_KEYS = ["myexamsite_topic8_unlocked_s1", "myexamsite_topic8_unlocked_s2"];
+
+    const ALLOWED_CODES = [
+      "SISTER01"
+    ];
+
+    const Q_LIST = [
+      { num: 26, q: "संविधान के अनुच्छेद 51 के अंतर्गत 'अंतरराष्ट्रीय शांति और सुरक्षा की अभिवृद्धि' के लिए राज्य को किन सिद्धांतों को बढ़ावा देने का निर्देश दिया गया है?", opts: ["अंतरराष्ट्रीय शांति व सुरक्षा को बढ़ावा देना, राष्ट्रों के बीच न्यायपूर्ण और सम्मानपूर्ण संबंध बनाए रखना, अंतरराष्ट्रीय विधि व संधि बाध्यताओं के प्रति आदर बढ़ाना तथा मध्यस्थता द्वारा अंतरराष्ट्रीय विवादों के निपटारे को प्रोत्साहित करना", "केवल पड़ोसी देशों की सीमा में हस्तक्षेप करना", "अंतरराष्ट्रीय संधियों को अस्वीकार करना", "केवल सैन्य संघर्ष बढ़ाना"], ans: 0, exp: "अनुच्छेद 51 शांतिपूर्ण सह-अस्तित्व, अंतरराष्ट्रीय विधि व संधियों के सम्मान तथा मध्यस्थता से विवाद समाधान को बढ़ावा देता है।" },
+      { num: 27, q: "अनुच्छेद 48A (42वें संविधान संशोधन, 1976 द्वारा जोड़ा गया) के अनुसार राज्य को किसके संरक्षण व संवर्धन का प्रयास करना चाहिए?", opts: ["देश के पर्यावरण के संरक्षण तथा संवर्धन और वनों तथा वन्यजीवों की रक्षा करने का प्रयास करना", "केवल शहरी कारखानों का विस्तार करने का", "केवल खनन क्षेत्र बढ़ाने का", "केवल विज्ञापन बोर्ड लगाने का"], ans: 0, exp: "अनुच्छेद 48A पर्यावरण संरक्षण तथा वन एवं वन्यजीवों की सुरक्षा से संबंधित नीति निदेशक तत्व है।" },
+      { num: 28, q: "अनुच्छेद 49 किस विषय से संबंधित है?", opts: ["संसद द्वारा बनाई गई विधि द्वारा या उसके अधीन घोषित राष्ट्रीय महत्व के कलात्मक या ऐतिहासिक अभिरुचि वाले प्रत्येक स्मारक या स्थान या वस्तु का (लूट, विरूपण, विनाश, अपसारण, व्ययन या निर्यात से) संरक्षण करना", "ग्राम पंचायतों के कर निर्धारण से", "उच्च न्यायालय के न्यायाधीशों की नियुक्ति से", "समान नागरिक संहिता से"], ans: 0, exp: "अनुच्छेद 49 राष्ट्रीय महत्व के ऐतिहासिक व कलात्मक स्मारकों, स्थानों और वस्तुओं के संरक्षण से जुड़ा है।" },
+      { num: 29, q: "अनुच्छेद 50 किस सिद्धांत से संबंधित है?", opts: ["राज्य की लोक सेवाओं में न्यायपालिका को कार्यपालिका से पृथक् करने के लिए कदम उठाना", "कार्यपालिका को न्यायपालिका के अधीन करने से", "पुलिस को न्यायपालिका से अलग करने से", "चुनाव आयोग को समाप्त करने से"], ans: 0, exp: "अनुच्छेद 50 राज्य की लोक सेवाओं में न्यायपालिका को कार्यपालिका से पृथक रखने का निर्देश देता है ताकि न्यायिक स्वतंत्रता सुनिश्चित रहे।" },
+      { num: 30, q: "नीति निदेशक तत्वों के वर्गीकरण में 'गांधीवादी सिद्धांतों' (Gandhian Principles) से जुड़े प्रमुख अनुच्छेदों में कौन शामिल हैं?", opts: ["जैसे अनुच्छेद 40 (ग्राम पंचायतें), अनुच्छेद 43 (कुटीर उद्योग), अनुच्छेद 43B (सहकारी समितियाँ), अनुच्छेद 46 (SC/ST व दुर्बल वर्गों के हित), अनुच्छेद 47 (मादक पेय/औषधियों पर रोक व स्वास्थ्य) तथा अनुच्छेद 48 (पशु वध पर रोक व नस्ल सुधार)", "केवल अनुच्छेद 50 और 51", "केवल अनुच्छेद 36 और 37", "केवल अनुच्छेद 44"], ans: 0, exp: "गांधीवादी विचारधारा से प्रेरित नीति निदेशक तत्व ग्राम स्वराज, कुटीर व सहकारी उद्योग, दुर्बल वर्गों के उत्थान, नशाबंदी तथा गोवंश व पशु संरक्षण से जुड़े हैं।" },
+      { num: 31, q: "नीति निदेशक तत्वों के वर्गीकरण में 'उदार-बौद्धिक सिद्धांतों' (Liberal-Intellectual Principles) से जुड़े प्रमुख अनुच्छेदों में कौन शामिल हैं?", opts: ["जैसे अनुच्छेद 44 (समान नागरिक संहिता), अनुच्छेद 45 (6 वर्ष से कम आयु के बच्चों की प्रारंभिक देखभाल व शिक्षा), अनुच्छेद 48 (वैज्ञानिक कृषि व पशुपालन), अनुच्छेद 48A (पर्यावरण व वन्यजीव), अनुच्छेद 49 (राष्ट्रीय स्मारक), अनुच्छेद 50 (न्यायपालिका-कार्यपालिका पृथक्करण) और अनुच्छेद 51 (अंतरराष्ट्रीय शांति)", "केवल अनुच्छेद 40", "केवल अनुच्छेद 39(d)", "केवल अनुच्छेद 41"], ans: 0, exp: "उदार-बौद्धिक सिद्धांतों में समान नागरिक संहिता, वैज्ञानिक दृष्टिकोण, पर्यावरण संरक्षण, स्मारक संरक्षण, न्यायपालिका पृथक्करण और अंतरराष्ट्रीय शांति जैसे विषय आते हैं।" },
+      { num: 32, q: "नीति निदेशक तत्वों के वर्गीकरण में 'समाजवादी सिद्धांतों' (Socialistic Principles) से जुड़े प्रमुख अनुच्छेदों में कौन शामिल हैं?", opts: ["जैसे अनुच्छेद 38 (लोक कल्याण व सामाजिक-आर्थिक-राजनीतिक न्याय), अनुच्छेद 39 (जीविका के साधन, संसाधनों का वितरण, धन का संकेंद्रण रोकना, समान कार्य के लिए समान वेतन, बाल व श्रमिक संरक्षण), अनुच्छेद 39A (निःशुल्क विधिक सहायता), अनुच्छेद 41 (काम, शिक्षा व लोक सहायता), अनुच्छेद 42 (न्यायसंगत कार्य दशा व प्रसूति सहायता), अनुच्छेद 43 (निर्वाह मजदूरी) और अनुच्छेद 43A (उद्योगों के प्रबंध में श्रमिकों की भागीदारी)", "केवल अनुच्छेद 51", "केवल अनुच्छेद 49", "केवल अनुच्छेद 50"], ans: 0, exp: "समाजवादी सिद्धांत लोक कल्याणकारी राज्य, आर्थिक न्याय, समान वेतन, श्रमिक कल्याण और निःशुल्क विधिक सहायता पर केंद्रित हैं।" },
+      { num: 33, q: "क्या राज्य के नीति निदेशक तत्वों को लागू करने के लिए संसद या राज्य विधानमंडल कानून बना सकते हैं?", opts: ["हाँ, अनुच्छेद 37 के अनुसार शासन में मूलभूत इन तत्वों को लागू करने के लिए विधायिकाएँ विधियाँ बनाती हैं (जैसे भूमि सुधार, पंचायती राज, न्यूनतम मजदूरी, मातृत्व लाभ, विधिक सेवा प्राधिकरण आदि)", "नहीं, इन पर कोई कानून नहीं बन सकता", "केवल राष्ट्रपति अध्यादेश से ही ये लागू हो सकते हैं", "केवल जिला जज कानून बना सकते हैं"], ans: 0, exp: "भारत में नीति निदेशक तत्वों को व्यवहार में उतारने के लिए समय-समय पर अनेक अधिनियम और योजनाएँ लागू की गई हैं।" },
+      { num: 34, q: "अनुच्छेद 39 के किस खंड में यह कहा गया है कि राज्य ऐसी नीति सुनिश्चित करेगा कि 'धन और उत्पादन के साधनों का ऐसा संकेंद्रण न हो जो सर्वसाधारण के लिए अहितकारी हो'?", opts: ["अनुच्छेद 39(c)", "अनुच्छेद 39(a)", "अनुच्छेद 39(d)", "अनुच्छेद 40"], ans: 0, exp: "अनुच्छेद 39(c) आर्थिक व्यवस्था के संचालन में धन और उत्पादन के साधनों के सर्वसाधारण के अहितकारी संकेंद्रण को रोकने से संबंधित है।" },
+      { num: 35, q: "अनुच्छेद 40 में ग्राम पंचायतों के संगठन के लिए राज्य को क्या करने का निर्देश दिया गया है?", opts: ["ग्राम पंचायतों का संगठन करने के लिए कदम उठाना और उन्हें ऐसी शक्तियाँ और प्राधिकार प्रदान करना जो उन्हें स्वायत्त शासन की इकाइयों के रूप में कार्य करने योग्य बनाने के लिए आवश्यक हों", "केवल शहरी नगर निगम बनाना", "ग्राम सभा समाप्त करना", "पंचायतों के चुनाव न कराना"], ans: 0, exp: "अनुच्छेद 40 ग्राम पंचायतों को स्वायत्त शासन की इकाई के रूप में सक्षम बनाने का संवैधानिक निर्देश देता है।" },
+      { num: 36, q: "अनुच्छेद 41 में वर्णित 'लोक सहायता' (Public Assistance) किन दशाओं में विशेष रूप से उल्लिखित है?", opts: ["बेरोजगारी, बुढ़ापा, बीमारी और निःशक्तता तथा अन्य अनर्जित अभाव की दशाओं में (राज्य की आर्थिक सामर्थ्य और विकास की सीमाओं के भीतर)", "केवल विदेशी यात्रा के समय", "केवल चुनाव प्रचार के समय", "केवल शेयर बाजार में घाटे पर"], ans: 0, exp: "अनुच्छेद 41 बेरोजगारी, वृद्धावस्था, बीमारी, निःशक्तता व अन्य अनर्जित अभाव की स्थितियों में लोक सहायता के प्रावधान से संबंधित है।" },
+      { num: 37, q: "अनुच्छेद 42 के अनुसार राज्य किसके लिए उपबंध करेगा?", opts: ["काम की न्यायसंगत और मानवोचित दशाओं तथा प्रसूति सहायता के लिए", "केवल नए कारखाने खोलने के लिए", "केवल विदेशी मुद्रा कमाने के लिए", "केवल कर दर बढ़ाने के लिए"], ans: 0, exp: "अनुच्छेद 42 कार्यस्थल पर न्यायसंगत व मानवोचित परिस्थितियाँ और प्रसूति सहायता सुनिश्चित करने का निर्देश देता है।" },
+      { num: 38, q: "अनुच्छेद 43 के अनुसार राज्य किन माध्यमों से कर्मकारों को शिष्ट जीवन स्तर और सामाजिक व सांस्कृतिक अवसर सुनिश्चित करने का प्रयास करेगा?", opts: ["विधि या आर्थिक संगठन या किसी अन्य रीति से, कृषि, उद्योग या अन्य प्रकार के सभी कर्मकारों को काम, निर्वाह मजदूरी, ऐसी काम की दशाएँ जो उन्हें शिष्ट जीवन स्तर और अवकाश का समुचित उपभोग सुनिश्चित करा सकें", "केवल शहरी कार्यालयों में काम देकर", "केवल विदेश भेजकर", "केवल अवकाश समाप्त करके"], ans: 0, exp: "अनुच्छेद 43 निर्वाह मजदूरी, काम की समुचित दशाओं, जीवन स्तर, अवकाश व सांस्कृतिक अवसरों और कुटीर उद्योगों के संवर्धन से संबंधित है।" },
+      { num: 39, q: "अनुच्छेद 43A के तहत उद्योगों के प्रबंध में कर्मकारों के भाग लेने के विषय में राज्य की भूमिका क्या है?", opts: ["किसी उपक्रम, नियोजन या अन्य संगठन में लगे कर्मकारों का प्रबंध में भाग लेना सुनिश्चित करने के लिए किसी उपयुक्त रीति से या विधि द्वारा कदम उठाना", "श्रमिकों को प्रबंध से बाहर रखना", "केवल मालिकों को अधिकार देना", "उद्योग बंद करना"], ans: 0, exp: "अनुच्छेद 43A उद्योगों या उपक्रमों के प्रबंधन में श्रमिकों की सहभागिता सुनिश्चित करने का निर्देश देता है।" },
+      { num: 40, q: "अनुच्छेद 44 में 'समान नागरिक संहिता' (Uniform Civil Code) किसके लिए परिकल्पित की गई है?", opts: ["पूरे भारत के राज्यक्षेत्र में नागरिकों के लिए", "केवल एक विशेष जिले के लिए", "केवल सरकारी कर्मचारियों के लिए", "केवल विदेशियों के लिए"], ans: 0, exp: "अनुच्छेद 44 के अनुसार राज्य पूरे भारत के राज्यक्षेत्र में नागरिकों के लिए एक समान नागरिक संहिता सुनिश्चित करने का प्रयास करेगा।" },
+      { num: 41, q: "संविधान के अनुच्छेद 45 में प्रारंभ में (1950 में) किस आयु वर्ग के बालकों के लिए निःशुल्क व अनिवार्य शिक्षा का लक्ष्य था, जिसे बाद में 86वें संशोधन (2002) द्वारा परिवर्तित किया गया?", opts: ["प्रारंभ में संविधान लागू होने से 10 वर्ष के भीतर 14 वर्ष तक की आयु के सभी बालकों के लिए निःशुल्क व अनिवार्य शिक्षा का उपबंध था; 86वें संशोधन से अनुच्छेद 21A में 6–14 वर्ष का मौलिक अधिकार बना और अनुच्छेद 45 में 6 वर्ष से कम आयु के बालकों की देखभाल व शिक्षा का प्रावधान आया", "प्रारंभ में 25 वर्ष तक के लिए था", "प्रारंभ में कोई आयु नहीं थी", "प्रारंभ में केवल 18 से 21 वर्ष तक के लिए था"], ans: 0, exp: "86वें संविधान संशोधन, 2002 के बाद 6–14 वर्ष की शिक्षा अनुच्छेद 21A में शामिल हुई और अनुच्छेद 45 में 6 वर्ष से कम आयु के बच्चों की प्रारंभिक देखभाल व शिक्षा का निर्देश दिया गया।" },
+      { num: 42, q: "अनुच्छेद 46 के अनुसार राज्य दुर्बल वर्गों, विशेषकर SC और ST के किस प्रकार के हितों की विशेष सावधानी से अभिवृद्धि करेगा?", opts: ["शैक्षिक और आर्थिक हितों की", "केवल विदेशी संपत्ति के हितों की", "केवल खेल संघों के हितों की", "केवल आयकर छूट की"], ans: 0, exp: "अनुच्छेद 46 SC, ST और अन्य दुर्बल वर्गों के शैक्षिक व आर्थिक हितों को बढ़ावा देने और सामाजिक अन्याय व शोषण से बचाने से संबंधित है।" },
+      { num: 43, q: "अनुच्छेद 47 के अनुसार राज्य को किस विषय के प्रति विशेष रूप से सचेत रहने का निर्देश दिया गया है?", opts: ["औषधीय प्रयोजनों से भिन्न मादक पेयों और स्वास्थ्य के लिए हानिकारक औषधियों के उपभोग का प्रतिषेध करने का प्रयास करना तथा पोषाहार स्तर, जीवन स्तर और लोक स्वास्थ्य में सुधार करना", "केवल शराब की बिक्री बढ़ाने का", "केवल नकली दवाओं को बढ़ावा देने का", "स्वास्थ्य बजट समाप्त करने का"], ans: 0, exp: "अनुच्छेद 47 लोक स्वास्थ्य, पोषाहार और जीवन स्तर सुधारने तथा मादक पेयों व हानिकारक औषधियों के उपभोग पर रोक के प्रयास से जुड़ा है।" },
+      { num: 44, q: "अनुच्छेद 48 में किसके वध के प्रतिषेध तथा नस्लों के परिरक्षण व सुधार का उल्लेख है?", opts: ["गायों और बछड़ों तथा अन्य दुधारू और वाहक पशुओं के", "केवल जंगली हिरणों के", "केवल समुद्री मछलियों के", "केवल पालतू पक्षियों के"], ans: 0, exp: "अनुच्छेद 48 गायों, बछड़ों और अन्य दुधारू व वाहक पशुओं के वध के प्रतिषेध तथा उनकी नस्लों के परिरक्षण व सुधार का निर्देश देता है।" },
+      { num: 45, q: "क्या अनुच्छेद 48A और अनुच्छेद 39A दोनों 42वें संविधान संशोधन अधिनियम, 1976 द्वारा जोड़े गए थे?", opts: ["हाँ, 42वें संविधान संशोधन, 1976 द्वारा नीति निदेशक तत्वों में अनुच्छेद 39A, अनुच्छेद 43A और अनुच्छेद 48A जोड़े गए थे", "नहीं, ये 1950 में ही मूल संविधान में थे", "ये 97वें संशोधन से जुड़े थे", "ये 73वें संशोधन से जुड़े थे"], ans: 0, exp: "42वें संविधान संशोधन अधिनियम, 1976 के माध्यम से अनुच्छेद 39A, 43A और 48A को भाग IV में जोड़ा गया था।" },
+      { num: 46, q: "अनुच्छेद 49 के अनुसार राष्ट्रीय महत्व के स्मारकों या स्थानों का संरक्षण किस आधार पर किया जाता है?", opts: ["संसद द्वारा बनाई गई विधि द्वारा या उसके अधीन घोषित राष्ट्रीय महत्व के कलात्मक या ऐतिहासिक अभिरुचि वाले स्मारक, स्थान या वस्तु के रूप में", "केवल स्थानीय मुखिया की मौखिक इच्छा से", "केवल निजी ट्रस्ट के नियम से", "केवल विदेशी पर्यटकों की संख्या से"], ans: 0, exp: "अनुच्छेद 49 संसद द्वारा बनाई गई विधि द्वारा या उसके अधीन घोषित राष्ट्रीय महत्व के स्मारकों, स्थानों व वस्तुओं के संरक्षण से संबंधित है।" },
+      { num: 47, q: "अनुच्छेद 50 में न्यायपालिका और कार्यपालिका के पृथक्करण का मुख्य संवैधानिक महत्व क्या है?", opts: ["निर्णय प्रक्रिया में निष्पक्षता व स्वतंत्रता बनाए रखना तथा प्रशासनिक प्रभाव से न्यायिक कार्यों को स्वतंत्र रखना", "न्यायालयों को बंद करना", "कार्यपालिका को न्यायाधीश नियुक्त करने का असीमित अधिकार देना", "कानून का शासन समाप्त करना"], ans: 0, exp: "अनुच्छेद 50 का उद्देश्य राज्य की लोक सेवाओं में न्यायपालिका को कार्यपालिका से पृथक कर निष्पक्ष न्याय व्यवस्था को सुदृढ़ करना है।" },
+      { num: 48, q: "अनुच्छेद 51(d) के अंतर्गत राज्य किसके माध्यम से अंतरराष्ट्रीय विवादों के निपटारे को प्रोत्साहित करने का प्रयास करेगा?", opts: ["मध्यस्थता (Arbitration) के माध्यम से", "युद्ध के माध्यम से", "आर्थिक नाकेबंदी से", "संवाद बंद करके"], ans: 0, exp: "अनुच्छेद 51(d) मध्यस्थता द्वारा अंतरराष्ट्रीय विवादों के निपटारे को प्रोत्साहित करने का उल्लेख करता है।" },
+      { num: 49, q: "मौलिक अधिकारों (भाग III) और नीति निदेशक तत्वों (भाग IV) के संबंध में आधुनिक संवैधानिक न्यायशास्त्र में क्या दृष्टिकोण अपनाया गया है?", opts: ["दोनों एक-दूसरे के पूरक और संतुलनकारी हैं; संविधान के मूल ढांचे के भीतर सामाजिक-आर्थिक न्याय व व्यक्तिगत अधिकारों के बीच सामंजस्य स्थापित किया जाता है", "भाग IV पूरी तरह भाग III को समाप्त कर देता है", "भाग III में कोई अधिकार नहीं बचता", "दोनों का कोई संबंध नहीं है"], ans: 0, exp: "सर्वोच्च न्यायालय के निर्णयों के अनुसार मौलिक अधिकार और नीति निदेशक तत्व संविधान की मूल भावना के पूरक अंग हैं जिनके बीच संतुलन आवश्यक है।" },
+      { num: 50, q: "निम्नलिखित में से कौन-सा विषय सीधे 'राज्य के नीति निदेशक तत्व' (भाग IV) में आता है, न कि भाग III के मौलिक अधिकारों में?", opts: ["ग्राम पंचायतों का संगठन (अनुच्छेद 40) तथा समान नागरिक संहिता (अनुच्छेद 44)", "अस्पृश्यता का अंत (अनुच्छेद 17)", "प्राण और दैहिक स्वतंत्रता का संरक्षण (अनुच्छेद 21)", "संवैधानिक उपचारों का अधिकार (अनुच्छेद 32)"], ans: 0, exp: "ग्राम पंचायतों का संगठन (अनुच्छेद 40) और समान नागरिक संहिता (अनुच्छेद 44) भाग IV के नीति निदेशक तत्व हैं, जबकि अनुच्छेद 17, 21 व 32 भाग III के मौलिक अधिकार हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic8Unlocked() {
+      if (TOPIC8_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC8_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC8_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 8 सेक्शन 2: Q26–Q50)",
+        "---------------------------------------------------------------------------------------",
+        "1. Topic 8: राज्य के नीति निदेशक तत्व (Q26-Q50) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "=======================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic8_DPSP_Q26_Q50_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic8Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

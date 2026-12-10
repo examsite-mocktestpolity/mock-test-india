@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T2 S1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>2. संविधान सभा — सेक्शन 1 (Q1–Q25)</strong> • समय: <span id="secLeft">35</span>s</p>
+
+    <div id="homeBox">
+      <div id="qArea"></div>
+      <button class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+      <button class="nav" onclick="nextQ()">अगला प्रश्न</button>
+      <button class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+    </div>
+
+    <div id="resultBox">
+      <h2>परिणाम और विश्लेषण</h2>
+      <p id="scoreText"></p>
+      <div id="analysisList"></div>
+      <button class="nav" onclick="goHome()">दोबारा हल करें</button>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const Q_LIST = [
+      { num: 1, q: "भारत में संविधान सभा के गठन का विचार सर्वप्रथम किसने रखा था?", opts: ["एम.एन. रॉय (1934)", "जवाहरलाल नेहरू", "महात्मा गांधी", "डॉ. बी.आर. अंबेडकर"], ans: 0, exp: "1934 में वामपंथी नेता एम.एन. रॉय ने पहली बार संविधान सभा का विचार रखा था।" },
+      { num: 2, q: "संविधान सभा का गठन किस योजना की सिफारिशों के आधार पर किया गया था?", opts: ["कैबिनेट मिशन योजना (1946)", "क्रिप्स मिशन (1942)", "माउंटबेटन योजना (1947)", "वेवेल योजना (1945)"], ans: 0, exp: "संविधान सभा का गठन नवंबर 1946 में कैबिनेट मिशन योजना के तहत हुआ।" },
+      { num: 3, q: "संविधान सभा की पहली बैठक कब और कहाँ हुई थी?", opts: ["9 दिसंबर 1946, नई दिल्ली", "11 दिसंबर 1946, कलकत्ता", "13 दिसंबर 1946, इलाहाबाद", "26 नवंबर 1949, नई दिल्ली"], ans: 0, exp: "संविधान सभा की पहली बैठक 9 दिसंबर 1946 को नई दिल्ली में हुई थी।" },
+      { num: 4, q: "संविधान सभा के अस्थायी अध्यक्ष कौन चुने गए थे?", opts: ["डॉ. सच्चिदानंद सिन्हा", "डॉ. राजेंद्र प्रसाद", "डॉ. बी.आर. अंबेडकर", "एच.सी. मुखर्जी"], ans: 0, exp: "सबसे वरिष्ठ सदस्य होने के नाते डॉ. सच्चिदानंद सिन्हा अस्थायी अध्यक्ष चुने गए थे।" },
+      { num: 5, q: "संविधान सभा के स्थायी अध्यक्ष कौन निर्वाचित हुए थे?", opts: ["डॉ. राजेंद्र प्रसाद", "डॉ. सच्चिदानंद सिन्हा", "जवाहरलाल नेहरू", "के.एम. मुंशी"], ans: 0, exp: "11 दिसंबर 1946 को डॉ. राजेंद्र प्रसाद संविधान सभा के स्थायी अध्यक्ष चुने गए।" },
+      { num: 6, q: "'उद्देश्य प्रस्ताव' (Objectives Resolution) किसने और कब प्रस्तुत किया था?", opts: ["जवाहरलाल नेहरू, 13 दिसंबर 1946", "डॉ. अंबेडकर, 29 अगस्त 1947", "डॉ. राजेंद्र प्रसाद, 11 दिसंबर 1946", "सरदार पटेल, 24 जनवरी 1950"], ans: 0, exp: "13 दिसंबर 1946 को जवाहरलाल नेहरू ने ऐतिहासिक उद्देश्य प्रस्ताव पेश किया।" },
+      { num: 7, q: "संविधान की 'प्रारूप समिति' (Drafting Committee) के अध्यक्ष कौन थे?", opts: ["डॉ. भीमराव अंबेडकर", "अल्लादी कृष्णास्वामी अय्यर", "एन. गोपालस्वामी आयंगर", "सैयद मोहम्मद सादुल्ला"], ans: 0, exp: "29 अगस्त 1947 को गठित प्रारूप समिति के अध्यक्ष डॉ. बी.आर. अंबेडकर थे।" },
+      { num: 8, q: "प्रारूप समिति में अध्यक्ष सहित कुल कितने सदस्य थे?", opts: ["7 सदस्य", "5 सदस्य", "9 सदस्य", "11 सदस्य"], ans: 0, exp: "प्रारूप समिति में अध्यक्ष डॉ. अंबेडकर सहित कुल 7 सदस्य शामिल थे।" },
+      { num: 9, q: "संविधान सभा द्वारा राष्ट्रीय ध्वज को कब अपनाया गया था?", opts: ["22 जुलाई 1947", "15 अगस्त 1947", "26 जनवरी 1950", "24 जनवरी 1950"], ans: 0, exp: "22 जुलाई 1947 को संविधान सभा ने राष्ट्रीय ध्वज को अपनाया।" },
+      { num: 10, q: "संविधान सभा ने राष्ट्रगान और राष्ट्रगीत को कब अपनाया था?", opts: ["24 जनवरी 1950", "26 नवंबर 1949", "26 जनवरी 1950", "9 दिसंबर 1946"], ans: 0, exp: "24 जनवरी 1950 को राष्ट्रगान (जन गण मन) और राष्ट्रगीत (वंदे मातरम्) अपनाए गए।" },
+      { num: 11, q: "भारतीय संविधान के निर्माण में कुल कितना समय लगा था?", opts: ["2 वर्ष, 11 माह, 18 दिन", "3 वर्ष, 2 माह, 10 दिन", "1 वर्ष, 11 माह, 25 दिन", "2 वर्ष, 6 माह, 15 दिन"], ans: 0, exp: "संविधान निर्माण में 2 वर्ष, 11 माह और 18 दिन का समय लगा।" },
+      { num: 12, q: "संविधान सभा के 'संवैधानिक सलाहकार' (Constitutional Advisor) कौन थे?", opts: ["बी.एन. राव", "डॉ. राजेंद्र प्रसाद", "के. संथानम", "ध्रुव गुहा"], ans: 0, exp: "सर बी.एन. राव संविधान सभा के संवैधानिक सलाहकार नियुक्त किए गए थे।" },
+      { num: 13, q: "कैबिनेट मिशन योजना के अनुसार देशी रियासतों के प्रतिनिधि कैसे चुने जाने थे?", opts: ["रियासत प्रमुखों द्वारा मनोनीत", "प्रत्यक्ष जनता मतदान द्वारा", "ब्रिटिश संसद द्वारा नियुक्त", "चुनाव आयोग द्वारा"], ans: 0, exp: "रियासतों की सीटें रियासतों के प्रमुखों द्वारा मनोनीत किए जाने का प्रावधान था।" },
+      { num: 14, q: "'संघ शक्ति समिति' (Union Powers Committee) के अध्यक्ष कौन थे?", opts: ["जवाहरलाल नेहरू", "सरदार वल्लभभाई पटेल", "डॉ. राजेंद्र प्रसाद", "जे.बी. कृपलानी"], ans: 0, exp: "संघ शक्ति समिति के अध्यक्ष जवाहरलाल नेहरू थे।" },
+      { num: 15, q: "'प्रांतीय संविधान समिति' के अध्यक्ष कौन थे?", opts: ["सरदार वल्लभभाई पटेल", "जवाहरलाल नेहरू", "डॉ. बी.आर. अंबेडकर", "डॉ. राजेंद्र प्रसाद"], ans: 0, exp: "प्रांतीय संविधान समिति के अध्यक्ष सरदार वल्लभभाई पटेल थे।" },
+      { num: 16, q: "'नियम और संचालन समिति' के अध्यक्ष कौन थे?", opts: ["डॉ. राजेंद्र प्रसाद", "डॉ. बी.आर. अंबेडकर", "जवाहरलाल नेहरू", "के.एम. मुंशी"], ans: 0, exp: "नियम और संचालन समिति की अध्यक्षता डॉ. राजेंद्र प्रसाद ने की।" },
+      { num: 17, q: "संविधान सभा के कुल कितने सत्र आयोजित हुए थे?", opts: ["11 सत्र", "8 सत्र", "14 सत्र", "6 सत्र"], ans: 0, exp: "संविधान सभा के कुल 11 सत्र आयोजित हुए थे।" },
+      { num: 18, q: "भारत विभाजन के बाद संविधान सभा की कुल सदस्य संख्या कितनी रह गई थी?", opts: ["299 सदस्य", "389 सदस्य", "273 सदस्य", "319 सदस्य"], ans: 0, exp: "विभाजन के बाद सदस्य संख्या 389 से घटकर 299 रह गई थी।" },
+      { num: 19, q: "प्रारूप समिति के सदस्यों में कौन शामिल नहीं था?", opts: ["जवाहरलाल नेहरू", "एन. माधव राव", "टी.टी. कृष्णमाचारी", "के.एम. मुंशी"], ans: 0, exp: "जवाहरलाल नेहरू प्रारूप समिति के सदस्य नहीं थे।" },
+      { num: 20, q: "'कार्य संचालन समिति' (Business Committee) के अध्यक्ष कौन थे?", opts: ["के.एम. मुंशी", "डॉ. राजेंद्र प्रसाद", "बी.एन. राव", "जी.वी. मावलंकर"], ans: 0, exp: "कार्य संचालन समिति के अध्यक्ष के.एम. मुंशी थे।" },
+      { num: 21, q: "जब संविधान सभा 'विधायिका' के रूप में बैठती थी, तब उसकी अध्यक्षता कौन करते थे?", opts: ["जी.वी. मावलंकर", "डॉ. राजेंद्र प्रसाद", "डॉ. बी.आर. अंबेडकर", "एच.सी. मुखर्जी"], ans: 0, exp: "सामान्य विधायी बैठकों की अध्यक्षता जी.वी. मावलंकर करते थे।" },
+      { num: 22, q: "संविधान सभा के उपाध्यक्ष (Vice-President) कौन निर्वाचित हुए थे?", opts: ["एच.सी. मुखर्जी", "बी.एन. राव", "के. संथानम", "अल्लादी अय्यर"], ans: 0, exp: "एच.सी. मुखर्जी संविधान सभा के उपाध्यक्ष बने (बाद में वी.टी. कृष्णमाचारी भी उपाध्यक्ष बने)।" },
+      { num: 23, q: "कैबिनेट मिशन योजना में लगभग कितनी जनसंख्या पर एक सीट आवंटित की गई थी?", opts: ["10 लाख जनसंख्या", "1 लाख जनसंख्या", "50 लाख जनसंख्या", "25 लाख जनसंख्या"], ans: 0, exp: "प्रत्येक लगभग 10 लाख जनसंख्या पर एक प्रतिनिधि/सीट निर्धारित थी।" },
+      { num: 24, q: "प्रांतीय विधानसभाओं के सदस्यों द्वारा प्रतिनिधियों का चुनाव किस रीति से हुआ था?", opts: ["एकल संक्रमणीय मत द्वारा आनुपातिक प्रतिनिधित्व", "सीधे वयस्क मताधिकार", "गवर्नर द्वारा मनोनयन", "लॉटरी द्वारा"], ans: 0, exp: "चुनाव एकल संक्रमणीय मत के माध्यम से आनुपातिक प्रतिनिधित्व प्रणाली से हुआ।" },
+      { num: 25, q: "भारतीय संविधान को किस तिथि को अंगीकृत किया गया था?", opts: ["26 नवंबर 1949", "26 जनवरी 1950", "15 अगस्त 1947", "9 दिसंबर 1946"], ans: 0, exp: "26 नवंबर 1949 को संविधान अंगीकृत, अधिनियमित और आत्मार्पित किया गया।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    renderQ();
+  </script>
+</body>
+</html>

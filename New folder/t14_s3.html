@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T14 AG S3 (Q51-Q75)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>14. महान्यायवादी (Attorney General of India) — सेक्शन 3 (Q51–Q75)</strong> • Pack Code: <strong id="packCodeText">T14-AG-S3</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">महान्यायवादी पैक अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>सदस्य सुविधा:</strong> आपने यह पैक ले रखा है, इसलिए सेक्शन 3 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full पैक (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • पैक लेने पर टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार अनलॉक होने पर आगे के सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T14-AG-S3)</h3>
+      <p><strong>पैक का नाम:</strong> 14. महान्यायवादी (Attorney General of India) — सेक्शन 3 (Q51–Q75) | <strong>Full पैक (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T14-AG-S3</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>14. महान्यायवादी (Attorney General of India) — सेक्शन 3 (Q51–Q75)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> महान्यायवादी PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (महान्यायवादी + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full पैक (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T14-AG-S3</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T14-AG-S3-C1";
+    const AG_GLOBAL_KEYS = ["myexamsite_topic14_ag_unlocked_c1", "myexamsite_topic14_ag_unlocked_c2"];
+
+    const ALLOWED_CODES = [
+      "CAT65"
+    ];
+
+    const Q_LIST = [
+      { num: 51, q: "भारत के महान्यायवादी की नियुक्ति के संदर्भ में 'उच्चतम न्यायालय का न्यायाधीश नियुक्त होने के लिए अर्हित' होने की शर्त (अनुच्छेद 76(1)) में वैकल्पिक अर्हताओं के रूप में क्या शामिल है?", opts: ["कम से कम 5 वर्ष तक उच्च न्यायालय (या दो या अधिक ऐसे न्यायालयों) का न्यायाधीश रहना, या कम से कम 10 वर्ष तक उच्च न्यायालय (या ऐसे न्यायालयों) का अधिवक्ता रहना, या राष्ट्रपति की राय में पारंगत विधिवेत्ता होना", "कम से कम 15 वर्ष तक जिला न्यायालय का न्यायाधीश रहना", "कम से कम 35 वर्ष आयु व राज्यसभा सदस्यता", "लोकसभा अध्यक्ष का अनुमोदन"], ans: 0, exp: "अनुच्छेद 124(3) के अनुसार उच्चतम न्यायालय के न्यायाधीश की अर्हताओं में 5 वर्ष उच्च न्यायालय न्यायाधीश, 10 वर्ष उच्च न्यायालय अधिवक्ता, या राष्ट्रपति की राय में पारंगत विधिवेत्ता होना शामिल है।" },
+      { num: 52, q: "क्या राष्ट्रपति की राय में 'पारंगत विधिवेत्ता' (Distinguished Jurist) होना भी अनुच्छेद 124(3) के अंतर्गत उच्चतम न्यायालय के न्यायाधीश की अर्हता है?", opts: ["हाँ, अनुच्छेद 124(3)(c) के अनुसार राष्ट्रपति की राय में पारंगत विधिवेत्ता होना एक अर्हता है", "नहीं, केवल अधिवक्ता होना ही एकमात्र अर्हता है", "यह केवल जिला न्यायालय के लिए है", "यह केवल राज्यपाल के लिए है"], ans: 0, exp: "अनुच्छेद 124(3)(c) के अनुसार राष्ट्रपति की राय में पारंगत विधिवेत्ता होना भी उच्चतम न्यायालय का न्यायाधीश नियुक्त होने के लिए अर्हता है।" },
+      { num: 53, q: "भारत के महान्यायवादी को 'राष्ट्रपति के प्रसादपर्यंत' (अनुच्छेद 76(4)) पद धारण करने का क्या व्यावहारिक अर्थ है?", opts: ["राष्ट्रपति किसी भी समय महान्यायवादी को हटा सकते हैं या उनका पद समाप्त कर सकते हैं, और संविधान में उनके कार्यकाल की कोई निश्चित अवधि तय नहीं है", "उन्हें केवल महाभियोग से ही हटाया जा सकता है", "उन्हें 6 वर्ष पूरा होने पर ही हटाया जा सकता है", "संसद के संयुक्त अधिवेशन से ही हटते हैं"], ans: 0, exp: "अनुच्छेद 76(4) के अनुसार महान्यायवादी राष्ट्रपति के प्रसादपर्यंत पद धारण करते हैं।" },
+      { num: 54, q: "संविधान के किस अनुच्छेद के अनुसार भारत के महान्यायवादी को संसद के किसी सदन की कार्यवाही में बोलने व भाग लेने का अधिकार है, जबकि उन्हें उस सदन में मत देने का अधिकार नहीं है?", opts: ["अनुच्छेद 88", "अनुच्छेद 76(2)", "अनुच्छेद 100(3)", "अनुच्छेद 122(1)"], ans: 0, exp: "अनुच्छेद 88 के अनुसार महान्यायवादी को संसद के दोनों सदनों, संयुक्त बैठक और संसद की किसी समिति (जिसमें उसका नाम है) में बोलने व भाग लेने का अधिकार है, किंतु मत देने का अधिकार नहीं है।" },
+      { num: 55, q: "जब भारत का महान्यायवादी संसद की किसी समिति (जिसमें उसका नाम है) की कार्यवाही में भाग लेता है, तो अनुच्छेद 105(4) के अनुसार उसे क्या प्राप्त होता है?", opts: ["संसद के सदस्य के लिए उपलब्ध विशेषाधिकार व उन्मुक्तियाँ (संबंधित सीमाओं के भीतर)", "समिति में मतदान का अधिकार", "समिति की अध्यक्षता करने का संवैधानिक अधिकार", "सदन के सदस्य का वेतन"], ans: 0, exp: "अनुच्छेद 105(4) के अनुसार संसद या समिति की कार्यवाही में भाग लेने के संदर्भ में महान्यायवादी को अनुच्छेद 105 के विशेषाधिकार व उन्मुक्तियाँ प्राप्त होती हैं।" },
+      { num: 56, q: "भारत के महान्यायवादी को 'भारत के राज्यक्षेत्र के सभी न्यायालयों में सुनवाई का अधिकार' (Right of Audience) किस अनुच्छेद से प्राप्त होता है?", opts: ["अनुच्छेद 76(3)", "अनुच्छेद 76(1)", "अनुच्छेद 88", "अनुच्छेद 131"], ans: 0, exp: "अनुच्छेद 76(3) के अनुसार महान्यायवादी को अपने कर्तव्यों के पालन में भारत के राज्यक्षेत्र के सभी न्यायालयों में सुनवाई का अधिकार होगा।" },
+      { num: 57, q: "क्या भारत के महान्यायवादी 'संघीय मंत्रिपरिषद' (Union Council of Ministers) का हिस्सा होते हैं?", opts: ["नहीं, महान्यायवादी मंत्रिपरिषद के सदस्य नहीं होते हैं", "हाँ, वे मंत्रिपरिषद के सदस्य होते हैं", "हाँ, वे कैबिनेट बैठक में मतदान करते हैं", "हाँ, वे राज्यसभा के पदेन सभापति होते हैं"], ans: 0, exp: "महान्यायवादी भारत सरकार के सर्वोच्च विधि अधिकारी हैं, परंतु मंत्रिपरिषद के सदस्य नहीं होते।" },
+      { num: 58, q: "भारत के महान्यायवादी का पारिश्रमिक (Remuneration) किसके द्वारा अवधारित किया जाता है? (अनुच्छेद 76(4))", opts: ["राष्ट्रपति के द्वारा", "लोकसभा अध्यक्ष के द्वारा", "वित्त आयोग के द्वारा", "उच्चतम न्यायालय के द्वारा"], ans: 0, exp: "अनुच्छेद 76(4) के अनुसार महान्यायवादी ऐसा पारिश्रमिक प्राप्त करेगा जो राष्ट्रपति अवधारित करें।" },
+      { num: 59, q: "क्या भारत का महान्यायवादी निजी विधि प्रैक्टिस कर सकता है, और उसकी प्रमुख सीमा क्या है?", opts: ["हाँ, वह पूर्णकालिक सरकारी कर्मचारी नहीं है इसलिए निजी प्रैक्टिस कर सकता है, परंतु भारत सरकार के विरुद्ध कोई मामला/सलाह नहीं दे सकता और सरकार की अनुमति के बिना किसी अभियुक्त का बचाव नहीं कर सकता", "नहीं, वह कोई भी कानूनी काम नहीं कर सकता", "वह भारत सरकार के विरुद्ध किसी भी मामले में पेश हो सकता है", "उसे किसी भी अनुमति की आवश्यकता नहीं है"], ans: 0, exp: "महान्यायवादी पूर्णकालिक सरकारी कर्मचारी नहीं हैं, पर हितों के टकराव से बचने के लिए भारत सरकार के विरुद्ध कोई कार्य नहीं कर सकते।" },
+      { num: 60, q: "स्वतंत्र भारत के प्रथम महान्यायवादी कौन थे?", opts: ["एम. सी. सीतलवाड", "के. के. वेणुगोपाल", "मुकुल रोहतगी", "जी. ई. वाहनवती"], ans: 0, exp: "एम. सी. सीतलवाड भारत के प्रथम महान्यायवादी थे।" },
+      { num: 61, q: "क्या 'सॉलिसिटर जनरल' (Solicitor General) का पद संविधान के अनुच्छेद 76 में उल्लिखित है?", opts: ["नहीं, सॉलिसिटर जनरल और अतिरिक्त सॉलिसिटर जनरल संविधान में वर्णित पद नहीं हैं; अनुच्छेद 76 में केवल भारत के महान्यायवादी का प्रावधान है", "हाँ, अनुच्छेद 76(2) में सॉलिसिटर जनरल है", "हाँ, अनुच्छेद 76(4) में है", "हाँ, अनुच्छेद 88 में है"], ans: 0, exp: "सॉलिसिटर जनरल और अतिरिक्त सॉलिसिटर जनरल संवैधानिक पद नहीं हैं; महान्यायवादी ही संविधान में वर्णित सर्वोच्च विधि अधिकारी हैं।" },
+      { num: 62, q: "जब उच्चतम न्यायालय में भारत सरकार से जुड़े संवैधानिक या विधिक मामले आते हैं, तो भारत सरकार का प्रतिनिधित्व कौन करता है?", opts: ["भारत के महान्यायवादी (या विधि अधिकारियों के माध्यम से)", "मुख्य चुनाव आयुक्त", "कैबिनेट सचिव", "लोकसभा महासचिव"], ans: 0, exp: "उच्चतम न्यायालय व अन्य न्यायालयों में भारत सरकार का विधिक पक्ष रखने का प्रमुख दायित्व महान्यायवादी का है।" },
+      { num: 63, q: "क्या भारत के महान्यायवादी किसी संसदीय बैठक में 'बोलने' का अधिकार रखते हैं जबकि वे संसद के किसी सदन के सदस्य नहीं हैं? (अनुच्छेद 88)", opts: ["हाँ, अनुच्छेद 88 के अनुसार उन्हें संसद के दोनों सदनों, संयुक्त बैठक और संबंधित समिति में बोलने व भाग लेने का अधिकार है", "नहीं, बिना सदस्य बने बोल नहीं सकते", "केवल लोकसभा में बोल सकते हैं, राज्यसभा में नहीं", "केवल राज्यसभा में बोल सकते हैं, लोकसभा में नहीं"], ans: 0, exp: "अनुच्छेद 88 के अनुसार महान्यायवादी को दोनों सदनों, संयुक्त बैठक और संबंधित समिति में बोलने व भाग लेने का अधिकार है।" },
+      { num: 64, q: "क्या भारत के महान्यायवादी को संसद में किसी विधेयक या प्रस्ताव पर 'मतदान' (Vote) करने का अधिकार है? (अनुच्छेद 88)", opts: ["नहीं, अनुच्छेद 88 के अनुसार उन्हें मत देने का अधिकार नहीं है", "हाँ, वे मतदान कर सकते हैं", "केवल धन विधेयक पर मतदान कर सकते हैं", "केवल अविश्वास प्रस्ताव पर मतदान कर सकते हैं"], ans: 0, exp: "अनुच्छेद 88 स्पष्ट रूप से महान्यायवादी को मतदान का अधिकार न होने का प्रावधान करता है।" },
+      { num: 65, q: "यदि मंत्रिपरिषद त्यागपत्र दे दे, तो व्यावहारिक रूप से महान्यायवादी के पद पर क्या होता है?", opts: ["व्यवहारतः महान्यायवादी भी त्यागपत्र दे देते हैं (क्योंकि वे भारत सरकार के विधिक सलाहकार होते हैं), यद्यपि संवैधानिक रूप से वे राष्ट्रपति के प्रसादपर्यंत रहते हैं", "वे हमेशा 5 वर्ष तक बने रहते हैं", "लोकसभा अध्यक्ष उन्हें हटाते हैं", "मुख्य न्यायाधीश उन्हें हटाते हैं"], ans: 0, exp: "चूँकि महान्यायवादी सरकार के विधिक सलाहकार के रूप में कार्य करते हैं, इसलिए सरकार बदलने पर सामान्यतः नया महान्यायवादी नियुक्त किया जाता है।" },
+      { num: 66, q: "महान्यायवादी के पद से संबंधित संवैधानिक अनुच्छेद कौन-सा है?", opts: ["अनुच्छेद 76", "अनुच्छेद 72", "अनुच्छेद 108", "अनुच्छेद 280"], ans: 0, exp: "अनुच्छेद 76 भारत के महान्यायवादी से संबंधित है।" },
+      { num: 67, q: "क्या महान्यायवादी को हटाने के लिए संविधान में कोई विशेष प्रक्रिया (जैसे महाभियोग) दी गई है?", opts: ["नहीं, अनुच्छेद 76(4) के अनुसार वे राष्ट्रपति के प्रसादपर्यंत पद धारण करते हैं", "हाँ, अनुच्छेद 61 के तहत महाभियोग चलता है", "हाँ, लोकसभा के 2/3 बहुमत से हटते हैं", "हाँ, राज्यसभा के संकल्प से हटते हैं"], ans: 0, exp: "महान्यायवादी पर महाभियोग लागू नहीं होता; वे राष्ट्रपति के प्रसादपर्यंत पद पर रहते हैं।" },
+      { num: 68, q: "क्या भारत का महान्यायवादी उच्च न्यायालय (High Court) में भारत सरकार की ओर से पेश हो सकता है? (अनुच्छेद 76(3))", opts: ["हाँ, अनुच्छेद 76(3) के अनुसार उन्हें भारत के राज्यक्षेत्र के सभी न्यायालयों में सुनवाई का अधिकार है", "नहीं, केवल उच्चतम न्यायालय में जा सकते हैं", "केवल दिल्ली उच्च न्यायालय में जा सकते हैं", "केवल जिला न्यायालयों में जा सकते हैं"], ans: 0, exp: "अनुच्छेद 76(3) के अनुसार महान्यायवादी को भारत के राज्यक्षेत्र के सभी न्यायालयों में सुनवाई का अधिकार प्राप्त है।" },
+      { num: 69, q: "भारत के महान्यायवादी के कर्तव्यों में 'विधिक स्वरूप के अन्य कर्तव्य' (अनुच्छेद 76(2)) किसके द्वारा सौंपे जाते हैं?", opts: ["राष्ट्रपति के द्वारा", "प्रधानमंत्री के द्वारा (बिना राष्ट्रपति के)", "लोकसभा अध्यक्ष के द्वारा", "मुख्य न्यायाधीश के द्वारा"], ans: 0, exp: "अनुच्छेद 76(2) के अनुसार राष्ट्रपति ऐसे अन्य विधिक स्वरूप के कर्तव्य महान्यायवादी को सौंप सकते हैं या निर्देशित कर सकते हैं।" },
+      { num: 70, q: "क्या महान्यायवादी किसी व्यक्ति या संस्था का ऐसे मामले में बचाव कर सकता है जिसमें भारत सरकार ने उस पर अभियोग चलाया हो या वह सरकार के विरुद्ध हो?", opts: ["नहीं, भारत सरकार के विरुद्ध या सरकार की अनुमति के बिना किसी अभियुक्त का बचाव नहीं कर सकते", "हाँ, किसी भी मामले में कर सकते हैं", "केवल दीवानी मामलों में कर सकते हैं", "केवल उच्च न्यायालय में कर सकते हैं"], ans: 0, exp: "हितों के टकराव व सरकारी पद की मर्यादा के कारण महान्यायवादी भारत सरकार के विरुद्ध या अनुमति के बिना किसी अभियुक्त का बचाव नहीं करते।" },
+      { num: 71, q: "क्या भारत के महान्यायवादी को संसद की किसी समिति में 'भाग लेने' का अधिकार है जिसमें उनका नाम है? (अनुच्छेद 88)", opts: ["हाँ, अनुच्छेद 88 के अनुसार संसद की जिस समिति में उनका नाम है, उसकी कार्यवाही में भाग ले सकते हैं व बोल सकते हैं", "नहीं, किसी भी समिति में नहीं जा सकते", "केवल लोक लेखा समिति में मतदान कर सकते हैं", "केवल वित्त समिति के अध्यक्ष बन सकते हैं"], ans: 0, exp: "अनुच्छेद 88 के अनुसार महान्यायवादी को संसद की जिस समिति में उनका नाम है, उसमें बोलने व भाग लेने का अधिकार है।" },
+      { num: 72, q: "भारत के महान्यायवादी को किस रूप में जाना जाता है?", opts: ["भारत सरकार का सर्वोच्च विधि अधिकारी (First Law Officer of the Government of India)", "भारत का मुख्य अंकेक्षक", "भारत का मुख्य निर्वाचन अधिकारी", "लोकसभा का पीठासीन अधिकारी"], ans: 0, exp: "भारत का महान्यायवादी भारत सरकार का सर्वोच्च विधि अधिकारी होता है।" },
+      { num: 73, q: "संविधान के अनुच्छेद 76 के अंतर्गत महान्यायवादी की नियुक्ति कौन करता है?", opts: ["राष्ट्रपति", "प्रधानमंत्री", "लोकसभा अध्यक्ष", "भारत के मुख्य न्यायाधीश"], ans: 0, exp: "अनुच्छेद 76(1) के अनुसार महान्यायवादी की नियुक्ति राष्ट्रपति करते हैं।" },
+      { num: 74, q: "क्या भारत के महान्यायवादी के पद की अर्हता के लिए संविधान में कोई न्यूनतम आयु (जैसे 35 वर्ष) अलग से लिखी गई है?", opts: ["अनुच्छेद 76 में अलग से कोई न्यूनतम आयु नहीं लिखी गई है; इसके स्थान पर 'उच्चतम न्यायालय का न्यायाधीश नियुक्त होने के लिए अर्हित' होने की अर्हता दी गई है", "हाँ, न्यूनतम 35 वर्ष आयु अनिवार्य है", "हाँ, न्यूनतम 40 वर्ष आयु अनिवार्य है", "हाँ, न्यूनतम 25 वर्ष आयु अनिवार्य है"], ans: 0, exp: "अनुच्छेद 76(1) के अनुसार महान्यायवादी के लिए उच्चतम न्यायालय का न्यायाधीश नियुक्त होने की अर्हता आवश्यक है।" },
+      { num: 75, q: "भारत के महान्यायवादी के संदर्भ में सही कथन चुनिए:", opts: ["महान्यायवादी की नियुक्ति अनुच्छेद 76(1) के तहत राष्ट्रपति करते हैं, वह राष्ट्रपति के प्रसादपर्यंत (अनुच्छेद 76(4)) पद धारण करता है, उसे सभी न्यायालयों में सुनवाई का अधिकार (अनुच्छेद 76(3)) है और संसद में बोलने का अधिकार (अनुच्छेद 88) है", "महान्यायवादी मंत्रिपरिषद के सदस्य होते हैं", "उन्हें संसद में मतदान का अधिकार होता है", "उनका कार्यकाल 6 वर्ष निश्चित होता है"], ans: 0, exp: "अनुच्छेद 76 और अनुच्छेद 88 महान्यायवादी से जुड़े प्रमुख संवैधानिक प्रावधान हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isAgUnlocked() {
+      if (AG_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      AG_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        AG_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — महान्यायवादी सेक्शन 3: Q51–Q75)",
+        "------------------------------------------------------------------------------------------",
+        "1. Topic 14: महान्यायवादी (Q51-Q75) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "==========================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic14_AttorneyGeneral_Q51_Q75_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isAgUnlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

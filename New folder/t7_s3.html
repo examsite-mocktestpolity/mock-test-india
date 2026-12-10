@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T7 S3 (Q51-Q75)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>7. मौलिक अधिकार (Fundamental Rights) — सेक्शन 3 (Q51–Q75)</strong> • Pack Code: <strong id="packCodeText">T7-S3</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 7 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 7 सदस्य सुविधा:</strong> आपने Topic 7 ले रखा है, इसलिए सेक्शन 3 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 7 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 7 लेने पर Topic 7 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 7 अनलॉक होने पर आगे के Topic 7 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T7-S3)</h3>
+      <p><strong>पैक का नाम:</strong> 7. मौलिक अधिकार (Fundamental Rights) — सेक्शन 3 (Q51–Q75) | <strong>Full Topic 7 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T7-S3</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>7. मौलिक अधिकार (Fundamental Rights) — सेक्शन 3 (Q51–Q75)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 7 (मौलिक अधिकार) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 7 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 7 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T7-S3</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T7-S3-F1";
+    const TOPIC7_GLOBAL_KEYS = ["myexamsite_topic7_unlocked_f1", "myexamsite_topic7_unlocked_f2"];
+
+    const ALLOWED_CODES = [
+      "FATHER01"
+    ];
+
+    const Q_LIST = [
+      { num: 51, q: "अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय द्वारा कुल कितने प्रकार की रिट (Writs) जारी की जा सकती हैं?", opts: ["5 प्रकार की रिट (बंदी प्रत्यक्षीकरण, परमादेश, प्रतिषेध, उत्प्रेषण और अधिकार पृच्छा)", "3 प्रकार की रिट", "7 प्रकार की रिट", "2 प्रकार की रिट"], ans: 0, exp: "अनुच्छेद 32(2) के तहत सर्वोच्च न्यायालय मौलिक अधिकारों के प्रवर्तन के लिए बंदी प्रत्यक्षीकरण, परमादेश, प्रतिषेध, उत्प्रेषण और अधिकार पृच्छा रिट जारी कर सकता है।" },
+      { num: 52, q: "'बंदी प्रत्यक्षीकरण' (Habeas Corpus) रिट का शाब्दिक अर्थ और मुख्य उद्देश्य क्या है?", opts: ["'शरीर को प्रस्तुत किया जाए' — अवैध या मनमाने निरोध/हिरासत से व्यक्ति को मुक्त कराने के लिए न्यायालय द्वारा दिया गया आदेश", "'हम आदेश देते हैं'", "'रोकना'", "'किस प्राधिकार से'"], ans: 0, exp: "बंदी प्रत्यक्षीकरण (Habeas Corpus) का अर्थ है 'सशरीर उपस्थित किया जाए'; यह किसी व्यक्ति को अवैध रूप से हिरासत में रखे जाने की वैधानिकता जांचने के लिए जारी होती है।" },
+      { num: 53, q: "'परमादेश' (Mandamus) रिट किसके विरुद्ध जारी की जाती है?", opts: ["किसी लोक प्राधिकारी, अधीनस्थ न्यायालय या निकाय को उसका विधिक/सार्वजनिक कर्तव्य पूरा करने का आदेश देने के लिए (परंतु सामान्यतः राष्ट्रपति, राज्यपाल या निजी व्यक्ति के विरुद्ध नहीं)", "केवल निजी दुकानदार के विरुद्ध", "केवल विदेशी दूतावास के विरुद्ध", "केवल चुनाव आयोग के मतदाताओं के विरुद्ध"], ans: 0, exp: "परमादेश (Mandamus) का अर्थ है 'हम आदेश देते हैं'; यह सार्वजनिक कर्तव्य न निभाने पर लोक प्राधिकारी या निकाय को कर्तव्य पालन का निर्देश देने के लिए जारी होती है।" },
+      { num: 54, q: "'प्रतिषेध' (Prohibition) रिट मुख्यतः किसके विरुद्ध जारी की जाती है?", opts: ["उच्चतर न्यायालय या अधिकरण द्वारा अधीनस्थ न्यायालय या अधिकरण को अपनी अधिकारिता से बाहर जाने या नैसर्गिक न्याय के विरुद्ध कार्यवाही करने से रोकने के लिए", "केवल कार्यपालिका के अध्यादेश के विरुद्ध", "केवल सांसद के भाषण के विरुद्ध", "केवल निजी नागरिक के विरुद्ध"], ans: 0, exp: "प्रतिषेध (Prohibition) का अर्थ है 'रोकना'; यह कार्यवाही लंबित रहते हुए अधीनस्थ न्यायालय या अधिकरण को क्षेत्राधिकार से बाहर कार्य करने से रोकती है।" },
+      { num: 55, q: "'उत्प्रेषण' (Certiorari) रिट का प्रमुख उपयोग किस स्थिति में होता है?", opts: ["अधीनस्थ न्यायालय या अधिकरण द्वारा पारित आदेश/निर्णय को अपने पास मँगाने और अधिकारिता की त्रुटि या विधि की अशुद्धि होने पर उसे अभिलेखित/रद्द करने के लिए", "केवल नई सड़क बनाने के लिए", "केवल कर वसूलने के लिए", "केवल मतगणना करने के लिए"], ans: 0, exp: "उत्प्रेषण (Certiorari) का अर्थ है 'प्रमाणित होना या सूचित करना'; इसके माध्यम से उच्च न्यायालय/सुप्रीम कोर्ट अधीनस्थ न्यायालय या अधिकरण के आदेशों की न्यायिक समीक्षा करके उन्हें निरस्त कर सकता है।" },
+      { num: 56, q: "'अधिकार पृच्छा' (Quo Warranto) रिट किस प्रश्न की जाँच के लिए जारी की जाती है?", opts: ["'किस प्राधिकार या अधिकार से' कोई व्यक्ति किसी सार्वजनिक पद (Public Office) को धारण किए हुए है", "किसी व्यक्ति की आयु कितनी है", "किसी व्यक्ति की आय का स्रोत क्या है", "किसी व्यक्ति का घर कहाँ है"], ans: 0, exp: "अधिकार पृच्छा (Quo Warranto) का अर्थ है 'किस प्राधिकार से'; यह किसी व्यक्ति द्वारा विधिविरुद्ध या बिना वैध अधिकार के सार्वजनिक पद धारण करने को रोकने के लिए जारी की जाती है।" },
+      { num: 57, q: "क्या उच्च न्यायालय (अनुच्छेद 226 के तहत) रिट जारी करने की शक्ति में सर्वोच्च न्यायालय (अनुच्छेद 32 के तहत) की तुलना में व्यापक क्षेत्र रखते हैं?", opts: ["हाँ, अनुच्छेद 226 के तहत उच्च न्यायालय मौलिक अधिकारों के साथ-साथ 'अन्य किसी प्रयोजन' (जैसे विधिक अधिकारों) के लिए भी रिट जारी कर सकते हैं, जबकि अनुच्छेद 32 मुख्यतः मौलिक अधिकारों के प्रवर्तन से जुड़ा है", "नहीं, उच्च न्यायालय कोई रिट जारी नहीं कर सकते", "अनुच्छेद 32 केवल जिला न्यायालय में चलता है", "दोनों की शक्ति पूरी तरह समान व सीमित है"], ans: 0, exp: "अनुच्छेद 226 का दायरा मौलिक अधिकारों के अतिरिक्त अन्य विधिक अधिकारों तक फैला है, जबकि अनुच्छेद 32 के तहत सर्वोच्च न्यायालय मौलिक अधिकारों के उल्लंघन पर सीधे उपलब्ध होता है।" },
+      { num: 58, q: "अनुच्छेद 32(3) के अनुसार संसद किसी अन्य न्यायालय को भी मौलिक अधिकारों के प्रवर्तन के लिए रिट जारी करने की शक्ति प्रदान कर सकती है?", opts: ["हाँ, संसद विधि द्वारा अपनी स्थानीय अधिकारिता के भीतर किसी अन्य न्यायालय को अनुच्छेद 32(2) के तहत प्रयुक्त शक्तियों का प्रयोग करने के लिए सशक्त कर सकती है", "नहीं, संसद को यह अधिकार नहीं है", "केवल राज्यपाल यह शक्ति देते हैं", "केवल ग्राम न्यायालय यह कर सकता है"], ans: 0, exp: "अनुच्छेद 32(3) संसद को यह विकल्प देता है कि वह किसी अन्य न्यायालय को भी रिट शक्ति प्रदान कर सके।" },
+      { num: 59, q: "अनुच्छेद 33 किस विषय से संबंधित है?", opts: ["सशस्त्र बलों, अर्धसैनिक बलों, पुलिस या लोक व्यवस्था बनाए रखने वाले बलों तथा गुप्तचर सेवाओं के सदस्यों के संबंध में मौलिक अधिकारों के लागू होने में संसद द्वारा संशोधन/निर्बंधन की शक्ति से", "अल्पसंख्यकों के शिक्षण संस्थानों से", "संपत्ति के अधिकार से", "चुनाव आयोग की शक्तियों से"], ans: 0, exp: "अनुच्छेद 33 के तहत संसद विधि द्वारा अनुशासन और कर्तव्य के समुचित पालन के लिए सशस्त्र बलों, पुलिस आदि के सदस्यों पर मौलिक अधिकारों के प्रयोग को सीमित या रूपांतरित कर सकती है।" },
+      { num: 60, q: "अनुच्छेद 34 किससे संबंधित है?", opts: ["जब किसी क्षेत्र में 'मार्शल लॉ' (Martial Law / सेना विधि) प्रवृत्त हो, तब भाग III द्वारा प्रदत्त अधिकारों पर निर्बंधन और उससे संबंधित कार्यों के विधिमान्यकरण से", "पंचायती राज चुनाव से", "संघ लोक सेवा आयोग से", "राजभाषा से"], ans: 0, exp: "अनुच्छेद 34 मार्शल लॉ लागू रहने के दौरान मौलिक अधिकारों के निर्बंधन और लोक व्यवस्था बहाल करने से जुड़े कार्यों को वैध ठहराने की संसद की शक्ति से संबंधित है।" },
+      { num: 61, q: "अनुच्छेद 35 के अनुसार भाग III के किन उपबंधों को प्रभावी करने के लिए विधि बनाने की शक्ति 'केवल संसद' को दी गई है (राज्य विधानमंडलों को नहीं)?", opts: ["जैसे अनुच्छेद 16(3) (निवास शर्त), अनुच्छेद 32(3), अनुच्छेद 33, अनुच्छेद 34 तथा भाग III के तहत दंडनीय अपराधों (जैसे अनुच्छेद 17, 23 आदि) के लिए दंड विहित करने से जुड़े विषय", "सभी मौलिक अधिकारों पर केवल राज्य कानून बनाएंगे", "केवल जिला परिषद नियम बनाएगी", "किसी विषय पर नहीं"], ans: 0, exp: "अनुच्छेद 35 स्पष्ट करता है कि भाग III के कुछ विशिष्ट प्रावधानों पर कानून बनाने व अपराधों के लिए दंड निर्धारित करने का अधिकार केवल संसद के पास है।" },
+      { num: 62, q: "राष्ट्रीय आपातकाल (अनुच्छेद 352) के दौरान अनुच्छेद 358 के तहत किस अनुच्छेद के मौलिक अधिकार स्वतः निलंबित हो जाते हैं (युद्ध या बाह्य आक्रमण के आधार पर)?", opts: ["अनुच्छेद 19 के मौलिक अधिकार (युद्ध या बाह्य आक्रमण के आधार पर उद्घोषणा होने पर)", "अनुच्छेद 20 और 21", "अनुच्छेद 14", "अनुच्छेद 25"], ans: 0, exp: "अनुच्छेद 358 के अनुसार जब युद्ध या बाह्य आक्रमण के आधार पर आपातकाल की उद्घोषणा प्रवृत्त हो, तो अनुच्छेद 19 के अंतर्गत प्रदत्त अधिकार निलंबित हो जाते हैं (सशस्त्र विद्रोह के आधार पर नहीं)।" },
+      { num: 63, q: "राष्ट्रीय आपातकाल के दौरान अनुच्छेद 359 के अंतर्गत राष्ट्रपति के आदेश से किन दो अनुच्छेदों के अधिकारों के प्रवर्तन को निलंबित नहीं किया जा सकता?", opts: ["अनुच्छेद 20 और अनुच्छेद 21", "अनुच्छेद 19 और अनुच्छेद 22", "अनुच्छेद 15 और अनुच्छेद 16", "अनुच्छेद 29 और अनुच्छेद 30"], ans: 0, exp: "44वें संविधान संशोधन अधिनियम, 1978 के बाद अनुच्छेद 359(1) में यह स्पष्ट किया गया कि अनुच्छेद 20 और अनुच्छेद 21 द्वारा प्रदत्त अधिकारों को प्रवर्तित कराने के अधिकार को निलंबित नहीं किया जा सकता।" },
+      { num: 64, q: "अनुच्छेद 20 किससे जुड़ा है जो आपातकाल में भी सुरक्षित रहता है?", opts: ["अपराधों के लिए दोषसिद्धि के संबंध में संरक्षण (कार्योत्तर विधि, दोहरे दंड और आत्म-अभिशंसा से सुरक्षा)", "संपत्ति खरीदने के अधिकार से", "व्यापार करने के अधिकार से", "विदेश जाने के अधिकार से"], ans: 0, exp: "आपातकाल में भी अनुच्छेद 20 द्वारा दी गई दोषसिद्धि संबंधी सुरक्षा बरकरार रहती है।" },
+      { num: 65, q: "अनुच्छेद 21 किससे जुड़ा है जो आपातकाल में भी निलंबित नहीं हो सकता?", opts: ["प्राण और दैहिक स्वतंत्रता के संरक्षण से", "संगठन बनाने के अधिकार से", "शांतिपूर्ण सभा करने के अधिकार से", "सरकारी नौकरी में आवेदन से"], ans: 0, exp: "अनुच्छेद 21 (प्राण और दैहिक स्वतंत्रता का संरक्षण) आपातकाल के समय भी निलंबन से सुरक्षित है।" },
+      { num: 66, q: "भारतीय संविधान में मौलिक अधिकारों के संदर्भ में 'युक्तियुक्त निर्बंधन' (Reasonable Restrictions) का क्या अर्थ है?", opts: ["अधिकार पूर्णतः निरंकुश नहीं हैं; राज्य लोक व्यवस्था, सुरक्षा, सदाचार, राष्ट्र की संप्रभुता/अखंडता आदि संवैधानिक आधारों पर तर्कसंगत व न्यायसंगत सीमाएँ लगा सकता है", "बिना किसी कारण के कोई भी आदेश लागू करना", "अधिकारों को हमेशा के लिए खत्म करना", "केवल पुलिस की मर्जी से प्रतिबंध लगाना"], ans: 0, exp: "मौलिक अधिकारों पर लगाए जाने वाले निर्बंधन मनमाने नहीं बल्कि 'युक्तियुक्त' होने चाहिए, जिसकी न्यायिक समीक्षा न्यायालय कर सकता है।" },
+      { num: 67, q: "क्या 'अधिकार पृच्छा' (Quo Warranto) रिट किसी ऐसे पद के विरुद्ध जारी हो सकती है जो केवल संविदात्मक या निजी प्रकृति का हो?", opts: ["सामान्यतः यह सांविधिक या संवैधानिक प्रकृति के 'सार्वजनिक पद' (Public Office) के संदर्भ में जारी होती है, निजी या संविदात्मक पद के लिए नहीं", "हाँ, किसी भी घरेलू नौकर के विरुद्ध भी जारी होती है", "केवल स्कूल के छात्र के विरुद्ध जारी होती है", "यह किसी भी पद पर जारी नहीं हो सकती"], ans: 0, exp: "अधिकार पृच्छा रिट सार्वजनिक पद (संविधान या कानून द्वारा सृजित पद) की वैधता परखने के लिए होती है।" },
+      { num: 68, q: "अनुच्छेद 15(2) के अनुसार किस प्रकार के स्थानों पर प्रवेश या उपयोग में भेदभाव का निषेध किया गया है?", opts: ["दुकानों, सार्वजनिक भोजनालयों, होटलों और सार्वजनिक मनोरंजन के स्थानों में प्रवेश तथा पूर्णतः या भागतः राज्य निधि से पोषित या साधारण जनता के उपयोग के लिए समर्पित कुओं, तालाबों, स्नानघाटों, सड़कों और समागम के स्थानों के उपयोग में", "केवल निजी शयनकक्ष में", "केवल सैन्य छावनी के प्रतिबंधित क्षेत्र में", "केवल विदेशी दूतावास के भीतर"], ans: 0, exp: "अनुच्छेद 15(2) सार्वजनिक स्थानों, भोजनालयों, कुओं, तालाबों, सड़कों आदि तक बिना भेदभाव पहुँच सुनिश्चित करता है।" },
+      { num: 69, q: "अनुच्छेद 15(4) और अनुच्छेद 16(4) किस वर्ग के उत्थान/प्रतिनिधित्व से जुड़े विशेष उपबंधों से संबंधित हैं?", opts: ["सामाजिक और शैक्षणिक दृष्टि से पिछड़े वर्गों, अनुसूचित जातियों (SC) और अनुसूचित जनजातियों (ST) से", "केवल विदेशी नागरिकों से", "केवल कॉर्पोरेट अधिकारियों से", "केवल सेवानिवृत्त न्यायाधीशों से"], ans: 0, exp: "अनुच्छेद 15(4) पिछड़े वर्गों, SC व ST के लिए विशेष शैक्षणिक/सामाजिक प्रावधानों और अनुच्छेद 16(4) राज्य के अधीन सेवाओं में पिछड़े वर्गों के अपर्याप्त प्रतिनिधित्व की स्थिति में आरक्षण/नियुक्ति उपबंधों से जुड़ा है।" },
+      { num: 70, q: "भारतीय संविधान में 'आर्थिक रूप से कमजोर वर्गों' (EWS) के लिए शिक्षा व लोक नियोजन में विशेष प्रावधान किस संविधान संशोधन से जोड़े गए?", opts: ["103वां संविधान संशोधन अधिनियम, 2019 (अनुच्छेद 15(6) और अनुच्छेद 16(6))", "42वां संविधान संशोधन अधिनियम, 1976", "73वां संविधान संशोधन अधिनियम, 1992", "86वां संविधान संशोधन अधिनियम, 2002"], ans: 0, exp: "103वें संविधान संशोधन अधिनियम, 2019 द्वारा अनुच्छेद 15(6) और 16(6) जोड़कर आर्थिक रूप से कमजोर वर्गों के लिए प्रावधान किए गए।" },
+      { num: 71, q: "अनुच्छेद 26 के अंतर्गत धार्मिक संप्रदायों को किस प्रकार की संपत्ति से संबंधित अधिकार भी प्राप्त हैं?", opts: ["स्थावर और जंगम संपत्ति के अर्जन और स्वामित्व का तथा विधि के अनुसार ऐसी संपत्ति का प्रशासन करने का अधिकार (लोक व्यवस्था, सदाचार और स्वास्थ्य के अधीन)", "विदेशी जमीन खरीदने का असीमित अधिकार", "कर न देने का पूर्ण अधिकार", "न्यायालय की अवहेलना करने का अधिकार"], ans: 0, exp: "अनुच्छेद 26(c) व (d) धार्मिक संप्रदायों को स्थावर व जंगम संपत्ति के अर्जन, स्वामित्व और विधि के अनुसार प्रशासन का अधिकार देते हैं।" },
+      { num: 72, q: "अनुच्छेद 28(1) के अनुसार किस प्रकार की शिक्षा संस्था में कोई धार्मिक शिक्षा नहीं दी जाएगी?", opts: ["ऐसी शिक्षा संस्था में जो 'राज्य निधि से पूर्णतः पोषित' है", "सभी निजी कोचिंग संस्थानों में", "केवल विश्वविद्यालयों में", "केवल प्राथमिक स्कूलों में"], ans: 0, exp: "अनुच्छेद 28(1) के अनुसार राज्य निधि से पूर्णतः पोषित किसी शिक्षा संस्था में कोई धार्मिक शिक्षा नहीं दी जाएगी (कुछ न्यास/बंदोबस्ती के अधीन प्रशासित संस्थाओं के अपवाद के साथ)।" },
+      { num: 73, q: "यदि किसी व्यक्ति के मौलिक अधिकार का उल्लंघन होता है, तो अनुच्छेद 32 के अंतर्गत वह सीधे कहाँ जा सकता है?", opts: ["भारत के सर्वोच्च न्यायालय (Supreme Court)", "केवल तहसीलदार के पास", "केवल नगर पालिका में", "केवल चुनाव अधिकारी के पास"], ans: 0, exp: "अनुच्छेद 32(1) के तहत भाग III द्वारा प्रदत्त अधिकारों को प्रवर्तित कराने के लिए सर्वोच्च न्यायालय में समावेदन करने का अधिकार है।" },
+      { num: 74, q: "क्या सर्वोच्च न्यायालय अनुच्छेद 32 के तहत रिट जारी करने से केवल इसलिए मना कर सकता है कि मामला पहले हाईकोर्ट में नहीं गया?", opts: ["चूँकि अनुच्छेद 32 स्वयं एक मौलिक अधिकार है, इसलिए मौलिक अधिकार के उल्लंघन पर पीड़ित व्यक्ति सीधे सर्वोच्च न्यायालय जा सकता है (हालाँकि व्यवहारिक रूप से कुछ मामलों में तथ्यात्मक विवाद या वैकल्पिक मंच पर न्यायालय विवेक का प्रयोग कर सकता है)", "हाँ, अनुच्छेद 32 संविधान में है ही नहीं", "केवल जिला जज की अनुमति से ही जा सकता है", "केवल संसद की अनुमति से जा सकता है"], ans: 0, exp: "मौलिक अधिकार के उल्लंघन पर अनुच्छेद 32 के तहत सर्वोच्च न्यायालय की शरण लेना संवैधानिक उपचार का मूल अधिकार है।" },
+      { num: 75, q: "अनुच्छेद 12 से 35 में दिए गए मौलिक अधिकारों और राज्य के नीति निदेशक तत्वों (भाग IV) में एक मूलभूत अंतर क्या है?", opts: ["मौलिक अधिकार सामान्यतः न्याययोग्य/प्रवर्तनीय हैं, जबकि नीति निदेशक तत्व (अनुच्छेद 37 के अनुसार) न्यायालय द्वारा प्रवर्तनीय नहीं हैं, यद्यपि वे शासन में मूलभूत हैं", "दोनों पूरी तरह एक ही हैं", "नीति निदेशक तत्व अनुच्छेद 32 से लागू होते हैं", "मौलिक अधिकार केवल सुझाव मात्र हैं"], ans: 0, exp: "मौलिक अधिकार न्यायालय द्वारा प्रवर्तनीय हैं, जबकि अनुच्छेद 37 के अनुसार नीति निदेशक तत्व किसी न्यायालय द्वारा प्रवर्तनीय नहीं हैं पर शासन के लिए मूलभूत सिद्धांत हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic7Unlocked() {
+      if (TOPIC7_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC7_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC7_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 7 सेक्शन 3: Q51–Q75)",
+        "--------------------------------------------------------------------------------------",
+        "1. Topic 7: मौलिक अधिकार (Q51-Q75) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "======================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic7_Maulik_Adhikar_Q51_Q75_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic7Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

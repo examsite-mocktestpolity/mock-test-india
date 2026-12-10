@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T1 S1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>1. संविधान का ऐतिहासिक विकास — सेक्शन 1 (Q1–Q25)</strong> • समय: <span id="secLeft">35</span>s</p>
+
+    <div id="homeBox">
+      <div id="qArea"></div>
+      <button class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+      <button class="nav" onclick="nextQ()">अगला प्रश्न</button>
+      <button class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+    </div>
+
+    <div id="resultBox">
+      <h2>परिणाम और विश्लेषण</h2>
+      <p id="scoreText"></p>
+      <div id="analysisList"></div>
+      <button class="nav" onclick="goHome()">दोबारा हल करें</button>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const Q_LIST = [
+      { num: 1, q: "रेगुलेटिंग एक्ट, 1773 के तहत बंगाल के प्रथम गवर्नर-जनरल कौन बने थे?", opts: ["रॉबर्ट क्लाइव", "वॉरेन हेस्टिंग्स", "लॉर्ड कार्नवालिस", "लॉर्ड वेलेजली"], ans: 1, exp: "वॉरेन हेस्टिंग्स बंगाल के प्रथम गवर्नर-जनरल बने।" },
+      { num: 2, q: "1773 के रेगुलेटिंग एक्ट के तहत कलकत्ता में सर्वोच्च न्यायालय किस वर्ष स्थापित हुआ?", opts: ["1773", "1774", "1781", "1784"], ans: 1, exp: "1774 में कलकत्ता में सर्वोच्च न्यायालय स्थापित हुआ।" },
+      { num: 3, q: "पिट्स इंडिया एक्ट, 1784 ने कंपनी के किन कार्यों को अलग किया?", opts: ["व्यापारिक और राजनीतिक", "न्यायिक और सैन्य", "शिक्षा और कर", "रेलवे और डाक"], ans: 0, exp: "1784 के एक्ट ने व्यापारिक व राजनीतिक कार्य अलग किए।" },
+      { num: 4, q: "किस अधिनियम ने चाय व चीन के व्यापार को छोड़कर कंपनी का एकाधिकार समाप्त किया?", opts: ["चार्टर एक्ट, 1793", "चार्टर एक्ट, 1813", "चार्टर एक्ट, 1833", "चार्टर एक्ट, 1853"], ans: 1, exp: "चार्टर एक्ट, 1813 में चाय व चीन का व्यापार छोड़कर एकाधिकार समाप्त हुआ।" },
+      { num: 5, q: "किस अधिनियम ने बंगाल के गवर्नर-जनरल को भारत का गवर्नर-जनरल बनाया?", opts: ["चार्टर एक्ट, 1813", "चार्टर एक्ट, 1833", "चार्टर एक्ट, 1853", "अधिनियम, 1858"], ans: 1, exp: "चार्टर एक्ट, 1833 ने भारत का गवर्नर-जनरल पद बनाया।" },
+      { num: 6, q: "चार्टर एक्ट, 1833 के तहत परिषद में चौथे विधि सदस्य कौन बने?", opts: ["लॉर्ड मैकाले", "लॉर्ड डलहौजी", "चार्ल्स वुड", "लॉर्ड कैनिंग"], ans: 0, exp: "लॉर्ड मैकाले विधि सदस्य नियुक्त हुए।" },
+      { num: 7, q: "चार्टर एक्ट, 1853 की प्रमुख विशेषता क्या थी?", opts: ["विधाई व प्रशासनिक कार्य अलग किए गए", "प्रांतीय स्वायत्तता लागू हुई", "पृथक निर्वाचन आया", "भारत सचिव पद समाप्त हुआ"], ans: 0, exp: "1853 के एक्ट ने विधाई व प्रशासनिक कार्य अलग किए।" },
+      { num: 8, q: "1858 के अधिनियम ने भारत के गवर्नर-जनरल पद को क्या नाम दिया?", opts: ["भारत का सम्राट", "भारत का वायसराय", "मुख्य आयुक्त", "गवर्नर-इन-चीफ"], ans: 1, exp: "1858 के अधिनियम से पदनाम वायसराय हुआ।" },
+      { num: 9, q: "1858 के अधिनियम ने नियंत्रण बोर्ड व निदेशक कोर्ट की शक्तियाँ किसे दीं?", opts: ["वायसराय", "भारत के राज्य सचिव", "विधान परिषद", "प्रिवी काउंसिल"], ans: 1, exp: "ये शक्तियाँ भारत के राज्य सचिव को दी गईं।" },
+      { num: 10, q: "भारतीय परिषद अधिनियम, 1861 के बारे में कौन-सा कथन असत्य है?", opts: ["भारतीय प्रतिनिधियों को जोड़ा गया", "अध्यादेश शक्ति दी गई", "मद्रास-बॉम्बे को विधाई शक्ति मिली", "केंद्र में द्विसदनीय विधायिका बनी"], ans: 3, exp: "केंद्र में द्विसदनीय विधायिका 1919 में बनी थी।" },
+      { num: 11, q: "1862 में विधान परिषद में मनोनीत तीन भारतीयों में कौन नहीं था?", opts: ["बनारस के राजा", "पटियाला के महाराजा", "सर दिनकर राव", "दादाभाई नौरोजी"], ans: 3, exp: "बनारस के राजा, पटियाला के महाराजा और सर दिनकर राव मनोनीत थे।" },
+      { num: 12, q: "1892 के अधिनियम ने विधान परिषद को कौन-सा अधिकार दिया?", opts: ["बजट पर बहस व प्रश्न पूछना", "वीटो समाप्त करना", "संविधान संशोधन", "पूर्ण स्वराज"], ans: 0, exp: "1892 में बजट पर बहस व प्रश्न पूछने का अधिकार मिला।" },
+      { num: 13, q: "भारतीय परिषद अधिनियम, 1909 को क्या कहा जाता है?", opts: ["मोंटेग्यू-चेम्सफोर्ड सुधार", "मार्ले-मिंटो सुधार", "साइमन रिपोर्ट", "नेहरू रिपोर्ट"], ans: 1, exp: "1909 के एक्ट को मार्ले-मिंटो सुधार कहते हैं।" },
+      { num: 14, q: "1909 के अधिनियम ने किस वर्ग को पृथक निर्वाचन मंडल दिया?", opts: ["मुसलमानों को", "सभी नागरिकों को", "केवल किसानों को", "केवल छात्रों को"], ans: 0, exp: "1909 में मुसलमानों के लिए पृथक निर्वाचन मंडल बना।" },
+      { num: 15, q: "वायसराय की परिषद में प्रथम भारतीय विधि सदस्य कौन बने?", opts: ["सत्येंद्र प्रसाद सिन्हा", "डॉ. राजेंद्र प्रसाद", "मोतीलाल नेहरू", "तेज बहादुर सप्रू"], ans: 0, exp: "सत्येंद्र प्रसाद सिन्हा प्रथम भारतीय सदस्य बने।" },
+      { num: 16, q: "भारत सरकार अधिनियम, 1919 को क्या कहा जाता है?", opts: ["मोंटेग्यू-चेम्सफोर्ड सुधार", "मार्ले-मिंटो सुधार", "वेवेल योजना", "क्रिप्स प्रस्ताव"], ans: 0, exp: "1919 के एक्ट को मोंटेग्यू-चेम्सफोर्ड सुधार कहते हैं।" },
+      { num: 17, q: "1919 के अधिनियम ने प्रांतीय विषयों को किसमें बाँटा?", opts: ["आरक्षित और हस्तांतरित", "संघीय और समवर्ती", "कर और व्यय", "सैन्य और असैन्य"], ans: 0, exp: "प्रांतीय विषयों को आरक्षित व हस्तांतरित में बाँटा गया।" },
+      { num: 18, q: "ली आयोग की सिफारिश पर 1926 में किसका गठन हुआ?", opts: ["केंद्रीय लोक सेवा आयोग", "वित्त आयोग", "सीएजी", "मानवाधिकार आयोग"], ans: 0, exp: "1926 में केंद्रीय लोक सेवा आयोग की स्थापना हुई।" },
+      { num: 19, q: "केंद्र व प्रांत के बीच विषयों का स्पष्ट विभाजन पहली बार किस एक्ट में हुआ?", opts: ["अधिनियम, 1892", "अधिनियम, 1909", "अधिनियम, 1919", "अधिनियम, 1947"], ans: 2, exp: "1919 के अधिनियम में विषयों का विभाजन हुआ।" },
+      { num: 20, q: "1919 के द्विसदनीय विधानमंडल में उच्च सदन क्या कहलाया?", opts: ["राज्य परिषद (Council of State)", "केंद्रीय विधानसभा", "प्रिवी काउंसिल", "फेडरल चेंबर"], ans: 0, exp: "उच्च सदन राज्य परिषद कहलाया।" },
+      { num: 21, q: "साइमन कमीशन का गठन किस वर्ष हुआ था?", opts: ["1925", "1927", "1928", "1930"], ans: 1, exp: "साइमन कमीशन नवंबर 1927 में गठित हुआ।" },
+      { num: 22, q: "साइमन कमीशन के विरोध का मुख्य कारण क्या था?", opts: ["कोई भारतीय सदस्य नहीं था", "पूर्ण स्वराज अस्वीकार किया", "बंगाल विभाजन किया", "रियासतें समाप्त कीं"], ans: 0, exp: "सभी 7 सदस्य ब्रिटिश थे।" },
+      { num: 23, q: "साइमन रिपोर्ट व गोलमेज सम्मेलनों के बाद कौन-सा एक्ट आया?", opts: ["अधिनियम, 1909", "अधिनियम, 1919", "अधिनियम, 1935", "अधिनियम, 1947"], ans: 2, exp: "भारत सरकार अधिनियम, 1935 पारित हुआ।" },
+      { num: 24, q: "भारत सरकार अधिनियम, 1935 की प्रमुख उपलब्धि क्या थी?", opts: ["प्रांतों में द्वैध शासन समाप्त कर स्वायत्तता", "केंद्र में द्वैध शासन समाप्त", "भारत सचिव समाप्त", "अलग संविधान"], ans: 0, exp: "1935 ने प्रांतीय स्वायत्तता लागू की।" },
+      { num: 25, q: "1935 के एक्ट के तहत संघीय न्यायालय कब स्थापित हुआ?", opts: ["1935", "1937", "1942", "1947"], ans: 1, exp: "1 अक्टूबर 1937 को संघीय न्यायालय बना।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    renderQ();
+  </script>
+</body>
+</html>

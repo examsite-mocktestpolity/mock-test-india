@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T10 S2 (Q26-Q50)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>10. संविधान के महत्वपूर्ण संशोधन (Important Amendments) — सेक्शन 2 (Q26–Q50)</strong> • Pack Code: <strong id="packCodeText">T10-S2</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 10 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 10 सदस्य सुविधा:</strong> आपने Topic 10 ले रखा है, इसलिए सेक्शन 2 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 10 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 10 लेने पर Topic 10 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 10 अनलॉक होने पर आगे के Topic 10 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T10-S2)</h3>
+      <p><strong>पैक का नाम:</strong> 10. संविधान के महत्वपूर्ण संशोधन (Important Amendments) — सेक्शन 2 (Q26–Q50) | <strong>Full Topic 10 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T10-S2</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>10. संविधान के महत्वपूर्ण संशोधन (Important Amendments) — सेक्शन 2 (Q26–Q50)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 10 (संविधान के महत्वपूर्ण संशोधन) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 10 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 10 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T10-S2</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T10-S2-L1";
+    const TOPIC10_GLOBAL_KEYS = ["myexamsite_topic10_unlocked_l1", "myexamsite_topic10_unlocked_l2"];
+
+    const ALLOWED_CODES = [
+      "LION05"
+    ];
+
+    const Q_LIST = [
+      { num: 26, q: "भारत के संविधान में संशोधन कितने तरीकों से किया जा सकता है? (संसद की साधारण प्रक्रिया व अनुच्छेद 368 की श्रेणियों सहित)", opts: ["तीन प्रकार से: (1) संसद के साधारण बहुमत से, (2) संसद के विशेष बहुमत से, और (3) संसद के विशेष बहुमत तथा आधे से अधिक राज्यों के विधानमंडलों के साधारण बहुमत से अनुसमर्थन द्वारा", "केवल एक प्रकार से — केवल राज्यों की विधानसभाओं के मत से", "केवल दो प्रकार से — राष्ट्रपति के अध्यादेश व राज्यपाल के आदेश से", "संविधान में कोई संशोधन नहीं हो सकता"], ans: 0, exp: "भारतीय संविधान में अनुच्छेद 368 के विशेष बहुमत व आधे राज्यों के अनुसमर्थन के अलावा अनेक प्रावधान संसद के साधारण बहुमत से भी संशोधित होते हैं।" },
+      { num: 27, q: "संविधान के किन संशोधनों के लिए संसद के विशेष बहुमत के साथ-साथ कम से कम आधे राज्यों के विधानमंडलों का अनुसमर्थन (Ratification) आवश्यक होता है?", opts: ["संघीय संरचना से जुड़े प्रावधानों में संशोधन (जैसे राष्ट्रपति का निर्वाचन, संघ व राज्यों के बीच विधायी शक्तियों का वितरण, सातवीं अनुसूची के विषय, उच्च व उच्च न्यायालयों से जुड़े प्रावधान, अनुच्छेद 368 में संशोधन आदि)", "केवल लोकसभा की बैठकों के समय में परिवर्तन", "केवल सांसदों के दैनिक भत्ते तय करने में", "केवल हिंदी अनुवाद प्रकाशित करने में"], ans: 0, exp: "संघीय ढांचे व राज्य हितों को प्रभावित करने वाले संशोधनों के लिए संसद के विशेष बहुमत के साथ आधे से अधिक राज्यों के विधानमंडलों के अनुसमर्थन की आवश्यकता होती है।" },
+      { num: 28, q: "क्या संविधान संशोधन विधेयक (अनुच्छेद 368 के अंतर्गत) पर संसद के दोनों सदनों में असहमति होने पर 'संयुक्त बैठक' (Joint Sitting, अनुच्छेद 108) बुलाई जा सकती है?", opts: ["नहीं, संविधान संशोधन विधेयक पर संयुक्त बैठक का प्रावधान नहीं है; प्रत्येक सदन में अलग-अलग अपेक्षित बहुमत से पारित होना आवश्यक है", "हाँ, संयुक्त बैठक बुलाई जा सकती है", "केवल राज्यसभा में मतदान से काम चल जाता है", "केवल लोकसभा अध्यक्ष संयुक्त बैठक बुला सकते हैं"], ans: 0, exp: "संविधान संशोधन विधेयक को लोकसभा और राज्यसभा दोनों सदनों में अलग-अलग अनिवार्य बहुमत से पारित होना होता है; इस पर अनुच्छेद 108 की संयुक्त बैठक लागू नहीं होती।" },
+      { num: 29, q: "24वें संविधान संशोधन अधिनियम, 1971 द्वारा अनुच्छेद 368 में क्या स्पष्ट किया गया था?", opts: ["यह कि संविधान संशोधन विधेयक को राष्ट्रपति को अपनी अनुमति (Assent) देनी होगी (उसे रोकने या लौटाने का विकल्प नहीं रहेगा) तथा अनुच्छेद 368 के तहत संशोधन की प्रक्रिया को स्पष्ट किया गया", "संपत्ति के अधिकार को मौलिक अधिकार से हटाया गया", "मतदान आयु 18 वर्ष की गई", "नगरपालिकाओं को संवैधानिक दर्जा दिया गया"], ans: 0, exp: "24वें संविधान संशोधन अधिनियम, 1971 ने यह स्पष्ट किया कि अनुच्छेद 368 के अंतर्गत पारित संविधान संशोधन विधेयक पर राष्ट्रपति को अनुमति देनी होगी।" },
+      { num: 30, q: "42वें संविधान संशोधन अधिनियम, 1976 द्वारा शिक्षा, वन, वन्यजीवों का संरक्षण, बाट व माप तथा न्याय प्रशासन (उच्च न्यायालयों व अधीनस्थ न्यायालयों के गठन को छोड़कर) को किस सूची से स्थानांतरित करके समवर्ती सूची (Concurrent List) में रखा गया?", opts: ["राज्य सूची (State List) से", "संघ सूची (Union List) से", "अवशिष्ट सूची से", "विदेशी सूची से"], ans: 0, exp: "42वें संविधान संशोधन, 1976 द्वारा इन पाँच विषयों को राज्य सूची से निकालकर 7वीं अनुसूची की समवर्ती सूची में स्थानांतरित किया गया था।" },
+      { num: 31, q: "42वें संविधान संशोधन अधिनियम, 1976 द्वारा संविधान में कौन-से दो नए भाग जोड़े गए थे?", opts: ["भाग IV-A (मौलिक कर्तव्य) और भाग XIV-A (अधिकरण / Tribunals)", "भाग IX और भाग IX-A", "भाग VIII और भाग X", "भाग XI और भाग XII"], ans: 0, exp: "42वें संविधान संशोधन अधिनियम, 1976 द्वारा भाग IV-A (अनुच्छेद 51A) और भाग XIV-A (अनुच्छेद 323A व 323B — अधिकरण) जोड़े गए थे।" },
+      { num: 32, q: "44वें संविधान संशोधन अधिनियम, 1978 द्वारा किस अनुच्छेद के अंतर्गत यह सुनिश्चित किया गया कि अनुच्छेद 20 और अनुच्छेद 21 के तहत प्रदत्त मौलिक अधिकार आपातकाल के दौरान भी निलंबित नहीं किए जा सकेंगे?", opts: ["अनुच्छेद 359 (के तहत आपातकाल में मौलिक अधिकारों के प्रवर्तन के निलंबन के आदेश से अनुच्छेद 20 और 21 को बाहर रखा गया)", "अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 32"], ans: 0, exp: "44वें संविधान संशोधन, 1978 द्वारा अनुच्छेद 359 में संशोधन करके यह प्रावधान किया गया कि अनुच्छेद 20 और 21 के प्रवर्तन को आपातकाल के दौरान निलंबित नहीं किया जा सकेगा।" },
+      { num: 33, q: "44वें संविधान संशोधन अधिनियम, 1978 द्वारा राष्ट्रीय आपातकाल (अनुच्छेद 352) की उद्घोषणा के लिए मंत्रिमंडल की किस प्रकार की संस्तुति अनिवार्य की गई?", opts: ["संपूर्ण मंत्रिमंडल का लिखित विनिश्चय (Written decision of the Cabinet) राष्ट्रपति को संसूचित होना", "केवल प्रधानमंत्री का मौखिक परामर्श", "केवल गृह सचिव का पत्र", "केवल राज्यपाल की रिपोर्ट"], ans: 0, exp: "44वें संविधान संशोधन, 1978 द्वारा अनुच्छेद 352 में यह व्यवस्था जोड़ी गई कि राष्ट्रपति आपातकाल की उद्घोषणा तभी कर सकेंगे जब मंत्रिमंडल का लिखित विनिश्चय उन्हें प्राप्त हो।" },
+      { num: 34, q: "52वें संविधान संशोधन अधिनियम, 1985 द्वारा जोड़ी गई 10वीं अनुसूची किस विषय से संबंधित है?", opts: ["संसद और राज्य विधानमंडलों के सदस्यों की दल-बदल के आधार पर निरर्हता (Disqualification on ground of defection) से", "पंचायती राज संस्थाओं की शक्तियों से", "नगरपालिकाओं के चुनाव से", "8वीं अनुसूची की भाषाओं से"], ans: 0, exp: "52वें संविधान संशोधन अधिनियम, 1985 द्वारा 10वीं अनुसूची जोड़कर दल-बदल के आधार पर अयोग्यता के नियम बनाए गए (जिन्हें बाद में 91वें संशोधन, 2003 द्वारा और सुदृढ़ किया गया)।" },
+      { num: 35, q: "61वें संविधान संशोधन अधिनियम, 1988 द्वारा किस अनुच्छेद में संशोधन करके मतदान आयु 21 वर्ष से घटाकर 18 वर्ष की गई?", opts: ["अनुच्छेद 326 में", "अनुच्छेद 324 में", "अनुच्छेद 330 में", "अनुच्छेद 352 में"], ans: 0, exp: "61वें संविधान संशोधन अधिनियम, 1988 द्वारा संविधान के अनुच्छेद 326 में संशोधन करके वयस्क मताधिकार की आयु 21 वर्ष से घटाकर 18 वर्ष की गई।" },
+      { num: 36, q: "73वें संविधान संशोधन अधिनियम, 1992 द्वारा जोड़ी गई 11वीं अनुसूची में कुल कितने विषय शामिल हैं?", opts: ["29 विषय", "18 विषय", "12 विषय", "24 विषय"], ans: 0, exp: "73वें संविधान संशोधन, 1992 द्वारा जोड़ी गई 11वीं अनुसूची में पंचायतों के कार्यक्षेत्र के लिए 29 विषय सूचीबद्ध हैं।" },
+      { num: 37, q: "74वें संविधान संशोधन अधिनियम, 1992 द्वारा जोड़ी गई 12वीं अनुसूची में कुल कितने विषय शामिल हैं?", opts: ["18 विषय", "29 विषय", "10 विषय", "22 विषय"], ans: 0, exp: "74वें संविधान संशोधन, 1992 द्वारा जोड़ी गई 12वीं अनुसूची में नगरपालिकाओं के कार्यक्षेत्र के लिए 18 विषय सूचीबद्ध हैं।" },
+      { num: 38, q: "86वें संविधान संशोधन अधिनियम, 2002 द्वारा संविधान में कौन-कौन से प्रमुख परिवर्तन किए गए थे?", opts: ["अनुच्छेद 21A में 6–14 वर्ष के बच्चों के लिए निःशुल्क व अनिवार्य शिक्षा का मौलिक अधिकार, अनुच्छेद 45 में 6 वर्ष से कम आयु के बच्चों की प्रारंभिक देखभाल व शिक्षा का संशोधन, और अनुच्छेद 51A(k) में 11वां मौलिक कर्तव्य", "संपत्ति के अधिकार को हटाना व आपातकाल में सुधार", "GST लागू करना व NCBC को संवैधानिक दर्जा", "मतदान आयु 18 वर्ष करना व 10वीं अनुसूची जोड़ना"], ans: 0, exp: "86वें संविधान संशोधन अधिनियम, 2002 ने शिक्षा के अधिकार को मौलिक अधिकार (अनुच्छेद 21A) बनाया और अनुच्छेद 45 व 51A(k) में संगत संशोधन किए।" },
+      { num: 39, q: "91वें संविधान संशोधन अधिनियम, 2003 के अनुसार केंद्रीय मंत्रिपरिषद में प्रधानमंत्री सहित मंत्रियों की कुल संख्या किससे अधिक नहीं हो सकती?", opts: ["लोकसभा की कुल सदस्य संख्या के 15 प्रतिशत से", "लोकसभा की कुल सदस्य संख्या के 20 प्रतिशत से", "राज्यसभा की कुल सदस्य संख्या के 15 प्रतिशत से", "संसद के दोनों सदनों की कुल संख्या के 10 प्रतिशत से"], ans: 0, exp: "91वें संविधान संशोधन, 2003 द्वारा अनुच्छेद 75(1A) के अनुसार प्रधानमंत्री सहित मंत्रिपरिषद का आकार लोकसभा की कुल सदस्य संख्या के 15% से अधिक नहीं होगा।" },
+      { num: 40, q: "92वें संविधान संशोधन अधिनियम, 2003 से पहले 8वीं अनुसूची में कितनी भाषाएँ थीं और इसके बाद कुल कितनी हो गईं?", opts: ["इससे पहले 18 भाषाएँ थीं और बोडो, डोगरी, मैथिली व संथाली जुड़ने के बाद कुल 22 भाषाएँ हो गईं", "इससे पहले 14 भाषाएँ थीं और 18 हो गईं", "इससे पहले 15 भाषाएँ थीं और 18 हो गईं", "इससे पहले 22 भाषाएँ थीं और 26 हो गईं"], ans: 0, exp: "मूल संविधान में 14 भाषाएँ थीं; 21वें से सिंधी (15), 71वें से कोंकणी, मणिपुरी, नेपाली (18) और 92वें से बोडो, डोगरी, मैथिली, संथाली जुड़ने पर 8वीं अनुसूची में कुल 22 भाषाएँ हो गईं।" },
+      { num: 41, q: "101वें संविधान संशोधन अधिनियम, 2016 के तहत 'वस्तु एवं सेवा कर परिषद' (GST Council) का उल्लेख किस अनुच्छेद में किया गया है?", opts: ["अनुच्छेद 279A", "अनुच्छेद 280", "अनुच्छेद 315", "अनुच्छेद 324"], ans: 0, exp: "101वें संविधान संशोधन अधिनियम, 2016 द्वारा अनुच्छेद 279A जोड़कर GST परिषद के गठन का प्रावधान किया गया।" },
+      { num: 42, q: "102वें संविधान संशोधन अधिनियम, 2018 द्वारा राष्ट्रीय पिछड़ा वर्ग आयोग (NCBC) के लिए संविधान में कौन-सा नया अनुच्छेद जोड़ा गया?", opts: ["अनुच्छेद 338B", "अनुच्छेद 338", "अनुच्छेद 338A", "अनुच्छेद 342A"], ans: 0, exp: "102वें संविधान संशोधन, 2018 द्वारा अनुच्छेद 338B जोड़कर राष्ट्रीय पिछड़ा वर्ग आयोग को संवैधानिक दर्जा प्रदान किया गया।" },
+      { num: 43, q: "103वें संविधान संशोधन अधिनियम, 2019 द्वारा आर्थिक रूप से कमजोर वर्गों (EWS) के लिए किस सीमा तक आरक्षण का प्रावधान किया गया?", opts: ["10 प्रतिशत तक", "5 प्रतिशत तक", "15 प्रतिशत तक", "27 प्रतिशत तक"], ans: 0, exp: "103वें संविधान संशोधन अधिनियम, 2019 द्वारा अनुच्छेद 15(6) और 16(6) जोड़कर EWS वर्ग के लिए 10% तक आरक्षण का प्रावधान किया गया।" },
+      { num: 44, q: "104वें संविधान संशोधन अधिनियम, 2019 के अनुसार लोकसभा और राज्य विधानसभाओं में अनुसूचित जातियों और अनुसूचित जनजातियों के लिए आरक्षण की अवधि कब तक बढ़ाई गई?", opts: ["25 जनवरी 2030 तक (10 वर्ष के लिए और बढ़ाई गई)", "25 जनवरी 2020 तक", "25 जनवरी 2025 तक", "स्थायी रूप से समाप्त कर दी गई"], ans: 0, exp: "104वें संविधान संशोधन, 2019 द्वारा अनुच्छेद 334 में संशोधन कर लोकसभा व राज्य विधानसभाओं में SC व ST सीटों के आरक्षण की अवधि 10 वर्ष और बढ़ाकर 25 जनवरी 2030 तक की गई।" },
+      { num: 45, q: "106वां संविधान संशोधन अधिनियम, 2023 (नारी शक्ति वंदन अधिनियम) किस विषय से संबंधित है?", opts: ["लोकसभा, राज्य विधानसभाओं और राष्ट्रीय राजधानी क्षेत्र दिल्ली की विधानसभा में महिलाओं के लिए एक-तिहाई (33%) सीटों के आरक्षण से", "राष्ट्रीय न्यायिक नियुक्ति आयोग से", "9वीं अनुसूची में नए कानून जोड़ने से", "मतदान आयु 16 वर्ष करने से"], ans: 0, exp: "106वां संविधान संशोधन अधिनियम, 2023 लोकसभा, राज्य विधानसभाओं और दिल्ली विधानसभा में महिलाओं के लिए एक-तिहाई सीटों के आरक्षण से संबंधित है।" },
+      { num: 46, q: "किस संविधान संशोधन अधिनियम द्वारा राष्ट्रीय न्यायिक नियुक्ति आयोग (NJAC) से संबंधित प्रावधान लाया गया था जिसे बाद में सर्वोच्च न्यायालय ने असंवैधानिक घोषित कर दिया?", opts: ["99वां संविधान संशोधन अधिनियम, 2014", "91वां संविधान संशोधन अधिनियम, 2003", "97वां संविधान संशोधन अधिनियम, 2011", "100वां संविधान संशोधन अधिनियम, 2015"], ans: 0, exp: "99वां संविधान संशोधन अधिनियम, 2014 राष्ट्रीय न्यायिक नियुक्ति आयोग (NJAC) से संबंधित था, जिसे सर्वोच्च न्यायालय ने अभिखंडित/असंवैधानिक ठहराया।" },
+      { num: 47, q: "प्रथम संविधान संशोधन अधिनियम, 1951 किसके द्वारा अधिनियमित किया गया था?", opts: ["भारत की अनंतिम संसद (Provisional Parliament) द्वारा", "ब्रिटिश संसद द्वारा", "प्रथम निर्वाचित लोकसभा के बाद 1955 में", "संविधान सभा द्वारा 1949 में"], ans: 0, exp: "प्रथम संविधान संशोधन अधिनियम, 1951 अनंतिम संसद द्वारा पारित किया गया था।" },
+      { num: 48, q: "21वें संविधान संशोधन अधिनियम, 1967 से पहले 8वीं अनुसूची में कितनी भाषाएँ मान्यता प्राप्त थीं?", opts: ["14 भाषाएँ", "15 भाषाएँ", "18 भाषाएँ", "22 भाषाएँ"], ans: 0, exp: "मूल संविधान में 8वीं अनुसूची में 14 भाषाएँ थीं; 1967 के 21वें संशोधन द्वारा सिंधी जुड़ने पर 15 हुईं।" },
+      { num: 49, q: "71वें संविधान संशोधन अधिनियम, 1992 द्वारा जोड़ी गई भाषाओं में निम्नलिखित में से कौन शामिल नहीं है?", opts: ["बोडो (बोडो 92वें संशोधन, 2003 द्वारा जोड़ी गई थी)", "कोंकणी", "मणिपुरी", "नेपाली"], ans: 0, exp: "71वें संविधान संशोधन, 1992 द्वारा कोंकणी, मणिपुरी और नेपाली जोड़ी गई थीं, जबकि बोडो, डोगरी, मैथिली और संथाली 92वें संशोधन, 2003 द्वारा जोड़ी गईं।" },
+      { num: 50, q: "संविधान संशोधन की शक्ति के संबंध में 'केशवानंद भारती बनाम केरल राज्य' वाद (1973) में किस महत्वपूर्ण सिद्धांत का प्रतिपादन हुआ?", opts: ["मूल ढांचे का सिद्धांत (Basic Structure Doctrine) — संसद संविधान के किसी भी भाग में संशोधन कर सकती है, परंतु संविधान के 'मूल ढांचे' को नष्ट या परिवर्तित नहीं कर सकती", "संसद संविधान में कोई भी संशोधन नहीं कर सकती", "मूल अधिकारों में कोई संशोधन कभी नहीं हो सकता", "अनुच्छेद 368 निष्प्रभावी है"], ans: 0, exp: "केशवानंद भारती वाद (1973) के मूल ढांचे के सिद्धांत के अनुसार अनुच्छेद 368 के तहत संशोधन शक्ति का प्रयोग संविधान के मूल ढांचे को अक्षुण्ण रखते हुए ही किया जा सकता है।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic10Unlocked() {
+      if (TOPIC10_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC10_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC10_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 10 सेक्शन 2: Q26–Q50)",
+        "---------------------------------------------------------------------------------------",
+        "1. Topic 10: संविधान के महत्वपूर्ण संशोधन (Q26-Q50) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "=======================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic10_Amendments_Q26_Q50_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic10Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

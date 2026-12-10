@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T11 S4 (Q76-Q100)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>11. राष्ट्रपति (President of India) — सेक्शन 4 (Q76–Q100)</strong> • Pack Code: <strong id="packCodeText">T11-S4</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 11 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 11 सदस्य सुविधा:</strong> आपने Topic 11 ले रखा है, इसलिए सेक्शन 4 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 11 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 11 लेने पर Topic 11 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 11 अनलॉक होने पर आगे के Topic 11 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T11-S4)</h3>
+      <p><strong>पैक का नाम:</strong> 11. राष्ट्रपति (President of India) — सेक्शन 4 (Q76–Q100) | <strong>Full Topic 11 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T11-S4</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>11. राष्ट्रपति (President of India) — सेक्शन 4 (Q76–Q100)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 11 (राष्ट्रपति) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 11 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 11 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T11-S4</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T11-S4-A1";
+    const TOPIC11_GLOBAL_KEYS = ["myexamsite_topic11_unlocked_a1", "myexamsite_topic11_unlocked_a2"];
+
+    const ALLOWED_CODES = [
+      "APPLE02"
+    ];
+
+    const Q_LIST = [
+      { num: 76, q: "राष्ट्रपति पर महाभियोग की प्रक्रिया (अनुच्छेद 61) में जांच करने वाला सदन कौन हो सकता है?", opts: ["यदि आरोप लोकसभा ने लगाया है तो राज्यसभा जांच करेगी/कराएगी, और यदि आरोप राज्यसभा ने लगाया है तो लोकसभा जांच करेगी/कराएगी", "केवल लोकसभा ही हमेशा जांच करती है", "केवल सर्वोच्च न्यायालय जांच करता है", "केवल निर्वाचन आयोग जांच करता है"], ans: 0, exp: "अनुच्छेद 61(3) के अनुसार जब एक सदन द्वारा आरोप लगाया जाता है तो दूसरा सदन उस आरोप का अन्वेषण करेगा या कराएगा, और राष्ट्रपति को उस अन्वेषण में उपस्थित होने और प्रतिनिधित्व करने का अधिकार होगा।" },
+      { num: 77, q: "राष्ट्रपति पद के चुनाव में यदि किसी राज्य की विधानसभा भंग (Dissolved) हो, तो क्या उस राज्य के विधायक मतदान कर सकते हैं?", opts: ["नहीं, भंग विधानसभा के सदस्य उस समय निर्वाचक मंडल के सदस्य नहीं रहते, पर केवल इस आधार पर राष्ट्रपति का निर्वाचन स्थगित नहीं होता", "हाँ, भंग विधानसभा के पूर्व सदस्य मतदान कर सकते हैं", "राष्ट्रपति चुनाव अपने आप रद्द हो जाता है", "राज्यपाल उन्हें मतदान का अधिकार देते हैं"], ans: 0, exp: "केवल किसी राज्य विधानसभा के विघटित होने के कारण राष्ट्रपति का चुनाव टाला नहीं जाता; भंग विधानसभा के सदस्य मतदान के पात्र नहीं होते।" },
+      { num: 78, q: "संविधान के किस अनुच्छेद के अनुसार राष्ट्रपति को 'भारत के महान्यायवादी' (Attorney General of India) की नियुक्ति करने और उनका पारिश्रमिक अवधारित करने का अधिकार है?", opts: ["अनुच्छेद 76(1) और 76(4)", "अनुच्छेद 74", "अनुच्छेद 75", "अनुच्छेद 77"], ans: 0, exp: "अनुच्छेद 76(1) के अनुसार राष्ट्रपति उच्चतम न्यायालय का न्यायाधीश नियुक्त होने के लिए अर्हित व्यक्ति को भारत का महान्यायवादी नियुक्त करते हैं।" },
+      { num: 79, q: "राष्ट्रपति द्वारा 'राज्य वित्त आयोग' (State Finance Commission) की रिपोर्ट या अन्य संवैधानिक रिपोर्टों को संसद के पटल पर रखवाने का प्रावधान किस प्रकार कार्य करता है?", opts: ["संबंधित संवैधानिक प्रावधानों के अनुसार राष्ट्रपति केंद्रीय आयोगों/संस्थाओं की रिपोर्ट संसद के समक्ष रखवाते हैं (जबकि राज्य वित्त आयोग की रिपोर्ट राज्यपाल राज्य विधानमंडल के समक्ष रखवाते हैं)", "सभी रिपोर्टें केवल प्रधानमंत्री अपने पास रखते हैं", "रिपोर्टें केवल सर्वोच्च न्यायालय में जाती हैं", "कोई रिपोर्ट संसद में नहीं रखी जाती"], ans: 0, exp: "केंद्रीय संवैधानिक संस्थाओं (जैसे वित्त आयोग, UPSC, NCBC/NCSC/NCST, CAG आदि) की रिपोर्टें राष्ट्रपति द्वारा संसद के समक्ष रखवाई जाती हैं।" },
+      { num: 80, q: "संविधान के किस अनुच्छेद के तहत राष्ट्रपति को 'राष्ट्रीय अनुसूचित जाति आयोग' (NCSC) के संबंध में प्रावधान प्राप्त हैं?", opts: ["अनुच्छेद 338", "अनुच्छेद 338A", "अनुच्छेद 338B", "अनुच्छेद 340"], ans: 0, exp: "अनुच्छेद 338 के अंतर्गत राष्ट्रीय अनुसूचित जाति आयोग (NCSC) से संबंधित प्रावधान दिए गए हैं।" },
+      { num: 81, q: "संविधान के किस अनुच्छेद के अंतर्गत राष्ट्रपति को 'राष्ट्रीय पिछड़ा वर्ग आयोग' (NCBC) के संबंध में प्रावधान प्राप्त हैं?", opts: ["अनुच्छेद 338B", "अनुच्छेद 338", "अनुच्छेद 338A", "अनुच्छेद 342A"], ans: 0, exp: "102वें संविधान संशोधन अधिनियम, 2018 द्वारा अनुच्छेद 338B जोड़ा गया जो राष्ट्रीय पिछड़ा वर्ग आयोग से संबंधित है।" },
+      { num: 82, q: "राष्ट्रपति द्वारा 'भाषाई अल्पसंख्यकों के लिए विशेष अधिकारी' (Special Officer for Linguistic Minorities) की नियुक्ति किस अनुच्छेद के तहत की जाती है?", opts: ["अनुच्छेद 350B", "अनुच्छेद 350", "अनुच्छेद 351", "अनुच्छेद 343"], ans: 0, exp: "अनुच्छेद 350B(1) के अनुसार भाषाई अल्पसंख्यकों के लिए एक विशेष अधिकारी होगा जिसकी नियुक्ति राष्ट्रपति द्वारा की जाएगी।" },
+      { num: 83, q: "यदि किसी राज्य में राष्ट्रपति शासन (अनुच्छेद 356) लागू हो, तो उस राज्य की विधानसभा की शक्तियों का प्रयोग कौन करता है? (अनुच्छेद 357)", opts: ["संसद या संसद के प्राधिकार के अधीन राष्ट्रपति", "केवल जिलाधिकारी", "केवल मुख्य न्यायाधीश", "केवल निर्वाचन आयोग"], ans: 0, exp: "अनुच्छेद 356/357 के अंतर्गत राज्य विधानमंडल की शक्तियाँ संसद के प्राधिकार के अधीन प्रयोग की जाती हैं।" },
+      { num: 84, q: "वित्तीय आपातकाल (अनुच्छेद 360) की उद्घोषणा को संसद के दोनों सदनों के समक्ष स्वीकृति के लिए कितने समय के भीतर रखा जाना आवश्यक है? (अनुच्छेद 360(2)(c))", opts: ["2 माह के भीतर", "15 दिन के भीतर", "1 माह के भीतर", "1 वर्ष के भीतर"], ans: 0, exp: "अनुच्छेद 360(2)(c) के अनुसार वित्तीय आपातकाल की उद्घोषणा 2 माह की समाप्ति पर प्रवर्तन में नहीं रहेगी यदि उससे पहले संसद के दोनों सदनों के संकल्प द्वारा उसका अनुमोदन न कर दिया जाए।" },
+      { num: 85, q: "राष्ट्रपति के कार्यकाल या परिलब्धियों के संबंध में कौन-सा कथन सही है? (अनुच्छेद 59)", opts: ["राष्ट्रपति की पदावधि के दौरान उनकी परिलब्धियाँ और भत्ते कम नहीं किए जाएंगे (केवल वित्तीय आपातकाल की स्थिति में अनुच्छेद 360 के अधीन प्रावधान लागू हो सकते हैं)", "हर साल वेतन घटाया जा सकता है", "राष्ट्रपति को कोई आवास नहीं मिलता", "राष्ट्रपति को कोई भत्ता नहीं मिलता"], ans: 0, exp: "अनुच्छेद 59(4) के अनुसार राष्ट्रपति की पदावधि के दौरान उनकी परिलब्धियाँ और भत्ते उनकी पदावधि के दौरान कम नहीं किए जाएंगे।" },
+      { num: 86, q: "राष्ट्रपति पद के उम्मीदवार के लिए अनुच्छेद 58 के अंतर्गत 'भारत का नागरिक होना' और '35 वर्ष की आयु पूरी करना' के अलावा तीसरी प्रमुख योग्यता क्या है?", opts: ["लोकसभा का सदस्य निर्वाचित होने के लिए अर्हित (योग्य) होना", "राज्यसभा का सदस्य होना", "किसी राज्य का मुख्यमंत्री होना", "उच्च न्यायालय का अधिवक्ता होना"], ans: 0, exp: "अनुच्छेद 58(1)(c) के अनुसार उम्मीदवार लोकसभा का सदस्य निर्वाचित होने के लिए अर्हित होना चाहिए (तथा अनुच्छेद 58(2) के अनुसार भारत सरकार या किसी राज्य सरकार या किसी स्थानीय/अन्य प्राधिकारी के अधीन लाभ का पद धारण न करता हो)।" },
+      { num: 87, q: "संविधान के अनुच्छेद 58(2) के अनुसार किसे 'लाभ का पद' (Office of Profit) धारण करने वाला नहीं माना जाता है?", opts: ["संघ या किसी राज्य का राष्ट्रपति या उपराष्ट्रपति, किसी राज्य का राज्यपाल, या संघ अथवा किसी राज्य का मंत्री", "सार्वजनिक क्षेत्र के उपक्रम का नियमित वेतनभोगी कर्मचारी", "नगर पालिका का वेतनभोगी अधिकारी", "सरकारी स्कूल का स्थायी शिक्षक"], ans: 0, exp: "अनुच्छेद 58(2) का स्पष्टीकरण स्पष्ट करता है कि राष्ट्रपति, उपराष्ट्रपति, राज्यपाल और संघ या राज्य के मंत्री लाभ के पद पर धारण करने वाले नहीं समझे जाएंगे।" },
+      { num: 88, q: "यदि राष्ट्रपति का पद रिक्त हो जाए और उपराष्ट्रपति भी पद पर न हों, तो कार्यवाहक राष्ट्रपति के रूप में कार्य करने वाले व्यक्ति को कितने समय के भीतर सामान्यतः नया चुनाव कराना होता है?", opts: ["संविधान के अनुच्छेद 62(2) के अनुसार 6 माह समाप्त होने से पहले", "2 वर्ष के भीतर", "5 वर्ष के भीतर", "कोई समय-सीमा नहीं है"], ans: 0, exp: "अनुच्छेद 62(2) के अनुसार आकस्मिक रिक्ति भरने के लिए नया निर्वाचन 6 माह बीतने से पहले होना आवश्यक है।" },
+      { num: 89, q: "संविधान के किस अनुच्छेद के अनुसार राष्ट्रपति को किसी अपराध के लिए दोषी ठहराए गए व्यक्ति के दंड को क्षमा करने का अधिकार 'व्यक्तिगत अधिकार' नहीं बल्कि 'संवैधानिक कर्तव्य/शक्ति' है जिस पर न्यायिक पुनर्विलोकन (Judicial Review) संभव है?", opts: ["अनुच्छेद 72 (सर्वोच्च न्यायालय के निर्णयों के अनुसार अनुच्छेद 72 की शक्ति मनमानी या दुर्भावनापूर्ण प्रयोग होने पर न्यायिक पुनर्विलोकन के अधीन है)", "अनुच्छेद 52", "अनुच्छेद 60", "अनुच्छेद 79"], ans: 0, exp: "अनुच्छेद 72 के अंतर्गत राष्ट्रपति की क्षमादान शक्ति संवैधानिक शक्ति है और उच्चतम न्यायालय ने यह स्पष्ट किया है कि इसका प्रयोग संवैधानिक सीमाओं के भीतर होना चाहिए।" },
+      { num: 90, q: "जब राष्ट्रपति किसी विधेयक को अपनी अनुमति नहीं देते और उसे 'अस्वीकार' (Withhold Assent) कर देते हैं, तो राष्ट्रपति की इस वीटो शक्ति को क्या कहा जाता है?", opts: ["अत्यंतिक वीटो (Absolute Veto)", "निलंबनकारी वीटो (Suspensive Veto)", "विशेषित वीटो (Qualified Veto)", "वित्तीय वीटो"], ans: 0, exp: "किसी विधेयक पर अनुमति न देने/रोक लेने की शक्ति को अत्यंतिक वीटो (Absolute Veto) कहा जाता है (सामान्यतः गैर-सरकारी विधेयकों या विशेष परिस्थितियों में मंत्रिपरिषद की सलाह पर ऐसा होता है)।" },
+      { num: 91, q: "जब राष्ट्रपति किसी साधारण विधेयक को संसद के पास 'पुनर्विचार' के लिए लौटाते हैं, तो इसे वीटो के किस प्रकार के रूप में समझा जाता है?", opts: ["निलंबनकारी वीटो (Suspensive Veto) — क्योंकि संसद द्वारा साधारण बहुमत से पुनः पारित करने पर राष्ट्रपति को अनुमति देनी होती है", "अत्यंतिक वीटो", "पॉकेट वीटो", "संविधान संशोधन वीटो"], ans: 0, exp: "साधारण विधेयक को पुनर्विचार के लिए लौटाना निलंबनकारी वीटो के रूप में जाना जाता है क्योंकि संसद उसे पुनः पारित कर सकती है।" },
+      { num: 92, q: "क्या 24वें संविधान संशोधन अधिनियम, 1971 के बाद राष्ट्रपति किसी संविधान संशोधन विधेयक (अनुच्छेद 368) पर अपनी अनुमति देने से इनकार कर सकते हैं?", opts: ["नहीं, 24वें संविधान संशोधन अधिनियम, 1971 द्वारा अनुच्छेद 368 में यह स्पष्ट किया गया कि संसद के दोनों सदनों द्वारा पारित संविधान संशोधन विधेयक पर राष्ट्रपति को अपनी अनुमति देनी होगी", "हाँ, वे इसे अनिश्चितकाल रोक सकते हैं", "हाँ, वे इसे पुनर्विचार के लिए लौटा सकते हैं", "हाँ, वे इसे अस्वीकार कर सकते हैं"], ans: 0, exp: "24वें संविधान संशोधन अधिनियम, 1971 के बाद अनुच्छेद 368 के तहत पारित संशोधन विधेयक पर राष्ट्रपति अपनी अनुमति देने के लिए बाध्य हैं।" },
+      { num: 93, q: "संविधान के किस अनुच्छेद के अनुसार राष्ट्रपति को संसद के किसी भी सदन में संदेश (Message) भेजने का अधिकार है? (चाहे वह लंबित विधेयक के संबंध में हो या अन्य किसी विषय के संबंध में)", opts: ["अनुच्छेद 86(2)", "अनुच्छेद 85(1)", "अनुच्छेद 87(1)", "अनुच्छेद 93"], ans: 0, exp: "अनुच्छेद 86(2) के अनुसार राष्ट्रपति संसद में लंबित किसी विधेयक के संबंध में या अन्यथा किसी विषय के संबंध में सदन या सदनों को संदेश भेज सकेंगे।" },
+      { num: 94, q: "राष्ट्रपति के अभिभाषण (अनुच्छेद 87) के संदर्भ में यह अभिभाषण वास्तव में किसके द्वारा तैयार किया जाता है?", opts: ["केंद्रीय मंत्रिपरिषद (सरकार) द्वारा — जिसमें सरकार की नीतियों और कार्यक्रमों का विवरण होता है", "राष्ट्रपति के निजी सचिव द्वारा", "मुख्य न्यायाधीश द्वारा", "निर्वाचन आयोग द्वारा"], ans: 0, exp: "संसदीय शासन प्रणाली में राष्ट्रपति का अभिभाषण मंत्रिपरिषद द्वारा तैयार किया जाता है और इसमें सरकार की नीतियों व आगामी योजनाओं का उल्लेख रहता है।" },
+      { num: 95, q: "संविधान के किस अनुच्छेद के अंतर्गत राष्ट्रपति को 'राजभाषा आयोग' (Official Language Commission) गठित करने का प्रावधान दिया गया था?", opts: ["अनुच्छेद 344", "अनुच्छेद 343", "अनुच्छेद 345", "अनुच्छेद 348"], ans: 0, exp: "अनुच्छेद 344 के अनुसार संविधान के प्रारंभ से 5 वर्ष की समाप्ति पर और उसके पश्चात 10 वर्ष की समाप्ति पर राष्ट्रपति राजभाषा आयोग का गठन करेंगे।" },
+      { num: 96, q: "भारत के पहले राष्ट्रपति कौन थे और वे कब से कब तक पद पर रहे?", opts: ["डॉ. राजेंद्र प्रसाद (26 जनवरी 1950 से 13 मई 1962 तक — लगातार दो कार्यकाल)", "डॉ. सर्वपल्ली राधाकृष्णन", "डॉ. जाकिर हुसैन", "वी. वी. गिरि"], ans: 0, exp: "डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे और लगातार दो कार्यकालों तक इस पद पर रहे।" },
+      { num: 97, q: "भारत के राष्ट्रपति के रूप में निर्विरोध निर्वाचित होने वाले व्यक्ति कौन थे?", opts: ["नीलम संजीव रेड्डी", "के. आर. नारायणन", "ज्ञानी जैल सिंह", "आर. वेंकटरमण"], ans: 0, exp: "नीलम संजीव रेड्डी 1977 में भारत के राष्ट्रपति पद के लिए निर्विरोध निर्वाचित हुए थे।" },
+      { num: 98, q: "राष्ट्रपति की कार्यपालिका शक्तियों के अंतर्गत 'प्रधानमंत्री की नियुक्ति' का संवैधानिक आधार किस अनुच्छेद में है?", opts: ["अनुच्छेद 75(1)", "अनुच्छेद 74(1)", "अनुच्छेद 78", "अनुच्छेद 80"], ans: 0, exp: "अनुच्छेद 75(1) के अनुसार प्रधानमंत्री की नियुक्ति राष्ट्रपति करेगा और अन्य मंत्रियों की नियुक्ति राष्ट्रपति, प्रधानमंत्री की सलाह पर करेगा।" },
+      { num: 99, q: "यदि किसी राज्य में राष्ट्रपति शासन (अनुच्छेद 356) लागू किया जाता है, तो उस दौरान उच्च न्यायालय की शक्तियों पर क्या प्रभाव पड़ता है?", opts: ["उच्च न्यायालय की शक्तियों में कोई कटौती नहीं होती; उच्च न्यायालय स्वतंत्र रूप से कार्य करता रहता है", "उच्च न्यायालय समाप्त हो जाता है", "उच्च न्यायालय के न्यायाधीश हट जाते हैं", "उच्च न्यायालय के आदेश राष्ट्रपति रद्द कर देते हैं"], ans: 0, exp: "अनुच्छेद 356 के अंतर्गत राष्ट्रपति शासन लागू होने पर राज्य की कार्यपालिका और विधायिका से संबंधित प्रावधान प्रभावित होते हैं, परंतु उच्च न्यायालय की संवैधानिक शक्तियाँ यथावत बनी रहती हैं।" },
+      { num: 100, q: "भारतीय संविधान में राष्ट्रपति के पद की स्थिति के संबंध में अंतिम रूप से सही निष्कर्ष क्या है?", opts: ["राष्ट्रपति भारत का संवैधानिक प्रमुख और राष्ट्र का प्रथम नागरिक होता है, जो संसदीय व्यवस्था में मंत्रिपरिषद की सलाह से संवैधानिक मर्यादाओं व मूल ढांचे के अंतर्गत कार्य करता है", "राष्ट्रपति पूर्णतः निरंकुश शासक होता है", "राष्ट्रपति का कार्यकाल 7 वर्ष होता है", "राष्ट्रपति को महाभियोग के बिना भी कभी भी हटाया जा सकता है"], ans: 0, exp: "भारत में संसदीय लोकतंत्र के अंतर्गत राष्ट्रपति संवैधानिक प्रमुख व राष्ट्र के प्रतीक हैं, जिनकी शक्तियाँ व प्रक्रियाएँ संविधान के अनुच्छेद 52–62, 72, 74, 78, 85–87, 108, 111, 123, 143, 352, 356 और 360 आदि में स्पष्ट रूप से निर्धारित हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic11Unlocked() {
+      if (TOPIC11_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`;
+          }
+        }
+      }
+      matrixEl.innerHTML = blocks;
+    }
+
+    function openQuizView() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "none";
+      document.getElementById("paymentQrBox").style.display = "none";
+      document.getElementById("freeTag").style.display = "inline-block";
+      document.getElementById("memberRuleBox").style.display = "block";
+      document.getElementById("quizArea").style.display = "block";
+      renderQ();
+    }
+
+    function openLockView() {
+      document.getElementById("freeTag").style.display = "none";
+      document.getElementById("memberRuleBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "none";
+      document.getElementById("guestRuleBox").style.display = "block";
+      document.getElementById("paymentQrBox").style.display = "block";
+      document.getElementById("lockScreen").style.display = "block";
+    }
+
+    function resetSavedState() {
+      localStorage.removeItem("unlocked_" + PACK_ID);
+      TOPIC11_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k));
+      document.getElementById("lockMsg").style.color = "#047857";
+      document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।";
+      openLockView();
+    }
+
+    function unlockSection() {
+      const inputEl = document.getElementById("unlockInput");
+      const entered = (inputEl ? inputEl.value : "").trim().toUpperCase();
+      const msgEl = document.getElementById("lockMsg");
+      msgEl.style.color = "#b91c1c";
+
+      if (!entered) {
+        msgEl.textContent = "कृपया अनलॉक कोड लिखें।";
+        return;
+      }
+
+      if (ALLOWED_CODES.includes(entered)) {
+        const digest = makeCodeDigest(entered);
+        localStorage.setItem("unlocked_" + PACK_ID, digest);
+        TOPIC11_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED"));
+        msgEl.textContent = "";
+        openQuizView();
+      } else {
+        msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।";
+      }
+    }
+
+    function downloadPDFNotes() {
+      const lines = [
+        "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 11 सेक्शन 4: Q76–Q100)",
+        "-----------------------------------------------------------------------------------",
+        "1. Topic 11: राष्ट्रपति (Q76-Q100) — शामिल",
+        "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल",
+        "3. Topic 2: संविधान सभा — फ्री PDF शामिल",
+        "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।",
+        "===================================================================================",
+        ""
+      ];
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item) => {
+        lines.push(`प्रश्न ${item.num}: ${item.q}`);
+        item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`));
+        lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`);
+        lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic11_President_Q76_Q100_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong> ${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong> ${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]}) ${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic11Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>

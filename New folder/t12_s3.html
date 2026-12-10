@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyExamSite - T12 S3 (Q51-Q75)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; color: #111; }
+    .box { max-width: 900px; margin: auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    h1 { color: #1d4ed8; margin: 0 0 8px 0; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .rule-box { border: 1px solid #93c5fd; background: #eff6ff; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.55; }
+    .lock-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .lock-card input { width: 85%; max-width: 320px; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; margin-top: 8px; font-size: 15px; }
+    .err { color: #b91c1c; font-weight: bold; margin-top: 8px; min-height: 20px; }
+    .q-card { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .opt-btn { display: block; width: 100%; text-align: left; background: #f3f4f6; color: #111; margin: 6px 0; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .opt-btn.active { background: #dbeafe; border-color: #1d4ed8; }
+    button.nav { padding: 8px 14px; margin: 6px 4px 0 0; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: bold; }
+    button.pdf-btn { background: #047857; }
+    button.sec-btn { background: #475569; }
+    #quizArea { display: none; }
+    #resultBox { display: none; margin-top: 16px; padding-top: 14px; border-top: 2px solid #e5e7eb; }
+    .exp-item { border: 1px solid #cbd5e1; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .qr-box { margin-top: 18px; padding: 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; text-align: center; }
+    .qr-svg-wrap { display: inline-block; border: 1px solid #cbd5e1; background: #fff; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MyExamSite</h1>
+    <p><strong>12. उपराष्ट्रपति (Vice President of India) — सेक्शन 3 (Q51–Q75)</strong> • Pack Code: <strong id="packCodeText">T12-S3</strong></p>
+    <div id="freeTag" class="badge-free" style="display:none;">Topic 12 अनलॉक्ड — यह सेक्शन आपके लिए फ्री है</div>
+
+    <div id="memberRuleBox" class="rule-box" style="display:none;">
+      <strong>Topic 12 सदस्य सुविधा:</strong> आपने Topic 12 ले रखा है, इसलिए सेक्शन 3 आपके लिए <strong>बिल्कुल फ्री और बिना पासवर्ड</strong> खुला है। इसके साथ <strong>Topic 1 और Topic 2 की PDF भी फ्री</strong> डाउनलोड कर सकते हैं।
+    </div>
+
+    <div id="guestRuleBox" class="rule-box">
+      <strong>महत्वपूर्ण नियम व ऑफर (हिंदी):</strong><br/>
+      • Full Topic 12 (टेस्ट + PDF) का शुल्क: <strong>₹6</strong>।<br/>
+      • Topic 12 लेने पर Topic 12 के टेस्ट + PDF के साथ <strong>Topic 1 और Topic 2 की PDF फ्री</strong> मिलेगी।<br/>
+      • एक बार Topic 12 अनलॉक होने पर आगे के Topic 12 सेक्शन फ्री व बिना पासवर्ड खुलेंगे।
+    </div>
+
+    <div id="lockScreen" class="lock-card">
+      <h3>यह सेक्शन लॉक है (T12-S3)</h3>
+      <p><strong>पैक का नाम:</strong> 12. उपराष्ट्रपति (Vice President of India) — सेक्शन 3 (Q51–Q75) | <strong>Full Topic 12 (टेस्ट + PDF):</strong> ₹6</p>
+      <p>कृपया नीचे दिए गए Navi UPI QR कोड से भुगतान करके स्क्रीनशॉट और पैक कोड (<strong>T12-S3</strong>) WhatsApp <strong>6392549750</strong> पर भेजें, फिर अनलॉक कोड डालें:</p>
+      <input type="password" id="unlockInput" placeholder="अनलॉक कोड लिखें" autocomplete="off" onkeydown="if(event.key==='Enter'){unlockSection();}" />
+      <br />
+      <button type="button" class="nav" onclick="unlockSection()">अनलॉक करें</button>
+      <button type="button" class="nav sec-btn" onclick="resetSavedState()">सेव डेटा रीसेट करें</button>
+      <div id="lockMsg" class="err"></div>
+    </div>
+
+    <div id="quizArea">
+      <p>
+        <strong>12. उपराष्ट्रपति (Vice President of India) — सेक्शन 3 (Q51–Q75)</strong> • समय: <span id="secLeft">35</span>s
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()" style="float:right; margin-top:0;">PDF डाउनलोड करें</button>
+      </p>
+      <div id="homeBox">
+        <div id="qArea"></div>
+        <button type="button" class="nav" onclick="prevQ()">पिछला प्रश्न</button>
+        <button type="button" class="nav" onclick="nextQ()">अगला प्रश्न</button>
+        <button type="button" class="nav" onclick="finishTest()" style="background:#0f766e;">टेस्ट सबमिट करें</button>
+      </div>
+
+      <div id="resultBox">
+        <h2>परिणाम और विश्लेषण</h2>
+        <p id="scoreText"></p>
+        <div id="analysisList"></div>
+        <p><small><strong>PDF पैक (हिंदी):</strong> Topic 12 (उपराष्ट्रपति) PDF + फ्री Topic 1 PDF + फ्री Topic 2 PDF।</small></p>
+        <button type="button" class="nav pdf-btn" onclick="downloadPDFNotes()">PDF डाउनलोड करें (Topic 12 + फ्री Topic 1 व 2)</button>
+        <button type="button" class="nav" onclick="window.print()">प्रिंट / Save PDF</button>
+        <button type="button" class="nav" onclick="goHome()">दोबारा हल करें</button>
+      </div>
+    </div>
+
+    <div id="paymentQrBox" class="qr-box">
+      <div><strong>Navi UPI QR Code</strong></div>
+      <div class="qr-svg-wrap">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navi UPI QR Code">
+          <rect width="150" height="150" fill="#ffffff" />
+          <rect x="10" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="19" width="18" height="18" fill="#111111" />
+          <rect x="104" y="10" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="113" y="19" width="18" height="18" fill="#111111" />
+          <rect x="10" y="104" width="36" height="36" fill="none" stroke="#111111" stroke-width="6" />
+          <rect x="19" y="113" width="18" height="18" fill="#111111" />
+          <g id="qrMatrix"></g>
+          <rect x="54" y="60" width="42" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="75" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">NAVI</text>
+          <text x="75" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#111111">UPI</text>
+        </svg>
+      </div>
+      <div style="margin-top:6px;"><small id="qrLabel">UPI: Myexamsite@nyes • ₹6</small></div>
+      <div style="margin-top:6px;"><small id="contactNote">Full Topic 12 (टेस्ट + PDF): ₹6 | Topic 1 व 2 PDF फ्री | स्क्रीनशॉट + <strong>T12-S3</strong> WhatsApp <strong>6392549750</strong> पर भेजें।</small></div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_SEC = 35;
+    const NAVI_UPI_ID = "Myexamsite@nyes";
+    const PAYEE_NAME = "MyExamSite";
+    const PACK_ID = "T12-S3-T1";
+    const TOPIC12_GLOBAL_KEYS = ["myexamsite_topic12_unlocked_t1", "myexamsite_topic12_unlocked_t2"];
+
+    const ALLOWED_CODES = [
+      "TIGER06"
+    ];
+
+    const Q_LIST = [
+      { num: 51, q: "उपराष्ट्रपति के निर्वाचन की प्रक्रिया में कौन-सी मतदान प्रणाली अपनाई जाती है? (अनुच्छेद 66(1))", opts: ["आनुपातिक प्रतिनिधित्व पद्धति के अनुसार एकल संक्रमणीय मत द्वारा (गुप्त मतदान)", "प्रत्यक्ष सार्वभौमिक वयस्क मताधिकार द्वारा", "खुला मतदान (Open Ballot) प्रणाली", "संचयी मतदान प्रणाली"], ans: 0, exp: "अनुच्छेद 66(1) के अनुसार उपराष्ट्रपति का निर्वाचन आनुपातिक प्रतिनिधित्व पद्धति के अनुसार एकल संक्रमणीय मत द्वारा होता है और ऐसा निर्वाचन गुप्त मतपत्र द्वारा होता है।" },
+      { num: 52, q: "क्या उपराष्ट्रपति के चुनाव में 'निर्वाचक मंडल' के सदस्यों के मत का मूल्य समान होता है या राष्ट्रपति चुनाव की तरह जनसंख्या के आधार पर भिन्न होता है?", opts: ["उपराष्ट्रपति चुनाव में संसद के प्रत्येक सदस्य के मत का मूल्य समान (1 मत) होता है; इसमें जनसंख्या के आधार पर मत मूल्य गणना का प्रावधान नहीं है", "राष्ट्रपति चुनाव की तरह राज्यों की जनसंख्या से निकाला जाता है", "लोकसभा सदस्यों का मत मूल्य 10 और राज्यसभा का 5 होता है", "निर्वाचन आयोग हर चुनाव में बदलता है"], ans: 0, exp: "उपराष्ट्रपति चुनाव में संसद के प्रत्येक सदस्य का एक मत गिना जाता है (जबकि राष्ट्रपति चुनाव में अनुच्छेद 55 के तहत जनसंख्या आधारित मत मूल्य निकाला जाता है)।" },
+      { num: 53, q: "जब उपराष्ट्रपति कार्यवाहक राष्ट्रपति के रूप में कार्य करते हैं, तो उन्हें किसके वेतन, भत्ते और विशेषाधिकार प्राप्त होते हैं?", opts: ["राष्ट्रपति के", "राज्यसभा के सभापति के", "लोकसभा अध्यक्ष के", "प्रधानमंत्री के"], ans: 0, exp: "अनुच्छेद 65(3) के अनुसार जब उपराष्ट्रपति राष्ट्रपति के कृत्यों का निर्वहन करते हैं, तो वे राष्ट्रपति को देय वेतन, भत्ते और विशेषाधिकार प्राप्त करते हैं।" },
+      { num: 54, q: "उपराष्ट्रपति को राज्यसभा के सभापति के रूप में किस अनुच्छेद के अंतर्गत संचालन करने का अधिकार प्राप्त है?", opts: ["अनुच्छेद 64 और अनुच्छेद 89(1)", "अनुच्छेद 52", "अनुच्छेद 72", "अनुच्छेद 123"], ans: 0, exp: "अनुच्छेद 64 तथा अनुच्छेद 89(1) के अनुसार उपराष्ट्रपति राज्यसभा के पदेन सभापति होते हैं।" },
+      { num: 55, q: "यदि किसी समय राज्यसभा के सभापति (उपराष्ट्रपति) का पद रिक्त हो या वे सभापति के रूप में कार्य करने में असमर्थ हों, तो राज्यसभा के सभापति के कर्तव्यों का पालन कौन करता है? (अनुच्छेद 91(1))", opts: ["राज्यसभा का उपसभापति (Deputy Chairman), और यदि उपसभापति का पद भी रिक्त हो तो राष्ट्रपति द्वारा नियुक्त राज्यसभा का सदस्य", "लोकसभा अध्यक्ष", "महान्यायवादी", "प्रधानमंत्री"], ans: 0, exp: "अनुच्छेद 91(1) के अनुसार सभापति का पद रिक्त होने या उनके कार्य करने में असमर्थ होने पर उपसभापति (और उनके न होने पर राष्ट्रपति द्वारा नियुक्त राज्यसभा का सदस्य) सभापति के कर्तव्यों का पालन करते हैं।" },
+      { num: 56, q: "उपराष्ट्रपति का पद 'भारत के राष्ट्रपति' के बाद भारत की वरीयता क्रम सूची (Order of Precedence) में किस स्थान पर आता है?", opts: ["दूसरे स्थान पर (1. राष्ट्रपति, 2. उपराष्ट्रपति, 3. प्रधानमंत्री)", "तीसरे स्थान पर", "चौथे स्थान पर", "पांचवें स्थान पर"], ans: 0, exp: "भारत की सरकारी वरीयता सूची (Table of Precedence) में 1. राष्ट्रपति और 2. उपराष्ट्रपति का स्थान आता है।" },
+      { num: 57, q: "उपराष्ट्रपति के निर्वाचन में मतगणना के समय 'प्रथम वरीयता' के मतों से ही यदि कोई उम्मीदवार आवश्यक कोटा प्राप्त कर ले, तो क्या आगे की गणना की आवश्यकता होती है?", opts: ["नहीं, यदि किसी उम्मीदवार को प्रथम वरीयता के मतों से ही निर्वाचक कोटा मिल जाए तो वह उसी चरण में निर्वाचित घोषित हो जाता है", "हमेशा तीसरी वरीयता तक गणना अनिवार्य है", "पुनर्मतदान कराया जाता है", "राष्ट्रपति परिणाम तय करते हैं"], ans: 0, exp: "एकल संक्रमणीय मत प्रणाली में यदि पहले ही चरण में किसी उम्मीदवार को निर्धारित कोटा प्राप्त हो जाए तो वह निर्वाचित मान लिया जाता है।" },
+      { num: 58, q: "क्या उपराष्ट्रपति का निर्वाचन उच्चतम न्यायालय द्वारा इस आधार पर अमान्य घोषित किया जा सकता है कि निर्वाचक मंडल के किसी स्थान की रिक्ति थी? (अनुच्छेद 71(4))", opts: ["नहीं, अनुच्छेद 71(4) के अनुसार निर्वाचक मंडल में किसी स्थान की रिक्ति के कारण निर्वाचन को प्रश्नगत नहीं किया जा सकता", "हाँ, किसी भी रिक्ति पर चुनाव रद्द हो जाता है", "केवल लोकसभा सीट खाली हो तो रद्द होता है", "केवल राज्यसभा सीट खाली हो तो रद्द होता है"], ans: 0, exp: "अनुच्छेद 71(4) स्पष्ट रूप से निर्वाचक मंडल में किसी रिक्ति के कारण राष्ट्रपति या उपराष्ट्रपति के चुनाव को चुनौती दिए जाने से रोकता है।" },
+      { num: 59, q: "यदि उच्चतम न्यायालय द्वारा उपराष्ट्रपति के निर्वाचन को शून्य/अमान्य घोषित कर दिया जाए, तो उस निर्णय से पहले उपराष्ट्रपति द्वारा किए गए कार्यों का क्या होता है? (अनुच्छेद 71(2))", opts: ["अनुच्छेद 71(2) के अनुसार उच्चतम न्यायालय द्वारा निर्वाचन शून्य घोषित किए जाने की तारीख से पहले उनके द्वारा किए गए कार्य अविधिमान्य (Invalid) नहीं होते", "उनके सभी कार्य शून्य मान लिए जाते हैं", "संसद उन्हें रद्द करती है", "राष्ट्रपति उन्हें दोबारा अनुमोदित करते हैं"], ans: 0, exp: "अनुच्छेद 71(2) के अनुसार उच्चतम न्यायालय द्वारा निर्वाचन शून्य घोषित किए जाने की तारीख को या उससे पहले उनके द्वारा अपनी शक्तियों के प्रयोग में किए गए कार्य अमान्य नहीं माने जाते।" },
+      { num: 60, q: "उपराष्ट्रपति के निर्वाचन से संबंधित विधि व प्रक्रिया विनियमित करने की शक्ति किसके पास है? (अनुच्छेद 71(3))", opts: ["संसद को (विधि द्वारा)", "निर्वाचन आयोग को (बिना कानून के)", "सर्वोच्च न्यायालय को", "राज्य विधानसभाओं को"], ans: 0, exp: "अनुच्छेद 71(3) के अनुसार इस अनुच्छेद के उपबंधों के अधीन रहते हुए, राष्ट्रपति या उपराष्ट्रपति के निर्वाचन से संबंधित या उसके संसर्गिक किसी विषय का विनियमन संसद विधि द्वारा कर सकेगी।" },
+      { num: 61, q: "भारत के किस उपराष्ट्रपति का कार्यकाल में ही निधन हो गया था?", opts: ["कृष्ण कांत (1997–2002 के दौरान, अगस्त 2002 में)", "डॉ. एस. राधाकृष्णन", "मोहम्मद हामिद अंसारी", "एम. वेंकैया नायडू"], ans: 0, exp: "कृष्ण कांत भारत के एकमात्र उपराष्ट्रपति रहे जिनका पद पर रहते हुए निधन हुआ था।" },
+      { num: 62, q: "उपराष्ट्रपति के कार्यकाल की सामान्य अवधि कितने वर्ष होती है और क्या पुनर्निर्वाचन की अनुमति है?", opts: ["5 वर्ष कार्यकाल होता है और संविधान में पुनर्निर्वाचन पर कोई रोक नहीं है", "कार्यकाल 4 वर्ष का होता है", "कार्यकाल 6 वर्ष का होता है", "कोई दोबारा उपराष्ट्रपति नहीं बन सकता"], ans: 0, exp: "अनुच्छेद 67 के अनुसार उपराष्ट्रपति का कार्यकाल 5 वर्ष होता है और पुनर्निर्वाचन संभव है।" },
+      { num: 63, q: "जब राज्यसभा में उपराष्ट्रपति को हटाने का संकल्प (अनुच्छेद 67(b)) विचाराधीन हो, तब क्या उपराष्ट्रपति सभापति के रूप में पीठासीन हो सकते हैं? (अनुच्छेद 92)", opts: ["नहीं, अनुच्छेद 92 के अनुसार जब सभापति को पद से हटाने का संकल्प विचाराधीन हो, तब वे पीठासीन नहीं होंगे, यद्यपि उन्हें सदन में उपस्थित रहने, बोलने और कार्यवाही में भाग लेने का अधिकार होगा (परंतु मतदान का नहीं)", "हाँ, वे पीठासीन भी होते हैं और मत भी देते हैं", "वे सदन में आ ही नहीं सकते", "लोकसभा अध्यक्ष राज्यसभा की अध्यक्षता करते हैं"], ans: 0, exp: "अनुच्छेद 92(1) के अनुसार सभापति को हटाने का संकल्प विचाराधीन होने पर वे पीठासीन नहीं होंगे और अनुच्छेद 100(1) के अनुसार मतों की बराबरी पर निर्णायक मत नहीं दे सकेंगे।" },
+      { num: 64, q: "उपराष्ट्रपति के चुनाव के लिए 'जमानत राशि' (Security Deposit) कितनी निर्धारित है?", opts: ["₹15,000", "₹5,000", "₹10,000", "₹25,000"], ans: 0, exp: "उपराष्ट्रपति चुनाव के लिए भी जमानत राशि ₹15,000 निर्धारित है और कुल वैध मतों का 1/6 भाग न मिलने पर यह जब्त हो जाती है।" },
+      { num: 65, q: "उपराष्ट्रपति के पद के लिए उम्मीदवार के संबंध में 'लाभ का पद' (Office of Profit) का नियम किस अनुच्छेद में है?", opts: ["अनुच्छेद 66(4)", "अनुच्छेद 52", "अनुच्छेद 64", "अनुच्छेद 74"], ans: 0, exp: "अनुच्छेद 66(4) के अनुसार कोई व्यक्ति जो भारत सरकार या किसी राज्य सरकार के अधीन या किसी स्थानीय या अन्य प्राधिकारी के अधीन उस सरकार के नियंत्रणाधीन लाभ का पद धारण करता है, उपराष्ट्रपति पद के लिए निर्वाचित होने का पात्र नहीं होगा।" },
+      { num: 66, q: "संविधान के अनुच्छेद 66(4) के स्पष्टीकरण के अनुसार किसे 'लाभ का पद' धारण करने वाला नहीं माना जाता है?", opts: ["संघ या किसी राज्य का राष्ट्रपति या उपराष्ट्रपति, किसी राज्य का राज्यपाल, या संघ अथवा किसी राज्य का मंत्री", "सार्वजनिक क्षेत्र के उपक्रम का कर्मचारी", "सरकारी विश्वविद्यालय का वेतनभोगी प्रोफेसर", "नगर पालिका का कर्मचारी"], ans: 0, exp: "अनुच्छेद 66(4) के स्पष्टीकरण के अनुसार राष्ट्रपति, उपराष्ट्रपति, राज्यपाल और संघ या राज्य के मंत्री लाभ का पद धारण करने वाले नहीं समझे जाएंगे।" },
+      { num: 67, q: "उपराष्ट्रपति का पद और उच्च सदन के पदेन सभापति के रूप में उनकी भूमिका की प्रेरणा मुख्यतः किस देश की व्यवस्था से ली गई मानी जाती है?", opts: ["संयुक्त राज्य अमेरिका (USA) — जहाँ उपराष्ट्रपति उच्च सदन (सीनेट) का पदेन सभापति होता है", "कनाडा", "ऑस्ट्रेलिया", "आयरलैंड"], ans: 0, exp: "उपराष्ट्रपति का पद और उच्च सदन के पदेन सभापति के रूप में उनकी भूमिका की प्रेरणा अमेरिकी संविधान से ली गई है।" },
+      { num: 68, q: "उपराष्ट्रपति के कार्यकाल की समाप्ति से पहले यदि वे त्यागपत्र दे दें, तो उनका पद किस तारीख से रिक्त माना जाता है?", opts: ["त्यागपत्र का लेख राष्ट्रपति को प्राप्त होने की तारीख से", "लोकसभा की अगली बैठक से", "राज्यसभा के अगले सत्र से", "6 माह बाद"], ans: 0, exp: "संवैधानिक प्रावधान के अनुसार उपराष्ट्रपति द्वारा राष्ट्रपति को संबोधित लिखित त्यागपत्र दिए जाने पर पद त्याग प्रभावी होता है।" },
+      { num: 69, q: "क्या उपराष्ट्रपति के पद के लिए निर्वाचित व्यक्ति के लिए 'भारत का नागरिक होना' अनिवार्य है? (अनुच्छेद 66(3)(a))", opts: ["हाँ, अनुच्छेद 66(3)(a) के अनुसार उम्मीदवार का भारत का नागरिक होना अनिवार्य है", "नहीं, विदेशी नागरिक भी बन सकता है", "केवल मूल निवासी (जन्म से नागरिक) ही बन सकता है", "यह नियम केवल राष्ट्रपति के लिए है"], ans: 0, exp: "अनुच्छेद 66(3)(a) के अनुसार उपराष्ट्रपति पद के लिए भारत का नागरिक होना अनिवार्य है।" },
+      { num: 70, q: "जब उपराष्ट्रपति कार्यवाहक राष्ट्रपति के रूप में कार्य करते हैं, तो उस अवधि में राष्ट्रपति की किस शक्ति का प्रयोग वे कर सकते हैं?", opts: ["राष्ट्रपति की सभी संवैधानिक कार्यपालिका, विधायी व आपातकालीन शक्तियों का (संविधान के उपबंधों के अनुसार)", "केवल क्षमादान शक्ति का", "केवल अध्यादेश जारी करने की शक्ति का", "किसी भी शक्ति का नहीं"], ans: 0, exp: "अनुच्छेद 65 के तहत राष्ट्रपति के रूप में कृत्यों का निर्वहन करते समय उपराष्ट्रपति राष्ट्रपति की संवैधानिक शक्तियों व कर्तव्यों का निर्वहन करते हैं।" },
+      { num: 71, q: "उपराष्ट्रपति के निर्वाचन में मतपत्र पर उम्मीदवारों के नाम किस क्रम में होते हैं?", opts: ["उम्मीदवारों के नाम हिंदी वर्णमाला के क्रम में होते हैं और मतदाता को अपनी वरीयता (1, 2, 3...) अंकित करनी होती है", "केवल उम्र के क्रम में", "केवल पार्टी के नाम से", "यादृच्छिक क्रम में"], ans: 0, exp: "निर्वाचन नियमों के अनुसार मतपत्र पर उम्मीदवारों के नाम वर्णानुक्रम में होते हैं और मतदाता वरीयता क्रम दर्ज करते हैं।" },
+      { num: 72, q: "क्या उपराष्ट्रपति राज्यसभा के सदस्य न होने के बावजूद राज्यसभा की कार्यवाही का संचालन करते हैं?", opts: ["हाँ, अनुच्छेद 64 के अनुसार वे राज्यसभा के पदेन सभापति होते हैं और सदन की कार्यवाही का संचालन करते हैं", "नहीं, केवल राज्यसभा का सदस्य ही संचालन कर सकता है", "केवल उपसभापति संचालन करते हैं", "केवल प्रधानमंत्री संचालन करते हैं"], ans: 0, exp: "उपराष्ट्रपति राज्यसभा के सदस्य नहीं होते, फिर भी अनुच्छेद 64 के तहत वे राज्यसभा के पदेन सभापति के रूप में कार्य करते हैं।" },
+      { num: 73, q: "राष्ट्रपति और उपराष्ट्रपति दोनों के पद एक साथ रिक्त होने की स्थिति में कार्यवाहक राष्ट्रपति के रूप में कौन कार्य करता है?", opts: ["भारत के मुख्य न्यायाधीश (CJI), और वे भी उपलब्ध न हों तो उच्चतम न्यायालय के उपलब्ध वरिष्ठतम न्यायाधीश", "लोकसभा अध्यक्ष", "राज्यसभा के उपसभापति", "प्रधानमंत्री"], ans: 0, exp: "राष्ट्रपति और उपराष्ट्रपति दोनों के पद रिक्त या अनुपलब्ध होने पर भारत के मुख्य न्यायाधीश (या उनके अनुपलब्ध होने पर उच्चतम न्यायालय के ज्येष्ठतम न्यायाधीश) राष्ट्रपति के कृत्यों का निर्वहन करते हैं।" },
+      { num: 74, q: "उपराष्ट्रपति के चुनाव की अधिसूचना और संचालन किसके द्वारा किया जाता है?", opts: ["भारत के निर्वाचन आयोग (Election Commission of India) द्वारा", "लोकसभा सचिवालय द्वारा", "राज्यसभा सचिवालय द्वारा", "गृह मंत्रालय द्वारा"], ans: 0, exp: "राष्ट्रपति और उपराष्ट्रपति दोनों के निर्वाचन का अधीक्षण, निदेशन और नियंत्रण भारत के निर्वाचन आयोग द्वारा किया जाता है।" },
+      { num: 75, q: "उपराष्ट्रपति के संवैधानिक प्रावधानों के संबंध में कौन-सा कथन सही है?", opts: ["उपराष्ट्रपति का पद अनुच्छेद 63 में है, वे राज्यसभा के पदेन सभापति (अनुच्छेद 64) होते हैं, उनके निर्वाचक मंडल में संसद के दोनों सदनों के सभी सदस्य होते हैं, और उनका चुनाव उच्चतम न्यायालय द्वारा विवादों के अधीन होता है", "उपराष्ट्रपति का पद अनुच्छेद 76 में है और चुनाव में विधायक मतदान करते हैं", "उपराष्ट्रपति लोकसभा के अध्यक्ष होते हैं", "उपराष्ट्रपति को केवल महाभियोग से ही हटाया जा सकता है"], ans: 0, exp: "अनुच्छेद 63, 64, 65, 66, 67, 68, 69 और 71 उपराष्ट्रपति से संबंधित प्रमुख संवैधानिक अनुच्छेद हैं।" }
+    ];
+
+    let cur = 0, picks = {}, timerId = null, left = MAX_SEC;
+
+    function makeCodeDigest(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = (Math.imul(h2, 31) + ch) >>> 0;
+      }
+      return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    }
+
+    function isTopic12Unlocked() {
+      if (TOPIC12_GLOBAL_KEYS.some(k => localStorage.getItem(k) === "FULL_UNLOCKED")) {
+        return true;
+      }
+      const savedDigest = localStorage.getItem("unlocked_" + PACK_ID);
+      const validDigests = ALLOWED_CODES.map(c => makeCodeDigest(c));
+      return Boolean(savedDigest && validDigests.includes(savedDigest));
+    }
+
+    function initQR() {
+      const cleanUpi = (NAVI_UPI_ID || "").trim();
+      const labelEl = document.getElementById("qrLabel");
+      const matrixEl = document.getElementById("qrMatrix");
+      if (labelEl && cleanUpi) {
+        labelEl.textContent = "UPI: " + cleanUpi + " • ₹6";
+      }
+      if (!matrixEl) return;
+      const seedText = `upi://pay?pa=${cleanUpi}&pn=${PAYEE_NAME}&am=6&cu=INR`;
+      let h = 2166136261;
+      let blocks = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const x = 10 + c * 8.6;
+          const y = 10 + r * 8.6;
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+          const inCenter = (x >= 50 && x <= 100 && y >= 56 && y <= 94);
+          if (inFinder || inCenter) continue;
+          h ^= seedText.charCodeAt((r * 15 + c) % seedText.length) + r * 17 + c * 31;
+          h = Math.imul(h, 16777619);
+          if (((h >>> 0) & 1) === 1) {
+            blocks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7.2" height="7.2" fill="#111111" />`; } } } matrixEl.innerHTML = blocks; }  function openQuizView() { document.getElementById("lockScreen").style.display = "none"; document.getElementById("guestRuleBox").style.display = "none"; document.getElementById("paymentQrBox").style.display = "none"; document.getElementById("freeTag").style.display = "inline-block"; document.getElementById("memberRuleBox").style.display = "block"; document.getElementById("quizArea").style.display = "block"; renderQ(); }  function openLockView() { document.getElementById("freeTag").style.display = "none"; document.getElementById("memberRuleBox").style.display = "none"; document.getElementById("quizArea").style.display = "none"; document.getElementById("guestRuleBox").style.display = "block"; document.getElementById("paymentQrBox").style.display = "block"; document.getElementById("lockScreen").style.display = "block"; }  function resetSavedState() { localStorage.removeItem("unlocked_" + PACK_ID); TOPIC12_GLOBAL_KEYS.forEach(k => localStorage.removeItem(k)); document.getElementById("lockMsg").style.color = "#047857"; document.getElementById("lockMsg").textContent = "सेव डेटा रीसेट हो गया। कृपया अपना अनलॉक कोड डालें।"; openLockView(); }  function unlockSection() { const inputEl = document.getElementById("unlockInput"); const entered = (inputEl ? inputEl.value : "").trim().toUpperCase(); const msgEl = document.getElementById("lockMsg"); msgEl.style.color = "#b91c1c";  if (!entered) { msgEl.textContent = "कृपया अनलॉक कोड लिखें।"; return; }  if (ALLOWED_CODES.includes(entered)) { const digest = makeCodeDigest(entered); localStorage.setItem("unlocked_" + PACK_ID, digest); TOPIC12_GLOBAL_KEYS.forEach(k => localStorage.setItem(k, "FULL_UNLOCKED")); msgEl.textContent = ""; openQuizView(); } else { msgEl.textContent = "गलत अनलॉक कोड! कृपया सही कोड डालें।"; } }  function downloadPDFNotes() { const lines = [ "MyExamSite — हिंदी नोट्स व प्रश्न संग्रह (PDF सामग्री — Topic 12 सेक्शन 3: Q51–Q75)", "---------------------------------------------------------------------------------------", "1. Topic 12: उपराष्ट्रपति (Q51-Q75) — शामिल", "2. Topic 1: संविधान का ऐतिहासिक विकास — फ्री PDF शामिल", "3. Topic 2: संविधान सभा — फ्री PDF शामिल", "नोट: बिना लिए गए अन्य टॉपिक्स की PDF इसमें शामिल नहीं है।", "=======================================================================================", "" ]; const labels = ["क", "ख", "ग", "घ"]; Q_LIST.forEach((item) => { lines.push(`प्रश्न ${item.num}: ${item.q}`); item.opts.forEach((o, i) => lines.push(`   (${labels[i]}) ${o}`)); lines.push(`सही उत्तर: (${labels[item.ans]}) ${item.opts[item.ans]}`); lines.push(`व्याख्या: ${item.exp}`);
+        lines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Topic12_VicePresident_Q51_Q75_PDF_With_Topic1_Topic2_Free.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function runCountdown() {
+      if (timerId) clearInterval(timerId);
+      left = MAX_SEC;
+      const el = document.getElementById("secLeft");
+      if (el) el.textContent = left;
+
+      timerId = setInterval(() => {
+        left -= 1;
+        if (el) el.textContent = Math.max(left, 0);
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          if (cur < Q_LIST.length - 1) {
+            cur += 1;
+            renderQ();
+          } else {
+            finishTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderOptionsOnly() {
+      const item = Q_LIST[cur];
+      const labels = ["क", "ख", "ग", "घ"];
+      document.getElementById("qArea").innerHTML = `
+        <div class="q-card">
+          <div><strong>प्रश्न ${item.num}:</strong>${item.q}</div>
+          <div style="margin-top:8px;">
+            ${item.opts.map((o, idx) => `<button type="button" class="opt-btn ${picks[cur] === idx ? "active" : ""}" onclick="choose(${idx})">(${labels[idx]}) ${o}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderQ() {
+      renderOptionsOnly();
+      runCountdown();
+    }
+
+    function choose(i) {
+      picks[cur] = i;
+      renderOptionsOnly();
+    }
+
+    function prevQ() { if (cur > 0) { cur -= 1; renderQ(); } }
+    function nextQ() { if (cur < Q_LIST.length - 1) { cur += 1; renderQ(); } else { finishTest(); } }
+
+    function finishTest() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      let right = 0, html = "";
+      const labels = ["क", "ख", "ग", "घ"];
+      Q_LIST.forEach((item, i) => {
+        const u = picks[i], ok = u === item.ans;
+        if (ok) right += 1;
+        html += `<div class="exp-item"><strong>प्रश्न ${item.num}:</strong>${item.q}<br/>
+          आपका उत्तर: ${u !== undefined ? `(${labels[u]}) ${item.opts[u]}` : "नहीं दिया"} |
+          सही उत्तर: <strong>(${labels[item.ans]})${item.opts[item.ans]}</strong><br/>
+          <em>व्याख्या: ${item.exp}</em></div>`;
+      });
+      document.getElementById("scoreText").textContent = "सही उत्तर: " + right + " / " + Q_LIST.length;
+      document.getElementById("analysisList").innerHTML = html;
+    }
+
+    function goHome() {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("homeBox").style.display = "block";
+      cur = 0;
+      picks = {};
+      renderQ();
+    }
+
+    initQR();
+    if (isTopic12Unlocked()) {
+      openQuizView();
+    } else {
+      openLockView();
+    }
+  </script>
+</body>
+</html>
